@@ -53,49 +53,54 @@ def parse(raw):
 
 
 def ingest(db,rows,clock):
+    with db:
+        return insert_rows(db,rows,clock)
+
+
+def insert_rows(db,rows,clock):
+    """Caller owns the transaction."""
     if not rows or len(rows)>5000:
         raise ValueError('Нужно от 1 до 5000 строк')
     count=0
-    with db:
-        for i,r in enumerate(rows,1):
+    for i,r in enumerate(rows,1):
+        try:
+            if not isinstance(r,dict) or set(r)!=set(FIELDS):
+                raise ValueError('Проверьте набор полей')
+            if any(type(v) not in (str,int) for v in r.values()):
+                raise ValueError('Ожидаются строки или целые числа')
+            kind,sku,city,ref,t,price=[str(r[k]).strip() for k in FIELDS]
+            sku=sku.upper()
+            if kind not in (TYPES | FEED_TYPES) or city not in CITIES:
+                raise ValueError('Неизвестный тип или город')
+            if not all(re.fullmatch(r'[\w][\w .-]{0,69}',s) for s in (sku,ref)):
+                raise ValueError('Проверьте SKU и код источника')
             try:
-                if not isinstance(r,dict) or set(r)!=set(FIELDS):
-                    raise ValueError('Проверьте набор полей')
-                if any(type(v) not in (str,int) for v in r.values()):
-                    raise ValueError('Ожидаются строки или целые числа')
-                kind,sku,city,ref,t,price=[str(r[k]).strip() for k in FIELDS]
-                sku=sku.upper()
-                if kind not in (TYPES | FEED_TYPES) or city not in CITIES:
-                    raise ValueError('Неизвестный тип или город')
-                if not all(re.fullmatch(r'[\w][\w .-]{0,69}',s) for s in (sku,ref)):
-                    raise ValueError('Проверьте SKU и код источника')
-                try:
-                    dt=datetime.strptime(t,FMT)
-                except ValueError:
-                    raise ValueError('Нужна дата ГГГГ-ММ-ДДTчч:мм') from None
-                if dt>clock or dt.strftime(FMT)!=t:
-                    raise ValueError('Проверьте время, будущие даты запрещены')
-                if kind=='absent' and not price:
-                    price='0'
-                if not re.fullmatch(r'\d{1,9}([.,]\d{1,2})?',price):
-                    raise ValueError('Сумма в рублях, максимум две цифры после запятой')
-                cents=int(Decimal(price.replace(',','.'))*100)
-                if (kind=='absent')!=(cents==0):
-                    raise ValueError('Нулевая сумма допустима только при отсутствии товара')
-                if kind=='minutes' and (cents%100 or cents>144000):
-                    raise ValueError('Укажите целые минуты от 1 до 1440')
-                key=(kind,sku,city,ref,t)
-                old=db.execute('SELECT amount FROM observations WHERE kind=? AND sku=? AND city=? AND ref=? AND observed=?',key).fetchone()
-                if old:
-                    if old[0]!=cents:
-                        raise ValueError('Конфликт сумм одного наблюдения')
-                    continue
-                if kind in ('store','absent') and db.execute("SELECT 1 FROM observations WHERE kind IN ('store','absent') AND sku=? AND city=? AND ref=? AND observed=?",key[1:]).fetchone():
-                    raise ValueError('Противоречие по наличию')
-                db.execute('INSERT INTO observations VALUES(?,?,?,?,?,?,?)',(*key,cents,clock.strftime(FMT)))
-                count+=1
-            except ValueError as exc:
-                raise ValueError(f'Строка {i}. {exc}') from exc
+                dt=datetime.strptime(t,FMT)
+            except ValueError:
+                raise ValueError('Нужна дата ГГГГ-ММ-ДДTчч:мм') from None
+            if dt>clock or dt.strftime(FMT)!=t:
+                raise ValueError('Проверьте время, будущие даты запрещены')
+            if kind=='absent' and not price:
+                price='0'
+            if not re.fullmatch(r'\d{1,9}([.,]\d{1,2})?',price):
+                raise ValueError('Сумма в рублях, максимум две цифры после запятой')
+            cents=int(Decimal(price.replace(',','.'))*100)
+            if (kind=='absent')!=(cents==0):
+                raise ValueError('Нулевая сумма допустима только при отсутствии товара')
+            if kind=='minutes' and (cents%100 or cents>144000):
+                raise ValueError('Укажите целые минуты от 1 до 1440')
+            key=(kind,sku,city,ref,t)
+            old=db.execute('SELECT amount FROM observations WHERE kind=? AND sku=? AND city=? AND ref=? AND observed=?',key).fetchone()
+            if old:
+                if old[0]!=cents:
+                    raise ValueError('Конфликт сумм одного наблюдения')
+                continue
+            if kind in ('store','absent') and db.execute("SELECT 1 FROM observations WHERE kind IN ('store','absent') AND sku=? AND city=? AND ref=? AND observed=?",key[1:]).fetchone():
+                raise ValueError('Противоречие по наличию')
+            db.execute('INSERT INTO observations VALUES(?,?,?,?,?,?,?)',(*key,cents,clock.strftime(FMT)))
+            count+=1
+        except ValueError as exc:
+            raise ValueError(f'Строка {i}. {exc}') from exc
     return count
 
 
@@ -125,6 +130,7 @@ def diagnostic(db,clock):
 
 
 def page(db,clock,note='',token=None,root=ROOT):
+    import collector
     from dashboard import dashboard
     records,cards=diagnostic(db,clock)
     def table(headers,rows):
@@ -160,13 +166,14 @@ def page(db,clock,note='',token=None,root=ROOT):
     section,header{{background:white;border-radius:16px;padding:22px;margin-bottom:16px}}header{{background:#11354a;color:white}}h1,h2{{margin:0 0 12px}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}}input,select,textarea,button{{display:block;width:100%;padding:11px;border:1px solid #aebfc6;border-radius:7px;box-sizing:border-box;font:inherit}}
     button{{width:auto;background:#007263;color:white;cursor:pointer}}summary{{cursor:pointer;margin-top:16px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:9px;border-bottom:1px solid #d5e0e5}}th{{background:#e8f3f1}}strong{{color:#ffdc91}}</style>
-    <header>СПЕКУЛЯНТ · 0.3.3 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
+    <header>СПЕКУЛЯНТ · 0.3.4 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
     <h1>Диспетчер источников</h1>Записей {len(records)} · Сигналов {len(cards)} · Пропущено {missed} · Введённые расходы {total/100:.2f} ₽
     <br><strong>{escape(note)}</strong></header>
     <section><h2>Повторная проверка и цены</h2>
     {table(['SKU','Город','Код','Сигнал','₽','Окно UTC+5','Проверка','Магазин ₽','Аналоги','Медиана ₽','История'],cards) if cards else 'Нет сигналов. Сначала добавьте наблюдение типа «Сигнал Pepper».'}
     <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{form}{feeds.preview(root,db,clock,token,select)}
     <section><h2>Покрытие ручных наблюдений</h2>{table(['Источник','Записей','Последнее наблюдение','Свежесть'],sources)}
+    <h2>Автосбор из локальных выгрузок</h2>{table(collector.HEADERS,collector.status(db))}
     <h2>Внешние подключения выключены</h2>{table(['Источник','Основание'],SOURCES.items())}
     <p>Состояние локальной базы. Доступность сайтов в реальном времени не проверяется. Расчёты только сценарные.</p></section></html>"""
 

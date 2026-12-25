@@ -10,7 +10,7 @@ from pathlib import Path
 from finance import evaluate
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '0.3.3'
+VERSION = '0.3.4'
 
 
 def pack(obj):
@@ -113,7 +113,7 @@ def rub(x):
 
 
 def report(root,rows):
-    lines=['# Спекулянт · 0.3.3 · неделя 1','',
+    lines=['# Спекулянт · 0.3.4 · неделя 1','',
            'Синтетические данные · рубли · стандартный профиль · 14 дней. Рыночного вывода нет.',
            '','Цена входа учитывает финансовый порог. Бюджет проверяется отдельно. Все тарифы условные.']
     table=[['Лот','Город','Профиль','Решение','Цена','Предел','База','Умеренный','Тяжёлый','Причина']]
@@ -185,6 +185,15 @@ if __name__=='__main__':
     args=parser.parse_args()
     if args.action=='sources-status':
         print((ROOT/'docs/sources.md').read_text('utf-8'))
+        import collector, desk
+        from contextlib import closing
+        print(' | '.join(collector.HEADERS))
+        if (ROOT/'observations.sqlite').exists():
+            with closing(desk.connect()) as db:
+                for row in collector.status(db):
+                    print(' | '.join(map(str,row)))
+        else:
+            print('Pepper и Авито: локальных загрузок пока нет')
     elif args.action=='init-db':
         with sqlite3.connect(ROOT/'demo.sqlite') as db:
             db.executescript((ROOT/'schema.sql').read_text('utf-8'))
