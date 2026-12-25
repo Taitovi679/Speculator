@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Спекулянт · проверка открытой выдачи",
-  "version": "0.3.4",
-  "description": "Однократная локальная диагностика разметки открытой вкладки Авито.",
+  "name": "Спекулянт · история цен",
+  "version": "0.3.4.1", "version_name": "0.3.4 · снимки",
+  "description": "Локальная история цен по ID на открытой странице Авито. Без фоновых запросов.",
   "permissions": ["activeTab", "scripting"],
-  "action": {"default_popup": "popup.html", "default_title": "Проверить поля выдачи"},
+  "action": {"default_popup": "popup.html", "default_title": "Сравнить цены"},
   "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"}
 }
