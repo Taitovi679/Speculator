@@ -138,6 +138,8 @@ def scan(root=desk.ROOT, clock=None):
                     print(adapter.name, digest[:12], state, added)
         import alerts
         errors += alerts.scan(root, db, clock)
+        import monitora
+        errors += monitora.scan(root, db, clock)
     return errors
 
 
