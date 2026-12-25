@@ -1,5 +1,6 @@
 """Local intake for manually verified observations. No remote adapters."""
 import csv
+import feeds
 import json
 import re
 import sqlite3
@@ -18,6 +19,7 @@ TYPES={'signal':'Сигнал Pepper','store':'Магазин · цена под
        'ad':'Авито · сопоставимый аналог','history':'История магазина','cost':'Расход на источник','minutes':'Время работы · целые минуты'}
 SOURCES={'Pepper':'Автоматический доступ не подтверждён','Магазины':'Цена и наличие проверяются вручную',
          'Авито':'Доступ к поиску через API не подтверждён','Priceva':'Подписка и API не подключены'}
+FEED_TYPES={'catalog':'Каталог · доступно','catalog_out':'Каталог · отсутствует'}
 FMT='%Y-%m-%dT%H:%M'
 
 
@@ -63,7 +65,7 @@ def ingest(db,rows,clock):
                     raise ValueError('Ожидаются строки или целые числа')
                 kind,sku,city,ref,t,price=[str(r[k]).strip() for k in FIELDS]
                 sku=sku.upper()
-                if kind not in TYPES or city not in CITIES:
+                if kind not in (TYPES | FEED_TYPES) or city not in CITIES:
                     raise ValueError('Неизвестный тип или город')
                 if not all(re.fullmatch(r'[\w][\w .-]{0,69}',s) for s in (sku,ref)):
                     raise ValueError('Проверьте SKU и код источника')
@@ -130,7 +132,7 @@ def page(db,clock,note='',token=None,root=ROOT):
             return '<tr>'+''.join(f'<{tag}>{escape(str(v))}</{tag}>' for v in values)+'</tr>'
         return '<div class="scroll"><table>'+row(headers,'th')+''.join(row(x,'td') for x in rows)+'</table></div>'
     sources=[]
-    for name,kinds in [('Pepper',['signal']),('Магазины',['store','absent']),('Авито',['ad']),('История',['history'])]:
+    for name,kinds in [('Каталоги',list(FEED_TYPES)),('Pepper',['signal']),('Магазины',['store','absent']),('Авито',['ad']),('История',['history'])]:
         items=[x for x in records if x['kind'] in kinds]
         last=items[-1]['observed'] if items else None
         status='Нет данных' if not last else ('Старше суток' if clock-datetime.strptime(last,FMT)>timedelta(days=1) else 'За последние сутки')
@@ -158,12 +160,12 @@ def page(db,clock,note='',token=None,root=ROOT):
     section,header{{background:white;border-radius:16px;padding:22px;margin-bottom:16px}}header{{background:#11354a;color:white}}h1,h2{{margin:0 0 12px}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}}input,select,textarea,button{{display:block;width:100%;padding:11px;border:1px solid #aebfc6;border-radius:7px;box-sizing:border-box;font:inherit}}
     button{{width:auto;background:#007263;color:white;cursor:pointer}}summary{{cursor:pointer;margin-top:16px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:9px;border-bottom:1px solid #d5e0e5}}th{{background:#e8f3f1}}strong{{color:#ffdc91}}</style>
-    <header>СПЕКУЛЯНТ · 0.3.2 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
+    <header>СПЕКУЛЯНТ · 0.3.3 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
     <h1>Диспетчер источников</h1>Записей {len(records)} · Сигналов {len(cards)} · Пропущено {missed} · Введённые расходы {total/100:.2f} ₽
     <br><strong>{escape(note)}</strong></header>
     <section><h2>Повторная проверка и цены</h2>
     {table(['SKU','Город','Код','Сигнал','₽','Окно UTC+5','Проверка','Магазин ₽','Аналоги','Медиана ₽','История'],cards) if cards else 'Нет сигналов. Сначала добавьте наблюдение типа «Сигнал Pepper».'}
-    <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{form}
+    <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{form}{feeds.preview(root,db,clock,token,select)}
     <section><h2>Покрытие ручных наблюдений</h2>{table(['Источник','Записей','Последнее наблюдение','Свежесть'],sources)}
     <h2>Внешние подключения выключены</h2>{table(['Источник','Основание'],SOURCES.items())}
     <p>Состояние локальной базы. Доступность сайтов в реальном времени не проверяется. Расчёты только сценарные.</p></section></html>"""
@@ -194,7 +196,16 @@ def serve(folder=ROOT,port=8731):
                         data={k:v[0] for k,v in fields.items()}
                         if data.pop('token',None)!=token:
                             return self.send_error(403)
-                        rows=parse(data['batch']) if 'batch' in data else [data]
+                        if 'feed' in data:
+                            if not {'city','sku','ref'}<=data.keys() or data['city'] not in CITIES:
+                                raise ValueError('Проверьте поля каталога')
+                            rows,review=feeds.review(data,folder,now(),token)
+                            if review:
+                                return self.html(review.encode())
+                        else:
+                            rows=parse(data['batch']) if 'batch' in data else [data]
+                            if any(isinstance(r,dict) and str(r.get('kind','')).strip() in FEED_TYPES for r in rows):
+                                raise ValueError('Используйте форму каталога')
                         n=ingest(db,rows,now())
                         msg=f'Добавлено {n}. Повторов {len(rows)-n}.'
                     except (ValueError,csv.Error) as exc:
@@ -204,13 +215,16 @@ def serve(folder=ROOT,port=8731):
                     self.end_headers()
                 else:
                     body=page(db,now(),unquote(self.path.partition('?')[2]),token,folder).encode()
-                    self.send_response(200)
-                    self.send_header('Content-Type','text/html; charset=utf-8')
-                    self.send_header('Cache-Control','no-store')
-                    self.send_header('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'")
-                    self.send_header('Content-Length',str(len(body)))
-                    self.end_headers()
-                    self.wfile.write(body)
+                    self.html(body)
+
+        def html(self,body):
+            self.send_response(200)
+            self.send_header('Content-Type','text/html; charset=utf-8')
+            self.send_header('Cache-Control','no-store')
+            self.send_header('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'")
+            self.send_header('Content-Length',str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
 
         def do_GET(self):
             self.handle_request(False)

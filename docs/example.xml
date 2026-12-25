@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="2025-01-01T10:00:00+03:00">
+  <shop>
+    <name>Синтетический пример</name>
+    <offers>
+      <offer id="1" available="true">
+        <vendorCode>DEMO-512</vendorCode>
+        <price>2499.50</price>
+        <currencyId>RUB</currencyId>
+      </offer>
+    </offers>
+  </shop>
+</yml_catalog>

@@ -70,6 +70,15 @@ def dashboard(records,clock,root):
         start=datetime.fromisoformat(r['observed'])
         points={x['observed'][:10]:x['amount'] for x in linked if x['kind']=='history'
                 and (start-timedelta(days=90)).date()<=datetime.fromisoformat(x['observed']).date()<start.date()}
+        feed=[x for x in linked if x['kind'] in ('catalog','catalog_out')]
+        if feed:
+            last=feed[-1]
+            status_text='доступно' if last['kind']=='catalog' else 'отсутствует'
+            info_feed=f"Каталог {last['observed']} · {money(last['amount'])} · {status_text}"
+            if last['observed']<cutoff:
+                info_feed+=' · старше суток'
+        else:
+            info_feed='Каталог не загружен'
         checks=[x for x in linked if x['kind'] in ('store','absent') and
                 110<=(datetime.fromisoformat(x['observed'])-start).total_seconds()/60<=130]
         current=[x for x in linked if x['kind'] in ('store','absent') and x['observed']>=r['observed']]
@@ -98,7 +107,7 @@ def dashboard(records,clock,root):
                     waiting.append(name+' · до '+money(result['limit']))
                 status=f"<b>{label}</b> · {escape(result['reason'])}<p>Предел {money(result['limit'])} · цена {money(current[-1]['amount'])}</p>"
                 status+=' · '.join(k+' '+money(v['E']) for k,v in sc.items())
-        blocks.append(f'<article><h3>{name}</h3><p>{"<br>".join(info)}</p>{status}<p>Работа {mins} мин · история {len(points)}/90</p>{graph(points)}</article>')
+        blocks.append(f'<article><h3>{name}</h3><p>{info_feed}</p><p>{"<br>".join(info)}</p>{status}<p>Работа {mins} мин · история {len(points)}/90</p>{graph(points)}</article>')
     return f"""<section><h2>Карточки · стандартный профиль</h2>
     <p>Сегодня {used} из 120 минут · оценки по текущим данным, без открытия позиций.</p>
     <details open><summary>Ждать цены · {len(waiting)}</summary>{'<br>'.join(waiting)}</details>
