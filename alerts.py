@@ -166,6 +166,8 @@ def scan(root, db, clock):
 
 
 def status(db):
+    import push_reader
+    yield from push_reader.status(db)
     import monitora
     yield from monitora.status(db)
     if db.execute("SELECT 1 FROM sqlite_master WHERE name='mail_log'").fetchone():
@@ -179,8 +181,8 @@ def panel(db, token):
     stats = list(status(db))
     if not stats:
         return ''
-    out = '<section><h2>Кандидаты из API и почты</h2>' + '<br>'.join(map(escape,stats))
-    out += '<p>Последние 50 кандидатов. Время из письма или время окончания сбора API. SKU требует проверки. Сверьте оригинал, цену и комплектацию перед добавлением.</p>'
+    out = '<section><h2>Кандидаты из уведомлений и API</h2>' + '<br>'.join(map(escape,stats))
+    out += '<p>Последние 50 кандидатов. Время уведомления, письма или окончания сбора API. SKU требует проверки. Сверьте оригинал, цену и комплектацию перед добавлением.</p>'
     for source, ref, sku, city, observed, amount in db.execute(
             """SELECT source,ref,sku,city,observed,amount FROM candidates c
                WHERE NOT EXISTS (SELECT 1 FROM observations o

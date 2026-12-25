@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "folder": "~/SpeculatorPush",
+  "rules": [
+    {"keyword": "SSD-512", "sku": "SSD-512", "city": "Тюмень"}
+  ]
+}
