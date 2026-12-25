@@ -31,6 +31,7 @@ def connect(folder=ROOT):
     db=sqlite3.connect(folder/'observations.sqlite')
     db.row_factory=sqlite3.Row
     db.executescript("""
+    CREATE TABLE IF NOT EXISTS pepper_profiles(sku TEXT,title TEXT,saved TEXT);
     CREATE TABLE IF NOT EXISTS observations(
       kind TEXT,sku TEXT,city TEXT,ref TEXT,observed TEXT,amount INTEGER,received TEXT,
       PRIMARY KEY(kind,sku,city,ref,observed));
@@ -116,7 +117,9 @@ def insert_rows(db,rows,clock):
     return count
 
 
-def diagnostic(db,clock):
+def diagnostic(db,clock,source=None):
+    import pepper_match
+    source=source or pepper_match.index(db,clock,ROOT)
     records=list(db.execute('SELECT * FROM observations WHERE observed<=? AND received<=? ORDER BY observed,ref',(clock.strftime(FMT),)*2))
     cards=[]
     cutoff=(clock-timedelta(hours=24)).strftime(FMT)
@@ -132,6 +135,7 @@ def diagnostic(db,clock):
         if checks:
             state='Нет в наличии' if checks[-1]['kind']=='absent' else 'Подтверждено'
         ads={x['ref']:x['amount'] for x in linked if x['kind']=='ad' and x['observed']>=cutoff}
+        pepper_match.compare(r,r["city"],ads,source)
         history={x['observed'][:10] for x in linked if x['kind']=='history' and x['ref']==r['ref']
                  and (start-timedelta(days=90)).date()<=datetime.strptime(x['observed'],FMT).date()<start.date()}
         cards.append([r['sku'],r['city'],r['ref'],r['observed'].replace('T',' '),f"{r['amount']/100:.2f}",
@@ -142,13 +146,15 @@ def diagnostic(db,clock):
 
 
 def page(db,clock,note='',token=None,root=ROOT):
+    import pepper_match
     import collector
     import rechecks
     import edge_import
     checks = list(rechecks.rows(db,clock))
     import alerts
     from dashboard import dashboard
-    records,cards=diagnostic(db,clock)
+    source=pepper_match.index(db,clock,root)
+    records,cards=diagnostic(db,clock,source)
     def table(headers,rows):
         def row(values,tag):
             return '<tr>'+''.join(f'<{tag}>{escape(str(v))}</{tag}>' for v in values)+'</tr>'
@@ -174,6 +180,12 @@ def page(db,clock,note='',token=None,root=ROOT):
         <label>Сумма в рублях или минуты<input name="rub" inputmode="decimal" placeholder="2 990,50 ₽ или 30"></label></div>
         <p>Для цены подойдут 2990 или 2 990,50 ₽. Для времени введите целые минуты. Оставляйте поле пустым только для «Магазин · нет в наличии».</p><p>Для сигнала, магазина и истории используйте один код акции. На каждый новый сигнал задайте новый код. Для Авито укажите ID объявления. Перед добавлением сверьте состояние, модель и комплект. Не вводите личные данные.</p>
         <button>Сохранить локально</button></form>
+        <details><summary>Сопоставление Pepper с Авито</summary>
+        <p>Один точный артикул для одного варианта. Профиль применяется ко всем сигналам этого артикула. Пустое название сбрасывает профиль.</p>
+        <form method="post"><input type="hidden" name="token" value="{token}">
+        <label>Артикул сохранённого сигнала<input name="sku" required></label>
+        <label>Название Pepper с характеристиками<input name="pepper_title" maxlength="160" placeholder="Kingston NV3 1 ТБ новый полный комплект"></label>
+        <button>Сохранить профиль</button></form></details>
         <details><summary>Импорт CSV или JSON</summary><form method="post"><input type="hidden" name="token" value="{token}">
         <p>Вставьте CSV с заголовком из template.csv или JSON-массив. Только разрешённые наблюдения.</p>
         <textarea required name="batch" rows="6"></textarea><button>Проверить и добавить</button></form></details></section>"""
@@ -187,7 +199,7 @@ def page(db,clock,note='',token=None,root=ROOT):
     <br>Архив Edge учитывается отдельно. В расчёт попадают только допущенные аналоги.<br><strong>{escape(note)}</strong></header>
     <section><h2>Повторная проверка и цены</h2>
     {table(['SKU','Город','Код','Сигнал','₽','Окно UTC+5','Проверка','Магазин ₽','Аналоги','Медиана ₽','История'],cards) if cards else 'Нет сигналов. Сначала добавьте наблюдение типа «Сигнал Pepper».'}
-    <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{edge_import.panel(db,token)}{alerts.panel(db,token)}{form}{feeds.preview(root,db,clock,token,select)}
+    <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root,source)}{edge_import.panel(db,token)}{alerts.panel(db,token)}{form}{feeds.preview(root,db,clock,token,select)}
     <section><h2>Покрытие ручных наблюдений</h2>{table(['Источник','Записей','Последнее наблюдение','Свежесть'],sources)}
     <h2>Авито · повторные наблюдения</h2><p>{rechecks.summary(checks)}</p>
     {table(rechecks.HEADERS,checks[:100]) if checks else ''}
@@ -222,7 +234,11 @@ def serve(folder=ROOT,port=8731):
                         data={k:v[0] for k,v in fields.items()}
                         if data.pop('token',None)!=token:
                             return self.send_error(403)
-                        if 'link_city' in data or 'unlink_city' in data:
+                        if 'pepper_title' in data:
+                            import pepper_match
+                            pepper_match.save(db,data,now())
+                            msg='Профиль Pepper обновлён.'
+                        elif 'link_city' in data or 'unlink_city' in data:
                             import edge_models
                             edge_models.link(db,data)
                             msg='Просмотр истории обновлён. Исходные снимки сохранены.'

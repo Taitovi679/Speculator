@@ -18,6 +18,8 @@ def norm(value):
     s = catalog.norm(value)
     s = re.sub(r'^(\d+)тб$',r'\1tb',s)
     s = re.sub(r'^(\d+)гб$',r'\1gb',s)
+    if s.replace('/','') in RULES['parts']:
+        return s.replace('/','')
     return ALIASES.get(s,s)
 
 
@@ -28,6 +30,8 @@ def tokens(text,pattern):
 def recognize(title,attrs):
     text = ' '.join(unicodedata.normalize('NFKC',title).lower().split())
     brands = [b for b,p in RULES['brands'].items() if tokens(text,p)]
+    if not brands and not attrs.get("brand"):
+        brands = [b for b,p in RULES["infer"].items() if tokens(text,p)]
     values = {'brand':{norm(b) for b in brands}}
     brand = brands[0] if len(brands)==1 else next(
         (k for k in RULES['models'] if norm(k)==norm(attrs.get('brand'))),None)
@@ -35,11 +39,16 @@ def recognize(title,attrs):
         values['model'] = {norm(x) for x in tokens(text,RULES['models'][brand])}
     for key,pattern in RULES['attributes'].items():
         values[key] = {norm(x) for x in tokens(text,pattern)}
+    parts = {norm(x.replace('/','')) for x in re.findall(r'[a-z0-9]+(?:[/-][a-z0-9]+)*',text)}
+    parts.add(norm(attrs.get('sku')).replace('/',''))
+    for part in parts & RULES['parts'].keys():
+        for key,value in zip(('sku','brand','model','variant'),(part,*RULES['parts'][part])):
+            values.setdefault(key,set()).add(norm(value))
     return {k:v for k,v in values.items() if v}
 
 
-def identify(title,attrs):
-    if not title or re.search(r'опт|комплект из|лот из|\d+\s*шт|запчаст|неисправ|нерабоч|не работает|куплю|ремонт|корпус|\d[,/]\d',title.replace('2,5','2.5'),re.I):
+def identify(title,attrs,*,partial=False):
+    if not title or re.search(RULES["exclude"],title,re.I) or re.search(r'опт|комплект из|лот из|\d+\s*шт|запчаст|неисправ|нерабоч|не работает|куплю|ремонт|корпус|\d[,/]\d',title.replace('2,5','2.5'),re.I):
         return None
     guesses = recognize(title,attrs)
     values = {}
@@ -49,7 +58,7 @@ def identify(title,attrs):
         if len(options)>1 or (options and field and field not in options):
             return None
         values[key] = field or next(iter(options),'')
-    if not all(values[k] for k in ('brand','model','variant')):
+    if not partial and not all(values[k] for k in ('brand','model','variant')):
         return None
     return values
 

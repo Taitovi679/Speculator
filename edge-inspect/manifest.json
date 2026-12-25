@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Спекулянт · история цен",
-  "version": "0.3.4.3", "version_name": "0.3.4.3 · сопоставление",
+  "version": "0.3.4.4", "version_name": "0.3.4.4 · сопоставление",
   "description": "Локальная история цен по ID на открытой странице Авито. Без фоновых запросов.",
   "permissions": ["activeTab", "scripting"],
   "action": {"default_popup": "popup.html", "default_title": "Сравнить цены"},

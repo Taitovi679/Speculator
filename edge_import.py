@@ -56,7 +56,7 @@ def timestamp(value, clock):
 
 
 def assess(profile,attrs,title,conflicts,threshold):
-    if conflicts or re.search('на запчасти|неисправ|нерабоч|не работает|только корпус|куплю|ремонт +ssd',title,re.I):
+    if conflicts or re.search(edge_models.RULES["exclude"],title,re.I) or re.search('на запчасти|неисправ|нерабоч|не работает|только корпус|куплю|ремонт +ssd',title,re.I):
         return 'rejected','конфликт или неподходящий товар'
     left,right = ({k:norm(v) for k,v in obj.items()} for obj in (profile,attrs))
     state,reason = catalog.match(left,right,threshold)

@@ -7,6 +7,9 @@ function recognize(text,attrs={}) {
   text=text.normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
   const result={};
   const brands=Object.entries(productRules.brands).filter(([,re])=>tokens(text,re).length).map(([v])=>v);
+  if (!brands.length && !attrs.brand) for (const [b,re] of Object.entries(productRules.infer)) {
+    if (tokens(text,re).length) brands.push(b);
+  }
   if (brands.length) result.brand=brands;
   const brand=brands.length===1 ? brands[0] : Object.keys(productRules.models).find(b=>norm(b)===norm(attrs.brand));
   if (brand && productRules.models[brand]) {
@@ -17,10 +20,19 @@ function recognize(text,attrs={}) {
     const found=[...new Set(tokens(text,re).map(norm))];
     if (found.length) result[k]=found;
   }
+  const parts=new Set([...(text.match(/[a-z0-9]+(?:[\/-][a-z0-9]+)*/g)||[]),attrs.sku||'']);
+  for (const raw of parts) {
+    const part=norm(raw.replaceAll('/',''));
+    if (!Object.hasOwn(productRules.parts,part)) continue;
+    const [brand,model,variant]=productRules.parts[part];
+    for (const [k,v] of Object.entries({sku:part,brand,model,variant})) {
+      if (!(result[k]||[]).some(x=>norm(x)===norm(v))) (result[k]??=[]).push(v);
+    }
+  }
   return result;
 }
 function modelKey(product) {
-  if (!product?.title || product.conflicts?.length ||
+  if (!product?.title || new RegExp(productRules.exclude,"iu").test(product.title) || product.conflicts?.length ||
       /опт|комплект из|лот из|\d+\s*шт|запчаст|неисправ|нерабоч|не работает|куплю|ремонт|корпус|\d[,/]\d/iu.test(product.title.replace(/2,5/g,'2.5'))) return null;
   const a=product.attrs;
   const inferred=recognize(product.title,a);

@@ -54,7 +54,9 @@ def calculate(root,r,prices,c,minutes):
         return None,'Проверьте ставки, дату, источник и расходы в rates.local.json'
 
 
-def dashboard(records,clock,root):
+def dashboard(records,clock,root,source=None):
+    import pepper_match
+    from edge_models import stats
     blocks=[]
     waiting=[]
     today=clock.strftime('%Y-%m-%d')
@@ -85,8 +87,12 @@ def dashboard(records,clock,root):
         info=[]
         for city in ('Тюмень','Новый Уренгой'):
             ads={x['ref']:x['amount'] for x in same if x['kind']=='ad' and x['observed']>=cutoff and x['city']==city}
-            from statistics import median
-            info.append(f'{city} · {len(ads)} · '+(money(median(ads.values())) if len(ads)>=5 else 'мало аналогов'))
+            detail=pepper_match.compare(r,city,ads,source) if source else ''
+            if detail:
+                info.append(escape(detail))
+            elif source and city==r['city']:
+                info.append('Для поиска по модели заполните профиль Pepper')
+            info.append(f'{city} · {len(ads)} · '+(money(stats(ads.values())[4])+" · P25 "+money(stats(ads.values())[3]) if len(ads)>=5 else 'мало аналогов'))
             if city==r['city']:
                 prices=list(ads.values())
         if not checks or checks[-1]['kind']=='absent' or current[-1]['kind']=='absent':
@@ -106,7 +112,7 @@ def dashboard(records,clock,root):
                 if label=='Ждать цены':
                     waiting.append(name+' · до '+money(result['limit']))
                 status=f"<b>{label}</b> · {escape(result['reason'])}<p>Предел {money(result['limit'])} · цена {money(current[-1]['amount'])}</p>"
-                status+=' · '.join(k+' '+money(v['E']) for k,v in sc.items())
+                status+='<p>Ожидаемая прибыль по сценариям</p>'+' · '.join(k+' '+money(v['E']) for k,v in sc.items())
         blocks.append(f'<article><h3>{name}</h3><p>{info_feed}</p><p>{"<br>".join(info)}</p>{status}<p>Работа {mins} мин · история {len(points)}/90</p>{graph(points)}</article>')
     return f"""<section><h2>Карточки · стандартный профиль</h2>
     <p>Сегодня {used} из 120 минут · оценки по текущим данным, без открытия позиций.</p>

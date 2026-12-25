@@ -5,6 +5,7 @@ function norm(value) {
   const base=(value||'').normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'')
     .replace(/^(\d+)(?:тб|tb)$/,'$1tb').replace(/^(\d+)(?:гб|gb)$/,'$1gb')
     .replace(/^б\/у$/,'бу');
+  if (Object.hasOwn(productRules.parts,base.replaceAll("/",""))) return base.replaceAll("/","");
   return Object.hasOwn(productRules.aliases,base)?productRules.aliases[base]:base;
 }
 function hints(title,attrs={}) {
@@ -17,7 +18,7 @@ function assess(product, profile) {
   const missing = [];
   let ambiguous='';
   if (conflicts.length) return ['rejected','Противоречивые поля карточки'];
-  if (/на запчасти|неисправ|нерабоч|не работает|только корпус|куплю|ремонт\s+ssd/iu.test(title))
+  if (new RegExp(productRules.exclude,"iu").test(title) || /на запчасти|неисправ|нерабоч|не работает|только корпус|куплю|ремонт\s+ssd/iu.test(title))
     return ['rejected','Несопоставимое предложение'];
   for (const key of Object.keys(fields)) {
     const want = norm(profile[key]), actual=norm(attrs[key]);
