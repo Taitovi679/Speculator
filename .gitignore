@@ -14,3 +14,4 @@ private/
 *.eml
 *.mbox
 .edge-env/
+speculator-edge-*.json

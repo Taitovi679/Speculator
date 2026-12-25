@@ -132,6 +132,7 @@ def diagnostic(db,clock):
 def page(db,clock,note='',token=None,root=ROOT):
     import collector
     import rechecks
+    import edge_import
     checks = list(rechecks.rows(db,clock))
     import alerts
     from dashboard import dashboard
@@ -174,7 +175,7 @@ def page(db,clock,note='',token=None,root=ROOT):
     <br><strong>{escape(note)}</strong></header>
     <section><h2>Повторная проверка и цены</h2>
     {table(['SKU','Город','Код','Сигнал','₽','Окно UTC+5','Проверка','Магазин ₽','Аналоги','Медиана ₽','История'],cards) if cards else 'Нет сигналов. Сначала добавьте наблюдение типа «Сигнал Pepper».'}
-    <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{alerts.panel(db,token)}{form}{feeds.preview(root,db,clock,token,select)}
+    <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{edge_import.panel(db,token)}{alerts.panel(db,token)}{form}{feeds.preview(root,db,clock,token,select)}
     <section><h2>Покрытие ручных наблюдений</h2>{table(['Источник','Записей','Последнее наблюдение','Свежесть'],sources)}
     <h2>Авито · повторные наблюдения</h2><p>{rechecks.summary(checks)}</p>
     {table(rechecks.HEADERS,checks[:100]) if checks else ''}
@@ -209,18 +210,23 @@ def serve(folder=ROOT,port=8731):
                         data={k:v[0] for k,v in fields.items()}
                         if data.pop('token',None)!=token:
                             return self.send_error(403)
-                        if 'feed' in data:
-                            if not {'city','sku','ref'}<=data.keys() or data['city'] not in CITIES:
-                                raise ValueError('Проверьте поля каталога')
-                            rows,review=feeds.review(data,folder,now(),token)
-                            if review:
-                                return self.html(review.encode())
+                        if 'edge_event' in data:
+                            import edge_import
+                            edge_import.approve(db,data['edge_event'],data.get('sku','').strip(),datetime.now(TZ))
+                            msg='Аналог Edge подтверждён.'
                         else:
-                            rows=parse(data['batch']) if 'batch' in data else [data]
-                            if any(isinstance(r,dict) and str(r.get('kind','')).strip() in FEED_TYPES for r in rows):
-                                raise ValueError('Используйте форму каталога')
-                        n=ingest(db,rows,now())
-                        msg=f'Добавлено {n}. Повторов {len(rows)-n}.'
+                            if 'feed' in data:
+                                if not {'city','sku','ref'}<=data.keys() or data['city'] not in CITIES:
+                                    raise ValueError('Проверьте поля каталога')
+                                rows,review=feeds.review(data,folder,now(),token)
+                                if review:
+                                    return self.html(review.encode())
+                            else:
+                                rows=parse(data['batch']) if 'batch' in data else [data]
+                                if any(isinstance(r,dict) and str(r.get('kind','')).strip() in FEED_TYPES for r in rows):
+                                    raise ValueError('Используйте форму каталога')
+                            n=ingest(db,rows,now())
+                            msg=f'Добавлено {n}. Повторов {len(rows)-n}.'
                     except (ValueError,csv.Error) as exc:
                         msg='Пакет отклонён. '+str(exc)[:160]
                     self.send_response(303)

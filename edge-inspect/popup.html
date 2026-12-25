@@ -13,6 +13,9 @@ table{width:100%;border-collapse:collapse;font:12px system-ui;font-variant-numer
 th,td{text-align:right;padding:7px 5px;border-bottom:1px solid #e6edef}th:first-child,td:first-child{text-align:left}
 th{position:sticky;top:0;background:#e1ecee}.up{color:#993d18}.down{color:#00695e}
 #history{flex:1;min-width:0}#export{font-size:12px}#details{white-space:pre-line;font-size:12px}
+#profile{display:grid;grid-template-columns:1fr 1fr;gap:4px}summary{cursor:pointer;color:#00695e;font-weight:600}
+td:first-child{max-width:180px;overflow-wrap:anywhere}td small{display:block;font-size:11px}tr{cursor:pointer}
+#filter{margin-top:5px}#quality{font-size:12px}#scroll{max-height:180px}
 </style></head>
 <body>
 <header>СПЕКУЛЯНТ · 0.3.4 <small>Локально · UTC+5</small></header>
@@ -21,12 +24,15 @@ th{position:sticky;top:0;background:#e1ecee}.up{color:#993d18}.down{color:#00695
 <div class="row"><label>Город поиска<select id="city"><option value="">Выберите город</option><option>Тюмень</option><option>Новый Уренгой</option></select></label>
 <label>Код выборки<input id="code" maxlength="48" placeholder="Например, SSD-512"></label></div>
 <small>Одинаковый код для одного поиска и набора фильтров. Без личных данных.</small>
+<details><summary>Эталон товара · фильтр</summary><div id="profile"></div>
+<small>Только для этой выборки. Заполните до сохранения. Пустые обязательные поля требуют проверки. Для SSD укажите объём, интерфейс и форм-фактор.</small></details>
 <button id="save" disabled>Сохранить и сравнить</button>
 <div id="message" role="status"></div>
 <div class="row"><select id="history" aria-label="Снимок"></select><button id="export" disabled>JSON ↓</button></div>
-<p id="stats"></p>
-<div id="scroll"><table><thead><tr><th>ID</th><th>Было ₽</th><th>Стало ₽</th><th>Разница ₽</th></tr></thead><tbody id="rows"></tbody></table></div>
+<select id="filter" aria-label="Фильтр"><option value="all">Все объявления</option><option value="auto_ok">Сопоставимые</option><option value="review">Проверить</option><option value="rejected">Исключённые</option></select>
+<p id="quality"></p><p id="stats"></p>
+<div id="scroll"><table><thead><tr><th>Товар / ID</th><th>Было ₽</th><th>Стало ₽</th><th>Разница ₽</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p id="details"></p>
 <small>Для повторной проверки откройте выдачу заново. Отсутствие ID на странице не означает снятия объявления.</small>
-<script src="inspect.js"></script><script src="history.js"></script><script src="popup.js"></script>
+<script src="inspect.js"></script><script src="history.js"></script><script src="matching.js"></script><script src="popup.js"></script>
 </body></html>

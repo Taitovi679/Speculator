@@ -10,7 +10,7 @@ def test_window(browser):
     def fixture(route):
         # Every request is fulfilled in memory or aborted, including the mock origin.
         name = route.request.url.split('/')[-1]
-        if name in ('popup.html','popup.js','inspect.js','history.js'):
+        if name in ('popup.html','popup.js','inspect.js','history.js','matching.js'):
             route.fulfill(path=ROOT/name)
         else:
             route.abort()
@@ -21,12 +21,13 @@ def test_window(browser):
         window.chrome.scripting = {executeScript: async ({func}) => {
           const [t,pairs] = JSON.parse(decodeURIComponent(location.hash.slice(1)));
           if (!document.querySelector('article')) {
-            for (const [id,p] of pairs) {
+            for (const [id,p,description] of pairs) {
               const item = document.createElement('article');
               item.dataset.marker = 'item';
               item.dataset.itemId = id;
               item.innerHTML = '<meta itemprop="price" content="'+p+'"><meta itemprop="priceCurrency" content="RUB">';
-              document.body.append(item);
+              if (description) item.insertAdjacentHTML('beforeend',description);
+            document.body.append(item);
             }
           }
           return [{result:{...func(),documentTime:t}}];
@@ -72,10 +73,37 @@ def test_window(browser):
     data = json.loads(export.value.path().read_text('utf8'))
     assert len(data['snapshots']) == 4 and data['snapshots'][1]['entries'][0] == ['123456',1025]
     assert 'avito.ru' not in str(data)
+    spec = ('<li>Бренд: Samsung</li><li>Модель: EVO</li><li>Объём: 1 ТБ</li>'
+            '<li>Состояние: Новый</li><li>Комплект: коробка</li><li>Артикул: S1</li>')
+    open_popup(500,[['456780',99,'<h3>Samsung EVO 1 TB</h3>'+spec],
+                    ['456781',88,'<h3>SSD 512 ГБ</h3>'],
+                    ['456782',77,'<h3>SSD 1 ТБ</h3>'],
+                    ['456783',66,'<h3>SSD user@example.org</h3>']])
+    page.click('summary')
+    for key,value in dict(brand='Samsung',sku='S1',model='EVO',variant='1 TB',
+                          condition='Новый',kit='коробка').items():
+        page.fill('#ref-'+key,value)
+    page.click('#save',timeout=4000)
+    page.wait_for_function('items.length===5')
+    for key,count in [('auto_ok',1),('rejected',1),('review',2)]:
+        page.select_option('#filter',key)
+        assert page.locator('#rows tr').filter(has_not_text='Вне выборки').count()==count, page.inner_text('#rows')
+    with page.expect_download(timeout=4000) as export:
+        page.click('#export')
+    raw = export.value.path().read_text('utf8')
+    assert 'user@example.org' not in raw
+    import tempfile
+    from contextlib import closing
+    from datetime import datetime,timezone
+    import desk,edge_import
+    with tempfile.TemporaryDirectory() as tmp, closing(desk.connect(Path(tmp))) as db:
+        assert edge_import.ingest(db,json.loads(raw),datetime.now(timezone.utc)) == (9,1)
+        assert edge_import.ingest(db,json.loads(raw),datetime.now(timezone.utc)) == (0,0)
+        assert db.execute('SELECT sku FROM observations').fetchone()[0]=='S1'
     page.locator('h1').evaluate("el => el.textContent='Доступ ограничен'")
     assert page.evaluate('inspectCards()') == {'stop':True}
     context.close()
-    print('Edge: four snapshots, duplicate, conflict, return, city, history, export and stop OK')
+    print('Edge: five snapshots, SQLite, duplicate, conflict, return, city, history, export and stop OK')
 
 
 if __name__ == '__main__':
