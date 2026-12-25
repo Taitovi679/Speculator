@@ -19,7 +19,13 @@ td:first-child{max-width:180px;overflow-wrap:anywhere}td small{display:block;fon
 </style></head>
 <body>
 <header>СПЕКУЛЯНТ · 0.3.4 <small>Локально · UTC+5</small></header>
-<h1>История цен Авито</h1>
+<details><summary>Подключение SQLite и Pepper</summary>
+<label>Ключ из SOURCES.bat<input type="text" style="-webkit-text-security:disc" id="pair" autocomplete="off"></label>
+<label>Автосбор из открытой ленты Pepper · город сравнения<select id="market">
+<option value="">Выключен</option><option>Тюмень</option><option>Новый Уренгой</option></select></label>
+<p><button id="connect">Подключить</button> <button id="disconnect">Отключить</button></p>
+<small>Откройте ленту Pepper после подключения. Сохраняйте только разрешённые данные.</small>
+</details><p id="sync"></p><h1>История цен Авито</h1>
 <p id="info">Проверяю открытую вкладку…</p>
 <div class="row"><label>Город поиска<select id="city"><option value="">Выберите город</option><option>Тюмень</option><option>Новый Уренгой</option></select></label>
 <label>Код выборки<input list="codes" id="code" maxlength="48" placeholder="Например, SSD-512"></label></div>

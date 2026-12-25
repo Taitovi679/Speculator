@@ -1,0 +1,54 @@
+// Read only rendered deal cards. No navigation, refresh, or network API.
+function pepperCards() {
+  if (/captcha|проверка браузера|доступ ограничен|access denied|войдите в профиль/i.test(document.title)
+      || [...document.querySelectorAll('input[type=password]')].some(x=>x.getClientRects().length) || document.querySelector('iframe[src*="captcha" i],#captcha')) return null;
+  const found=new Map();
+  for (const card of document.querySelectorAll('article,[data-testid="deal-card"],.thread--deal')) {
+    if (!card.getClientRects().length || card.matches('.expired,.thread--expired') ||
+        /истекла|акция завершена|скидка закончилась/i.test(card.innerText)) continue;
+    const link=card.querySelector('a.thread-title--list,a[href*="/deals/"],a[href*="/discounts/"]');
+    if (!link?.href) continue;
+    const url=new URL(link.href);
+    const id=url.pathname.match(/^\/(?:deals|discounts)\/(?:[^/]+-)?([0-9]{3,15})\/?$/)?.[1];
+    if (!id || !/^https:\/\/(www\.)?pepper\.ru$/.test(url.origin)) continue;
+    const title=(card.querySelector('h2,h3,.thread-title,[itemprop=name]')?.innerText ||
+      link.innerText || link.title || '').replace(/\s+/g,' ').trim();
+    if (!title || title.length>160 || /@|https?:|www\.|t\.me|(?:\d[ ()+.-]*){10}|телефон|ватсап|whatsapp|телеграм|позвон|контакт|адрес|улица/iu.test(title)) continue;
+    const prices=new Set();
+    for (const node of card.querySelectorAll('.thread-price,[data-testid="deal-price"],[itemprop=price],.deal-price')) {
+      if (node.closest('s,del') || !node.getClientRects().length) continue;
+      const match=node.innerText.trim().match(/^(\d{1,3}(?:\s\d{3})+|\d+)(?:[.,](\d{1,2}))?\s*(?:₽|руб\.?|р\.)$/iu);
+      prices.add(match?Number(match[1].replace(/\s/g,''))*100+Number((match[2]||'').padEnd(2,'0')):0);
+    }
+    const [amount]=prices;
+    if (prices.size!==1 || !amount || amount>=1e11) continue;
+    const old=found.get(id);
+    found.set(id,old===null || (old && (old.amount!==amount || old.title!==title))?null:{id,title,amount});
+  }
+  return [...found.values()].filter(Boolean);
+}
+async function watchPepper() {
+  if (!await chrome.runtime.sendMessage({type:'enabled'})) return;
+  const seen=new Map();
+  let timer;
+  const observer=new MutationObserver(()=>{
+    clearTimeout(timer);
+    timer=setTimeout(read,800);
+  });
+  async function read() {
+    const cards=pepperCards();
+    if (!cards) return observer.disconnect();
+    const rows=cards.filter(x=>seen.get(x.id)!==x.amount);
+    for(let i=0;i<rows.length;i+=200) {
+      const items=rows.slice(i,i+200);
+      items.forEach(x=>seen.set(x.id,x.amount));
+      if (!await chrome.runtime.sendMessage({type:'pepper',items})) {
+        items.forEach(x=>seen.delete(x.id));
+        return;
+      }
+    }
+  }
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+  await read();
+}
+watchPepper().catch(()=>{});

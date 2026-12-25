@@ -6,6 +6,8 @@ ROOT = Path(__file__).parent / 'edge-inspect'
 
 
 def test_window(browser):
+    from bridge_browser_test import test_bridge
+    test_bridge(browser)
     context = browser.new_context(service_workers='block',locale='ru-RU')
     def fixture(route):
         # Every request is fulfilled in memory or aborted, including the mock origin.
@@ -79,7 +81,7 @@ def test_window(browser):
                     ['456781',88,'<h3>SSD 512 ГБ</h3>'],
                     ['456782',77,'<h3>SSD 1 ТБ</h3>'],
                     ['456783',66,'<h3>SSD user@example.org</h3>']])
-    page.click('summary')
+    page.click('summary:has-text("Эталон товара")')
     for key,value in dict(brand='Samsung',sku='S1',model='EVO',variant='1 TB',
                           condition='Новый',kit='коробка').items():
         page.fill('#ref-'+key,value)
@@ -103,7 +105,7 @@ def test_window(browser):
     open_popup(600,[[str(670001+i),p,'<h3>Kingston NV3 1 TB</h3>'] for i,p in enumerate([99,101,110])])
     page.fill('#code','SSD 1 TB')
     page.wait_for_function("!document.querySelector('#save').disabled")
-    page.click('details:first-of-type summary')
+    page.click('summary:has-text("Эталон товара")')
     page.click('#suggest')
     assert page.input_value('#ref-variant')=='1tb'
     page.click('#save')

@@ -1,9 +1,37 @@
 {
   "manifest_version": 3,
   "name": "Спекулянт · история цен",
-  "version": "0.3.4.4", "version_name": "0.3.4.4 · сопоставление",
-  "description": "Локальная история цен по ID на открытой странице Авито. Без фоновых запросов.",
-  "permissions": ["activeTab", "scripting"],
-  "action": {"default_popup": "popup.html", "default_title": "Сравнить цены"},
-  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"}
+  "version": "0.3.4.5",
+  "version_name": "0.3.4.5 · SQLite",
+  "description": "Авито и Pepper из открытых вкладок в локальную базу.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Сравнить цены"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:8731"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.pepper.ru/*",
+        "https://pepper.ru/*"
+      ],
+      "js": [
+        "pepper.js"
+      ]
+    }
+  ]
 }

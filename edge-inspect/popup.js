@@ -128,8 +128,10 @@ el('save').onclick = async () => {
       }
       for (const product of Object.values(page.products)) product.hints=hints(product.title,product.attrs);
       const stamp=new Date().toISOString();
-      await snapshots(city,code,{city,code,observed_at:stamp,available_at:stamp,
-        documentTime:page.documentTime,entries:page.entries,products:page.products,profile});
+      const snapshot={city,code,observed_at:stamp,available_at:stamp,
+        documentTime:page.documentTime,entries:page.entries,products:page.products,profile};
+      await snapshots(city,code,snapshot);
+      if (chrome.runtime?.sendMessage) chrome.runtime.sendMessage({type:'avito',snapshot}).then(syncStatus).catch(()=>{});
       localStorage.setItem('last:'+city,code);
       message='Сохранено ID: '+page.pairs+'.';
     }
@@ -181,3 +183,30 @@ el('city').onchange=()=>refresh();
     (city?'':' · Город не распознан, запись отключена.');
   await refresh();
 })();
+
+async function syncStatus() {
+  const data=await chrome.storage.local.get(null);
+  const n=Object.keys(data).filter(k=>k.startsWith('queue:')).length;
+  el('sync').textContent=(data.key?(data.status||'Ключ сохранён'):'SQLite отключена')+' · очередь '+n;
+}
+if (chrome.storage?.local) {
+  chrome.storage.local.get('city').then(data=>{el('market').value=data.city||'';});
+  chrome.storage.onChanged.addListener(syncStatus);
+  syncStatus();
+  el('connect').onclick=async()=>{
+    const key=el('pair').value.trim() || (await chrome.storage.local.get('key')).key;
+    if (!/^[a-f0-9]{64}$/.test(key||'')) {
+      el('sync').textContent='Вставьте ключ из диспетчера источников.';
+      return;
+    }
+    await chrome.storage.local.set({key,city:el('market').value,status:'Ключ сохранён'});
+    el('pair').value='';
+    await chrome.runtime.sendMessage({type:'sync'});
+    await syncStatus();
+  };
+  el('disconnect').onclick=async()=>{
+    await chrome.storage.local.remove(['key','city','status']);
+    el('market').value='';
+    el('pair').value='';
+  };
+}
