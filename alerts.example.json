@@ -1,0 +1,12 @@
+{
+  "pepper": {
+    "enabled": false,
+    "path": "C:/Mail/Local Folders/Pepper",
+    "rules": [{"keyword": "SSD-512", "sku": "SSD-512", "city": "Тюмень"}]
+  },
+  "avito": {
+    "enabled": false,
+    "path": "C:/Mail/Local Folders/Avito",
+    "rules": [{"keyword": "SSD-512", "sku": "SSD-512", "city": "Новый Уренгой"}]
+  }
+}

@@ -131,6 +131,7 @@ def diagnostic(db,clock):
 
 def page(db,clock,note='',token=None,root=ROOT):
     import collector
+    import alerts
     from dashboard import dashboard
     records,cards=diagnostic(db,clock)
     def table(headers,rows):
@@ -171,7 +172,7 @@ def page(db,clock,note='',token=None,root=ROOT):
     <br><strong>{escape(note)}</strong></header>
     <section><h2>Повторная проверка и цены</h2>
     {table(['SKU','Город','Код','Сигнал','₽','Окно UTC+5','Проверка','Магазин ₽','Аналоги','Медиана ₽','История'],cards) if cards else 'Нет сигналов. Сначала добавьте наблюдение типа «Сигнал Pepper».'}
-    <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{form}{feeds.preview(root,db,clock,token,select)}
+    <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{alerts.panel(db,token)}{form}{feeds.preview(root,db,clock,token,select)}
     <section><h2>Покрытие ручных наблюдений</h2>{table(['Источник','Записей','Последнее наблюдение','Свежесть'],sources)}
     <h2>Автосбор из локальных выгрузок</h2>{table(collector.HEADERS,collector.status(db))}
     <h2>Внешние подключения выключены</h2>{table(['Источник','Основание'],SOURCES.items())}

@@ -10,3 +10,6 @@ sources.html
 quarantine.txt
 *.zip
 private/
+
+*.eml
+*.mbox

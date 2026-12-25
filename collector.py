@@ -136,6 +136,8 @@ def scan(root=desk.ROOT, clock=None):
                     db.execute('RELEASE batch')
                     db.execute('INSERT INTO intake VALUES(?,?,?,?,?)', (*key, received, state, added))
                     print(adapter.name, digest[:12], state, added)
+        import alerts
+        errors += alerts.scan(root, db, clock)
     return errors
 
 

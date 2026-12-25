@@ -192,6 +192,9 @@ if __name__=='__main__':
             with closing(desk.connect()) as db:
                 for row in collector.status(db):
                     print(' | '.join(map(str,row)))
+                import alerts
+                for line in alerts.status(db):
+                    print(line)
         else:
             print('Pepper и Авито: локальных загрузок пока нет')
     elif args.action=='init-db':
