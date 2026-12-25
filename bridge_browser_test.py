@@ -41,9 +41,17 @@ def test_bridge(browser):
     assert received[0]['items']==[dict(id='123456',title='SSD SNV3S/1000G',amount=529950)]
     page.evaluate("""document.querySelector('article').insertAdjacentHTML('afterend',
         '<article><h2><a href="https://pepper.ru/discounts/x-987654">Disk</a></h2><span class="thread-price">500 ₽</span></article>')""")
-    page.wait_for_function("seenCount => data.status && Object.keys(data).length===3 && performance.now()>seenCount",
+    page.wait_for_function("seenCount => data.status && !Object.keys(data).some(k=>k.startsWith('queue:')) && performance.now()>seenCount",
                            arg=page.evaluate('performance.now()')+1300)
+    assert 'с ценой 2' in page.evaluate('data.pepperReport')
     assert received[-1]['items'][0]['id']=='987654'
+    page.set_content("""<article class="deal-card" data-gtm-deal-id="432100">
+       <div class="custom-card-title"><a href="https://www.pepper.ru/deals/item-432100">Test item</a></div>
+       <div><div class="font-bold text-primary">3 501,99₽</div>
+       <div class="line-through font-bold text-primary">7 999₽</div></div></article>""")
+    assert page.evaluate('pepperCards()')==[dict(id='432100',title='Test item',amount=350199)]
+    page.evaluate("document.querySelector('article').dataset.gtmDealId='111111'")
+    assert page.evaluate('pepperCards()')==[]
     page.evaluate("""async()=>{sender.url=chrome.runtime.getURL('popup.html');
       await chrome.runtime.sendMessage({type:'avito',snapshot:{code:'test'}})}""")
     assert received[-1]['schema']=='speculator.edge.v2'

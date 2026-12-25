@@ -187,6 +187,7 @@ el('city').onchange=()=>refresh();
 async function syncStatus() {
   const data=await chrome.storage.local.get(null);
   const n=Object.keys(data).filter(k=>k.startsWith('queue:')).length;
+  el('pepperReport').textContent=data.city ? 'Pepper · '+data.city+' · '+(data.pepperReport||'Откройте ленту') : '';
   el('sync').textContent=(data.key?(data.status||'Ключ сохранён'):'SQLite отключена')+' · очередь '+n;
 }
 if (chrome.storage?.local) {
@@ -199,7 +200,7 @@ if (chrome.storage?.local) {
       el('sync').textContent='Вставьте ключ из диспетчера источников.';
       return;
     }
-    await chrome.storage.local.set({key,city:el('market').value,status:'Ключ сохранён'});
+    await chrome.storage.local.set({key,city:el('market').value,pepperReport:'',status:'Ключ сохранён'});
     el('pair').value='';
     await chrome.runtime.sendMessage({type:'sync'});
     await syncStatus();

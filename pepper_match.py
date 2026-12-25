@@ -25,6 +25,10 @@ def index(db, clock, root=None):
         threshold = max(.95,float(json.loads((root/'config.json').read_text('utf8')).get('confidence',.95)))
     profiles = dict(db.execute('SELECT sku,title FROM pepper_profiles WHERE saved<=? ORDER BY saved,rowid',
                                (clock.isoformat(),)))
+    # Keep deal-specific facts separate from shared, manually checked SKU profiles.
+    for city,deal,minute,title in db.execute('''SELECT city,deal,minute,title FROM pepper_inbox
+            WHERE stamp<=? ORDER BY stamp''',(clock.replace(tzinfo=TZ).astimezone(timezone.utc).isoformat(),)):
+        profiles.setdefault((city,'P-'+deal,minute),title)
     latest = {}
     if not db.execute("SELECT 1 FROM sqlite_master WHERE name='edge_history'").fetchone():
         return profiles,latest,threshold
@@ -48,11 +52,35 @@ def index(db, clock, root=None):
     return profiles,latest,threshold
 
 
+def preview(title,city,source):
+    """Model-only candidates are never added to financial observations."""
+    values = identify(title,{},partial=True)
+    if not values or not values['brand'] or not values['model']:
+        return ''
+    prices = []
+    for (place,_),row in source[1].items():
+        if place!=city or not row:
+            continue
+        _,amount,fields,_ = row
+        if all(not values[k] or not fields[k] or fields[k]==values[k] for k in KEYS):
+            prices.append(amount)
+    label = ' '.join(values[k] for k in ('brand','model','variant')).strip()
+    return f'{label} · кандидатов Авито за сутки {len(prices)}' + (
+        f' · от {min(prices)/100:.2f} ₽ · до проверки вне расчёта' if prices else '')
+
+
 def compare(signal, city, ads, source):
     profiles,latest,threshold = source
     sku = signal['sku']
-    title = profiles.get(sku) or sku
+    deal = profiles.get((signal['city'],signal['ref'],signal['observed']))
+    title = profiles.get(sku) or deal or sku
     target = identify(title,{'sku':sku})
+    if deal and target:
+        facts = identify(deal,{'sku':sku},partial=True)
+        if not facts or any(facts[k] and target[k] and facts[k]!=target[k] for k in KEYS):
+            ads.clear()
+            return 'Конфликт профиля и акции Pepper · проверьте характеристики'
+        target = {k:target[k] or facts[k] for k in KEYS}
     if not target:
         return ''
     pending = []

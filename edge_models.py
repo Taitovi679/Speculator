@@ -18,6 +18,7 @@ def norm(value):
     s = catalog.norm(value)
     s = re.sub(r'^(\d+)тб$',r'\1tb',s)
     s = re.sub(r'^(\d+)гб$',r'\1gb',s)
+    s = re.sub(r'^(\d+)(mm|cm|pa)$',lambda m:m[1]+{'mm':'мм','cm':'см','pa':'па'}[m[2]],s)
     if s.replace('/','') in RULES['parts']:
         return s.replace('/','')
     return ALIASES.get(s,s)
@@ -39,6 +40,8 @@ def recognize(title,attrs):
         values['model'] = {norm(x) for x in tokens(text,RULES['models'][brand])}
     for key,pattern in RULES['attributes'].items():
         values[key] = {norm(x) for x in tokens(text,pattern)}
+    if brand in RULES['dimensions']:
+        values['variant'].update(norm(x) for x in tokens(text,RULES['dimensions'][brand]))
     parts = {norm(x.replace('/','')) for x in re.findall(r'[a-z0-9]+(?:[/-][a-z0-9]+)*',text)}
     parts.add(norm(attrs.get('sku')).replace('/',''))
     for part in parts & RULES['parts'].keys():

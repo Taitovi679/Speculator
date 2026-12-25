@@ -71,3 +71,43 @@ class Bridge(unittest.TestCase):
         self.assertEqual(self.send(payload),1)
         self.assertEqual(self.send(payload),0)
         self.assertEqual(self.db.execute('select amount from edge_history').fetchone()[0],525000)
+
+    def test_from_deal_to_profit(self):
+        import edge_import
+        import pepper_match
+        clock=datetime(2026,1,1,12,tzinfo=desk.TZ)
+        city='Тюмень'
+        stamp=clock.isoformat()
+        self.item.update(title='УШМ Makita GA5030RX9 125 мм новая полный комплект',amount=520000)
+        self.payload['stamp']=(clock-timedelta(hours=3)).isoformat()
+        bridge.pepper(self.db,self.payload,clock)
+        self.assertEqual(self.db.execute("SELECT sku FROM observations").fetchone()[0],'GA5030RX9')
+        products={str(110000+i):dict(title=t,attrs={}) for i,t in enumerate(
+            ['Makita GA5030RX9 125mm новая полный комплект']*5+
+            ['Makita GA5030RX9 б/у полный комплект','Makita GA5030RX9 230 мм',
+             'Makita GA9070X1 новая полный комплект','Makita GA5030RX9'])}
+        snapshot=dict(city=city,code='tools',documentTime=1,observed_at=stamp,available_at=stamp,
+                      entries=[[k,1500000] for k in products],products=products)
+        edge_import.ingest(self.db,dict(schema='speculator.edge.v2',currency='RUB',unit='kopecks',
+                                        snapshots=[snapshot]),clock)
+        local=clock.replace(tzinfo=None)
+        cfg=json.loads((self.root/'config.json').read_text('utf8'))
+        cfg.update(date='2026-01-01',source='test',retail={'GA5030RX9':1550000},freight=30000)
+        (self.root/'rates.local.json').write_text(json.dumps({city:cfg}),'utf8')
+        self.assertNotIn('3 736,25',desk.page(self.db,local,root=self.root))
+        desk.ingest(self.db,[dict(kind='store',city=city,ref='P-123456',sku='GA5030RX9',
+                                  observed='2026-01-01T11:00',rub=5200)],local)
+        body=desk.page(self.db,local,root=self.root)
+        self.assertIn('Edge принято 5 · проверить 1',body)
+        self.assertIn('3 736,25',body)
+        pepper_match.save(self.db,dict(sku='GA5030RX9',pepper_title='Makita GA5030RX9 б/у'),local)
+        self.assertNotIn('3 736,25',desk.page(self.db,local,root=self.root))
+
+    def test_model_review(self):
+        import edge_models
+        self.assertIsNone(edge_models.identify('Щётки для Makita GA5030RX9',{}))
+        self.assertIsNone(edge_models.identify('Makita GA5030RX9 230мм',{}))
+        self.item['title']='Коммутатор Tenda SM108 8 портов'
+        self.send(self.payload)
+        self.assertIn('tenda sm108',desk.page(self.db,desk.now(),token='test',root=self.root))
+        self.assertFalse(self.db.execute('SELECT * FROM observations').fetchone())

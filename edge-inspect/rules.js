@@ -36,7 +36,11 @@ const productRules = {
     "Corsair": "corsair",
     "MSI": "msi",
     "Goodram": "goodram",
-    "Hiksemi": "hiksemi"
+    "Hiksemi": "hiksemi",
+    "Makita": "makita|макита",
+    "Tenda": "tenda",
+    "Dreame": "dreame",
+    "Electrolux": "electrolux"
   },
   "models": {
     "Kingston": "nv[ -]?[123]|a[ -]?400|kc[ -]?(?:3000|2500|600)|xs[ -]?[12]000|fury renegade",
@@ -68,7 +72,11 @@ const productRules = {
     "Seagate": "firecuda (?:510|520|530|540)(?:r)?|barracuda (?:120|q5)",
     "SanDisk": "ssd plus|ultra 3d|extreme(?: pro)? portable v2",
     "MSI": "spatium m[0-9]{3}(?: pro)?",
-    "Gigabyte": "aorus gen[45] [0-9]{4}e?"
+    "Gigabyte": "aorus gen[45] [0-9]{4}e?",
+    "Makita": "ga[0-9]{4}[a-z0-9]{0,5}",
+    "Tenda": "sm[0-9]{3}[a-z]?",
+    "Electrolux": "ei[sht][0-9]{5}[a-z]*",
+    "Dreame": "f[0-9]{1,2}(?: pro| plus| ultra)?"
   },
   "attributes": {
     "variant": "[0-9]{1,5}[ ]?(?:тб|tb|гб|gb)",
@@ -209,7 +217,23 @@ const productRules = {
       "Crucial",
       "MX500",
       "2tb"
+    ],
+    "ga5030rx9": [
+      "Makita",
+      "GA5030RX9",
+      "125мм"
+    ],
+    "ga9070x1": [
+      "Makita",
+      "GA9070X1",
+      "230мм"
     ]
   },
-  "exclude": "чехол|адаптер|переходник|радиатор для|муляж|реплика|подделка|аналог |не новый|как новый|без диска|только коробка|для (?:iphone|айфон|samsung|ssd|galaxy)|[0-9]+[ ]?[xх×][ ]?[0-9]+[ ]?(?:tb|тб|gb|гб)"
+  "exclude": "чехол|адаптер|переходник|радиатор для|муляж|реплика|подделка|аналог |не новый|как новый|без диска|только коробка|для (?:iphone|айфон|samsung|ssd|galaxy)|[0-9]+[ ]?[xх×][ ]?[0-9]+[ ]?(?:tb|тб|gb|гб)|щ[её]тк[иа] для|запасные части|для (?:makita|макита|dreame|электролюкс|electrolux|tenda)|запчасти|ротор |якорь |редуктор ",
+  "dimensions": {
+    "Makita": "[0-9]{2,3} ?(?:мм|mm)",
+    "Tenda": "[0-9]{1,2} ?порт(?:а|ов)?",
+    "Dreame": "[0-9]{1,2} ?[0-9]{3} ?(?:па|pa)",
+    "Electrolux": "[0-9]{2} ?(?:см|cm)"
+  }
 };

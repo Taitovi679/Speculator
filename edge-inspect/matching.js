@@ -4,6 +4,7 @@ const required = Object.keys(fields).slice(0,6);
 function norm(value) {
   const base=(value||'').normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'')
     .replace(/^(\d+)(?:тб|tb)$/,'$1tb').replace(/^(\d+)(?:гб|gb)$/,'$1gb')
+    .replace(/^(\d+)(mm|cm|pa)$/,(_,n,u)=>n+({mm:'мм',cm:'см',pa:'па'})[u])
     .replace(/^б\/у$/,'бу');
   if (Object.hasOwn(productRules.parts,base.replaceAll("/",""))) return base.replaceAll("/","");
   return Object.hasOwn(productRules.aliases,base)?productRules.aliases[base]:base;

@@ -6,17 +6,17 @@ function pepperCards() {
   for (const card of document.querySelectorAll('article,[data-testid="deal-card"],.thread--deal')) {
     if (!card.getClientRects().length || card.matches('.expired,.thread--expired') ||
         /истекла|акция завершена|скидка закончилась/i.test(card.innerText)) continue;
-    const link=card.querySelector('a.thread-title--list,a[href*="/deals/"],a[href*="/discounts/"]');
+    const link=card.querySelector('.custom-card-title a[href]') || card.querySelector('a.thread-title--list,a[href*="/deals/"],a[href*="/discounts/"]');
     if (!link?.href) continue;
     const url=new URL(link.href);
     const id=url.pathname.match(/^\/(?:deals|discounts)\/(?:[^/]+-)?([0-9]{3,15})\/?$/)?.[1];
-    if (!id || !/^https:\/\/(www\.)?pepper\.ru$/.test(url.origin)) continue;
-    const title=(card.querySelector('h2,h3,.thread-title,[itemprop=name]')?.innerText ||
+    if (!id || (card.dataset.gtmDealId && card.dataset.gtmDealId!==id) || !/^https:\/\/(www\.)?pepper\.ru$/.test(url.origin)) continue;
+    const title=(card.querySelector('.custom-card-title,h2,h3,.thread-title,[itemprop=name]')?.innerText ||
       link.innerText || link.title || '').replace(/\s+/g,' ').trim();
     if (!title || title.length>160 || /@|https?:|www\.|t\.me|(?:\d[ ()+.-]*){10}|телефон|ватсап|whatsapp|телеграм|позвон|контакт|адрес|улица/iu.test(title)) continue;
     const prices=new Set();
-    for (const node of card.querySelectorAll('.thread-price,[data-testid="deal-price"],[itemprop=price],.deal-price')) {
-      if (node.closest('s,del') || !node.getClientRects().length) continue;
+    for (const node of card.querySelectorAll('.custom-card-title + div > .font-bold.text-primary,.thread-price,[data-testid="deal-price"],[itemprop=price],.deal-price')) {
+      if (node.closest('s,del,.line-through') || getComputedStyle(node).textDecorationLine.includes('line-through') || !node.getClientRects().length) continue;
       const match=node.innerText.trim().match(/^(\d{1,3}(?:\s\d{3})+|\d+)(?:[.,](\d{1,2}))?\s*(?:₽|руб\.?|р\.)$/iu);
       prices.add(match?Number(match[1].replace(/\s/g,''))*100+Number((match[2]||'').padEnd(2,'0')):0);
     }
@@ -30,13 +30,18 @@ function pepperCards() {
 async function watchPepper() {
   if (!await chrome.runtime.sendMessage({type:'enabled'})) return;
   const seen=new Map();
-  let timer;
+  let timer, lastReport;
   const observer=new MutationObserver(()=>{
-    clearTimeout(timer);
-    timer=setTimeout(read,800);
+    timer??=setTimeout(()=>{timer=null;read().catch(()=>observer.disconnect());},800);
   });
   async function read() {
     const cards=pepperCards();
+    const count=document.querySelectorAll('article,[data-testid="deal-card"],.thread--deal').length;
+    const report=cards ? 'Карточек '+count+' · с ценой '+cards.length : 'Остановка · проверка доступа';
+    if (report!==lastReport) {
+      lastReport=report;
+      await chrome.runtime.sendMessage({type:'report',report});
+    }
     if (!cards) return observer.disconnect();
     const rows=cards.filter(x=>seen.get(x.id)!==x.amount);
     for(let i=0;i<rows.length;i+=200) {

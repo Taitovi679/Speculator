@@ -65,6 +65,9 @@ def confirm(db,data,clock):
         row = db.execute('SELECT * FROM pepper_inbox WHERE rowid=?',(data['deal'],)).fetchone()
         if not row or known(db,row):
             raise ValueError('Сигнал недоступен или уже добавлен')
+        sku=data['sku'].strip().upper()
+        if not edge_models.identify(row['title'],{'sku':sku},partial=True):
+            raise ValueError('Конфликт артикула или несопоставимое предложение')
         publish(db,row['city'],row['deal'],row['minute'],row['amount'],data['sku'],clock)
 
 
@@ -73,7 +76,8 @@ def known(db,r):
                       (r['city'],'P-'+r['deal'])).fetchone()
 
 
-def panel(db,root,token):
+def panel(db,root,token,source):
+    import pepper_match
     if not token:
         return ''
     out = f"""<section><h2>Edge → SQLite · Pepper и Авито</h2>
@@ -86,6 +90,8 @@ def panel(db,root,token):
           ORDER BY stamp DESC LIMIT 100'''):
         signal = known(db,r)
         out += f"<p>{r['minute']} · {r['city']} · P-{r['deal']} · {escape(r['title'])} · {r['amount']/100:.2f} ₽</p>"
+        if not signal:
+            out += escape(pepper_match.preview(r['title'],r['city'],source))
         if signal:
             out += 'Сигнал · '+escape(signal[0])
         else:

@@ -47,6 +47,10 @@ async function handle(msg,sender) {
   if (!popup && !pepper) return false;
   const cfg=await store.get(['key','city']);
   if (pepper && msg.type==='enabled') return Boolean(cfg.key && cfg.city);
+  if (pepper && cfg.city && cfg.key && msg.type==='report') {
+    await store.set({pepperReport:String(msg.report).slice(0,90)+' · '+new Date().toLocaleTimeString()});
+    return true;
+  }
   if (popup && msg.type==='sync') {
     await sync(true);
     return true;

@@ -20,6 +20,10 @@ function recognize(text,attrs={}) {
     const found=[...new Set(tokens(text,re).map(norm))];
     if (found.length) result[k]=found;
   }
+  if (brand && productRules.dimensions[brand]) {
+    const dims=tokens(text,productRules.dimensions[brand]).map(norm);
+    if (dims.length) result.variant=[...new Set([...(result.variant||[]),...dims])];
+  }
   const parts=new Set([...(text.match(/[a-z0-9]+(?:[\/-][a-z0-9]+)*/g)||[]),attrs.sku||'']);
   for (const raw of parts) {
     const part=norm(raw.replaceAll('/',''));

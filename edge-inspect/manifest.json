@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Спекулянт · история цен",
-  "version": "0.3.4.5",
-  "version_name": "0.3.4.5 · SQLite",
+  "version": "0.3.4.6",
+  "version_name": "0.3.4.6 · SQLite",
   "description": "Авито и Pepper из открытых вкладок в локальную базу.",
   "permissions": [
     "activeTab",
