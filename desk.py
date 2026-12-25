@@ -131,6 +131,8 @@ def diagnostic(db,clock):
 
 def page(db,clock,note='',token=None,root=ROOT):
     import collector
+    import rechecks
+    checks = list(rechecks.rows(db,clock))
     import alerts
     from dashboard import dashboard
     records,cards=diagnostic(db,clock)
@@ -174,6 +176,9 @@ def page(db,clock,note='',token=None,root=ROOT):
     {table(['SKU','Город','Код','Сигнал','₽','Окно UTC+5','Проверка','Магазин ₽','Аналоги','Медиана ₽','История'],cards) if cards else 'Нет сигналов. Сначала добавьте наблюдение типа «Сигнал Pepper».'}
     <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{alerts.panel(db,token)}{form}{feeds.preview(root,db,clock,token,select)}
     <section><h2>Покрытие ручных наблюдений</h2>{table(['Источник','Записей','Последнее наблюдение','Свежесть'],sources)}
+    <h2>Авито · повторные наблюдения</h2><p>{rechecks.summary(checks)}</p>
+    {table(rechecks.HEADERS,checks[:100]) if checks else ''}
+    <p>До 100 строк. Полный список — python monitor.py rechecks. Изменение цены относительно предыдущего календарного дня, время UTC+5.</p>
     <h2>Автосбор из локальных выгрузок</h2>{table(collector.HEADERS,collector.status(db))}
     <h2>Прямые подключения к площадкам выключены</h2>{table(['Источник','Основание'],SOURCES.items())}
     <p>Состояние локальной базы. Доступность сайтов в реальном времени не проверяется. Расчёты только сценарные.</p></section></html>"""

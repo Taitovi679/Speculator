@@ -180,10 +180,22 @@ def run(root=ROOT):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['init-db','run','report','sources-status','eval-matching'])
+    parser.add_argument('action',choices=['rechecks','init-db','run','report','sources-status','eval-matching'])
     parser.add_argument('--week',type=int,choices=[1],default=1)
     args=parser.parse_args()
-    if args.action=='sources-status':
+    if args.action=='rechecks':
+        from contextlib import closing
+        import desk, rechecks
+        path = ROOT/'observations.sqlite'
+        data = []
+        if path.exists():
+            with closing(sqlite3.connect(path.as_uri()+'?mode=ro', uri=True)) as db:
+                data = list(rechecks.rows(db,desk.now()))
+        print(rechecks.summary(data))
+        print(' | '.join(rechecks.HEADERS))
+        for row in data:
+            print(' | '.join(map(str,row)))
+    elif args.action=='sources-status':
         print((ROOT/'docs/sources.md').read_text('utf-8'))
         import collector, desk
         from contextlib import closing
