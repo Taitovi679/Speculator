@@ -1,4 +1,6 @@
-# Спекулянт 0.3.4 · Edge 0.3.4.5 и SQLite
+# Спекулянт 0.3.4 · Edge 0.3.4.6 и SQLite
+
+[Проверка 0.3.4.6 в Microsoft Edge на снимке Pepper и двух выгрузках Авито](docs/pepper-replay.md).
 
 [Подключить Edge к SQLite и включить сбор открытой ленты Pepper](docs/bridge.md).
 
