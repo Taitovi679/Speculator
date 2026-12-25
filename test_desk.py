@@ -19,6 +19,21 @@ class Desk(unittest.TestCase):
         self.t=datetime(2026,1,1,12)
         self.row=dict(kind='signal',sku='SKU',city='Тюмень',ref='A',observed='2026-01-01T09:00',rub='100,11')
 
+    def test_pasted_rubles(self):
+        for price in ['2990,50','2 990.5 ₽','2\u00a0990,50 руб.','2\u202f990,5₽','2990.50 RUB']:
+            ingest(self.db,[dict(self.row,rub=price)],self.t)
+        self.assertEqual(self.db.execute('SELECT amount FROM observations').fetchall()[0][0],299050)
+        self.assertEqual(len(diagnostic(self.db,self.t)[0]),1)
+
+    def test_amount_validation(self):
+        for price in ['2 99','1 2 3','2990.999','-1','1,000.00','1 000–2 000 ₽','₽','']:
+            with self.assertRaises(ValueError):
+                ingest(self.db,[dict(self.row,rub=price)],self.t)
+        self.assertEqual(ingest(self.db,[dict(self.row,kind='absent',rub='')],self.t),1)
+        for price in ['30 ₽','0','30.1','1441','']:
+            with self.assertRaisesRegex(ValueError,'минуты'):
+                ingest(self.db,[dict(self.row,kind='minutes',rub=price)],self.t)
+
     def test_isolation(self):
         (self.root/'demo.sqlite').write_bytes(b'demo')
         self.assertEqual(diagnostic(self.db,self.t),([],[]))

@@ -57,6 +57,26 @@ def ingest(db,rows,clock):
         return insert_rows(db,rows,clock)
 
 
+def parse_amount(kind,price):
+    if kind=='minutes':
+        if not re.fullmatch(r'[0-9]{1,4}(?:[.,]0{1,2})?',price) or not 1<=Decimal(price.replace(',','.'))<=1440:
+            raise ValueError('Укажите целые минуты от 1 до 1440 без знака рубля')
+        return int(Decimal(price.replace(',','.'))*100)
+    if not price:
+        if kind=='absent':
+            return 0
+        raise ValueError('Сумма не заполнена. Введите цену, например 2990 или 2 990,50 ₽')
+    match=re.fullmatch(r'([0-9]{1,9}|[0-9]{1,3}(?:[ \u00a0\u202f\u2009][0-9]{3}){1,2})'
+                       r'([.,][0-9]{1,2})?[ \u00a0\u202f\u2009]*(?:₽|руб\.?|р\.?|RUB)?',price,re.I)
+    if not match:
+        raise ValueError('Проверьте сумму. Введите 2990, 2990.50 или 2 990,50 ₽. Не более двух знаков после запятой')
+    whole=''.join(match[1].split())
+    cents=int(whole)*100+int((match[2] or '')[1:].ljust(2,'0'))
+    if (kind=='absent')!=(cents==0):
+        raise ValueError('Нулевая сумма допустима только при отсутствии товара')
+    return cents
+
+
 def insert_rows(db,rows,clock):
     """Caller owns the transaction."""
     if not rows or len(rows)>5000:
@@ -80,15 +100,7 @@ def insert_rows(db,rows,clock):
                 raise ValueError('Нужна дата ГГГГ-ММ-ДДTчч:мм') from None
             if dt>clock or dt.strftime(FMT)!=t:
                 raise ValueError('Проверьте время, будущие даты запрещены')
-            if kind=='absent' and not price:
-                price='0'
-            if not re.fullmatch(r'\d{1,9}([.,]\d{1,2})?',price):
-                raise ValueError('Сумма в рублях, максимум две цифры после запятой')
-            cents=int(Decimal(price.replace(',','.'))*100)
-            if (kind=='absent')!=(cents==0):
-                raise ValueError('Нулевая сумма допустима только при отсутствии товара')
-            if kind=='minutes' and (cents%100 or cents>144000):
-                raise ValueError('Укажите целые минуты от 1 до 1440')
+            cents=parse_amount(kind,price)
             key=(kind,sku,city,ref,t)
             old=db.execute('SELECT amount FROM observations WHERE kind=? AND sku=? AND city=? AND ref=? AND observed=?',key).fetchone()
             if old:
@@ -159,8 +171,8 @@ def page(db,clock,note='',token=None,root=ROOT):
         <label>Точный артикул и вариант<input required name="sku" placeholder="Модель и комплектация"></label>
         <label>Код акции или ID объявления<input required name="ref"></label>
         <label>Время наблюдения · UTC+5<input required type="datetime-local" name="observed" value="{clock.strftime(FMT)}"></label>
-        <label>Сумма в рублях или минуты<input name="rub" placeholder="Для отсутствия оставьте пустым"></label></div>
-        <p>Для сигнала, магазина и истории используйте один код акции. На каждый новый сигнал задайте новый код. Для Авито укажите ID объявления. Перед добавлением сверьте состояние, модель и комплект. Не вводите личные данные.</p>
+        <label>Сумма в рублях или минуты<input name="rub" inputmode="decimal" placeholder="2 990,50 ₽ или 30"></label></div>
+        <p>Для цены подойдут 2990 или 2 990,50 ₽. Для времени введите целые минуты. Оставляйте поле пустым только для «Магазин · нет в наличии».</p><p>Для сигнала, магазина и истории используйте один код акции. На каждый новый сигнал задайте новый код. Для Авито укажите ID объявления. Перед добавлением сверьте состояние, модель и комплект. Не вводите личные данные.</p>
         <button>Сохранить локально</button></form>
         <details><summary>Импорт CSV или JSON</summary><form method="post"><input type="hidden" name="token" value="{token}">
         <p>Вставьте CSV с заголовком из template.csv или JSON-массив. Только разрешённые наблюдения.</p>
@@ -171,8 +183,8 @@ def page(db,clock,note='',token=None,root=ROOT):
     .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}}input,select,textarea,button{{display:block;width:100%;padding:11px;border:1px solid #aebfc6;border-radius:7px;box-sizing:border-box;font:inherit}}
     button{{width:auto;background:#007263;color:white;cursor:pointer}}summary{{cursor:pointer;margin-top:16px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:9px;border-bottom:1px solid #d5e0e5}}th{{background:#e8f3f1}}strong{{color:#ffdc91}}</style>
     <header>СПЕКУЛЯНТ · 0.3.4 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
-    <h1>Диспетчер источников</h1>Записей {len(records)} · Сигналов {len(cards)} · Пропущено {missed} · Введённые расходы {total/100:.2f} ₽
-    <br><strong>{escape(note)}</strong></header>
+    <h1>Диспетчер источников</h1>Записей в расчётной базе {len(records)} · Сигналов {len(cards)} · Пропущено {missed} · Введённые расходы {total/100:.2f} ₽
+    <br>Архив Edge учитывается отдельно. В расчёт попадают только допущенные аналоги.<br><strong>{escape(note)}</strong></header>
     <section><h2>Повторная проверка и цены</h2>
     {table(['SKU','Город','Код','Сигнал','₽','Окно UTC+5','Проверка','Магазин ₽','Аналоги','Медиана ₽','История'],cards) if cards else 'Нет сигналов. Сначала добавьте наблюдение типа «Сигнал Pepper».'}
     <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{edge_import.panel(db,token)}{alerts.panel(db,token)}{form}{feeds.preview(root,db,clock,token,select)}
@@ -228,7 +240,8 @@ def serve(folder=ROOT,port=8731):
                             n=ingest(db,rows,now())
                             msg=f'Добавлено {n}. Повторов {len(rows)-n}.'
                     except (ValueError,csv.Error) as exc:
-                        msg='Пакет отклонён. '+str(exc)[:160]
+                        prefix='Пакет отклонён. ' if 'batch' in data else 'Запись не добавлена. '
+                        msg=prefix+str(exc)[:160]
                     self.send_response(303)
                     self.send_header('Location','/?'+quote(msg,safe=''))
                     self.end_headers()
