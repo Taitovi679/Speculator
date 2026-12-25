@@ -105,7 +105,7 @@ def probe(browser, folder, config, log, fetch=one_get, sleep=time.sleep):
             return 2
         stamp = datetime.now(timezone.utc)
         record = {'received_utc':stamp.isoformat(),'prices_kopecks':rows}
-        (folder/f"snapshot-{stamp:%Y%m%dT%H%M%S%f}.json").write_text(json.dumps(record),'utf8')
+        (folder/f"snapshot-{stamp:%Y%m%dT%H%M%S%f}-{i+1}.json").write_text(json.dumps(record),'utf8')
         log(f'Снимок {i+1} · ID с ценой {len(rows)}')
         if i == 0:
             first = rows
