@@ -2,29 +2,18 @@ const fields = {sku:'Артикул',brand:'Бренд',model:'Модель',var
   condition:'Состояние',kit:'Комплект',bus:'Интерфейс',form:'Форм-фактор'};
 const required = Object.keys(fields).slice(0,6);
 function norm(value) {
-  return (value||'').normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'')
+  const base=(value||'').normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'')
     .replace(/^(\d+)(?:тб|tb)$/,'$1tb').replace(/^(\d+)(?:гб|gb)$/,'$1gb')
     .replace(/^б\/у$/,'бу');
+  return Object.hasOwn(productRules.aliases,base)?productRules.aliases[base]:base;
 }
-function hints(title) {
-  const values = {};
-  const patterns = {
-    variant: /(?:^|[^\d.,])(\d{1,5}\s*(?:тб|tb|гб|gb))(?![а-яa-z])/giu,
-    bus: /(?:^|[^a-z])(nvme|sata)(?![a-z])/gi,
-    form: /(?:^|[^a-z0-9])(m\.2|2\.5["″]?)(?![0-9])/gi,
-    brand: /(?:^|[^a-z])(samsung|kingston|crucial|adata|sandisk|transcend|patriot|western digital|seagate|lexar|huawei|xiaomi|apple|asus|lenovo)(?![a-z])/gi,
-    condition: /(?:^|[^а-я])(б\/у|бу|новый|новое|новая|восстановленный)(?![а-я])/giu
-  };
-  for (const [key,re] of Object.entries(patterns)) {
-    const options = [...new Set([...title.matchAll(re)].map(m=>norm(m[1])))];
-    if (options.length) values[key]=options;
-  }
-  return values;
+function hints(title,attrs={}) {
+  return Object.fromEntries(Object.entries(recognize(title,attrs)).map(([k,vs])=>[k,vs.map(norm)]));
 }
 function assess(product, profile) {
   if (!product) return ['review','Старый снимок без характеристик'];
   const {title,attrs,conflicts} = product;
-  const inferred = hints(title);
+  const inferred = hints(title,attrs);
   const missing = [];
   let ambiguous='';
   if (conflicts.length) return ['rejected','Противоречивые поля карточки'];

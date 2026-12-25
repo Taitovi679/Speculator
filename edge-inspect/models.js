@@ -1,0 +1,68 @@
+// The same dictionaries are read by edge_models.py. Hints never supply verified SKU data.
+function tokens(text,pattern) {
+  const re=new RegExp('(?<![а-яёa-z0-9])(?:'+pattern+')(?![а-яёa-z0-9])','giu');
+  return [...new Set(text.match(re)||[])];
+}
+function recognize(text,attrs={}) {
+  text=text.normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
+  const result={};
+  const brands=Object.entries(productRules.brands).filter(([,re])=>tokens(text,re).length).map(([v])=>v);
+  if (brands.length) result.brand=brands;
+  const brand=brands.length===1 ? brands[0] : Object.keys(productRules.models).find(b=>norm(b)===norm(attrs.brand));
+  if (brand && productRules.models[brand]) {
+    const models=tokens(text,productRules.models[brand]);
+    if (models.length) result.model=models.map(m=>m.toUpperCase());
+  }
+  for (const [k,re] of Object.entries(productRules.attributes)) {
+    const found=[...new Set(tokens(text,re).map(norm))];
+    if (found.length) result[k]=found;
+  }
+  return result;
+}
+function modelKey(product) {
+  if (!product?.title || product.conflicts?.length ||
+      /опт|комплект из|лот из|\d+\s*шт|запчаст|неисправ|нерабоч|не работает|куплю|ремонт|корпус|\d[,/]\d/iu.test(product.title.replace(/2,5/g,'2.5'))) return null;
+  const a=product.attrs;
+  const inferred=recognize(product.title,a);
+  const values={};
+  for (const k of Object.keys(fields)) {
+    const options=inferred[k]||[];
+    if (options.length>1 || (a[k] && options.length && norm(a[k])!==norm(options[0]))) return null;
+    values[k]=norm(a[k]||options[0]);
+  }
+  if (!values.brand || !values.model || !values.variant) return null;
+  return values;
+}
+function percentile(prices,p) {
+  const sorted=[...prices].sort((a,b)=>a-b);
+  const x=(sorted.length-1)*p, i=Math.floor(x/100), r=x%100;
+  return Math.round((sorted[i]*(100-r)+(sorted[i+1]??sorted[i])*r)/100);
+}
+function modelSummary(snapshot,verdicts) {
+  const groups=new Map();
+  for (const [id,price] of snapshot.entries) {
+    const product=snapshot.products?.[id];
+    const v=modelKey(product);
+    if (!v || verdicts.get(id)[0]==='rejected') continue;
+    const verified=verdicts.get(id)[0]==='auto_ok';
+    const name=[v.brand,v.model,v.variant].join(' ').toUpperCase();
+    const parts=verified?[name,v.sku,v.condition,v.kit,v.bus,v.form]:[name];
+    const key=JSON.stringify([verified,...parts]);
+    if (!groups.has(key)) groups.set(key,{name:parts.filter(Boolean).join(' · '),verified,prices:new Map()});
+    groups.get(key).prices.set(id,price);
+  }
+  return [...groups.values()].sort((a,b)=>b.prices.size-a.prices.size);
+}
+function showModels(s) {
+  const root=el('models');
+  root.replaceChildren();
+  const groups=modelSummary(s,s.verdicts);
+  if (!groups.length) root.textContent='Недостаточно данных о бренде, модели и варианте.';
+  for (const g of groups) {
+    const block=document.createElement('p'), n=g.prices.size;
+    const prices=[...g.prices.values()];
+    const state=!g.verified?'Предварительно · требуется сверка':n<5?'Нужно ещё '+(5-n)+' аналогов':'Сопоставимые';
+    block.textContent=g.name+' · '+n+' ID · P50 '+money(percentile(prices,50))+' ₽ · '+state;
+    root.append(block);
+  }
+}

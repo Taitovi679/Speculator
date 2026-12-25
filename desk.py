@@ -222,7 +222,11 @@ def serve(folder=ROOT,port=8731):
                         data={k:v[0] for k,v in fields.items()}
                         if data.pop('token',None)!=token:
                             return self.send_error(403)
-                        if 'edge_event' in data:
+                        if 'link_city' in data or 'unlink_city' in data:
+                            import edge_models
+                            edge_models.link(db,data)
+                            msg='Просмотр истории обновлён. Исходные снимки сохранены.'
+                        elif 'edge_event' in data:
                             import edge_import
                             edge_import.approve(db,data['edge_event'],data.get('sku','').strip(),datetime.now(TZ))
                             msg='Аналог Edge подтверждён.'

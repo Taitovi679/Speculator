@@ -48,3 +48,19 @@ function compare(history,index) {
   }
   return {rows,changed,fresh,missing,returned};
 }
+
+async function cityCodes(city) {
+  const db=await database;
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('snapshots');
+    const req=tx.objectStore('snapshots').index('group').openKeyCursor(
+      IDBKeyRange.bound([city,''],[city,'\uffff']),'nextunique');
+    const codes=[];
+    req.onsuccess=()=>{
+      const cursor=req.result;
+      if (cursor) {codes.push(cursor.key[1]);cursor.continue();}
+    };
+    tx.oncomplete=()=>resolve(codes);
+    tx.onabort=()=>reject(tx.error);
+  });
+}

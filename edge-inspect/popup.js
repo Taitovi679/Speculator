@@ -26,6 +26,7 @@ async function readPage() {
 }
 
 function render() {
+  el('models').replaceChildren();
   el('rows').replaceChildren();
   el('stats').textContent = '';
   el('quality').textContent = '';
@@ -38,6 +39,7 @@ function render() {
     const entries = s.entries.filter(([id])=>el('filter').value==='all'||verdicts.get(id)[0]===el('filter').value);
     return {...s,entries,verdicts};
   });
+  showModels(rated[index]);
   const result = compare(rated,index);
   const counts={auto_ok:0,review:0,rejected:0};
   for (const [status] of rated[index].verdicts.values()) counts[status]++;
@@ -77,17 +79,26 @@ async function refresh(message='') {
   el('message').textContent = message;
   el('save').disabled = true;
   items=[];
+  el('join').replaceChildren();
+  el('merge').disabled=true;
   for (const k of Object.keys(fields)) el('ref-'+k).value='';
   el('history').replaceChildren(new Option('Нет снимков',''));
   render();
   if (!city || !/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,47}$/u.test(code)) return;
   try {
-    const data = await snapshots(city,code);
+    const [main,codes]=await Promise.all([snapshots(city,code),cityCodes(city)]);
+    const alias=localStorage.getItem('join:'+city+':'+code);
+    const extra=alias && alias!==code && codes.includes(alias)?await snapshots(city,alias):[];
+    const data=[...main,...extra].sort((a,b)=>a.observed_at.localeCompare(b.observed_at));
     if (rev!==revision) return;
+    el('codes').replaceChildren(...codes.map(k=>new Option(k,k)));
+    el('join').replaceChildren(new Option('Только текущий код',''),...codes.filter(k=>k!==code).map(k=>new Option(k,k)));
+    if (extra.length) el('join').value=alias;
+    el('merge').disabled=!main.length;
     items=data;
-    for (const k of Object.keys(fields)) el('ref-'+k).value=items.at(-1)?.profile?.[k]||'';
+    for (const k of Object.keys(fields)) el('ref-'+k).value=main.at(-1)?.profile?.[k]||'';
     if (items.length) {
-      el('history').replaceChildren(...items.map((s,i)=>new Option(date(s.observed_at)+' · '+s.entries.length+' ID',String(i))).reverse());
+      el('history').replaceChildren(...items.map((s,i)=>new Option(date(s.observed_at)+' · '+s.entries.length+' ID · '+s.code,String(i))).reverse());
     }
     render();
     const same = items.some(s=>s.documentTime===preview?.documentTime);
@@ -115,7 +126,7 @@ el('save').onclick = async () => {
         message='Уберите контактные данные из эталона.';
         return;
       }
-      for (const product of Object.values(page.products)) product.hints=hints(product.title);
+      for (const product of Object.values(page.products)) product.hints=hints(product.title,product.attrs);
       const stamp=new Date().toISOString();
       await snapshots(city,code,{city,code,observed_at:stamp,available_at:stamp,
         documentTime:page.documentTime,entries:page.entries,products:page.products,profile});
@@ -137,6 +148,22 @@ el('export').onclick=()=>{
   link.download='speculator-edge-'+Date.now()+'.json';
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+el('merge').onclick=()=>{
+  const [city,code]=group(), other=el('join').value;
+  if (!city || !code || other===code) return;
+  const key='join:'+city+':'+code;
+  if (other) localStorage.setItem(key,other);
+  else localStorage.removeItem(key);
+  refresh(other?'Общий просмотр · '+code+' и '+other:'Показан только '+code);
+};
+el('suggest').onclick=()=>{
+  const values=recognize([group()[1],preview?.query || ''].join(' '));
+  let count=0;
+  for (const [k,v] of Object.entries(values)) {
+    if (v.length===1 && !el('ref-'+k).value) {el('ref-'+k).value=v[0];count++;}
+  }
+  el('message').textContent='Подставлено полей: '+count+'. Проверьте перед сохранением.';
 };
 el('history').onchange=render;
 el('filter').onchange=render;

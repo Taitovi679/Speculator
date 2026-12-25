@@ -22,17 +22,22 @@ td:first-child{max-width:180px;overflow-wrap:anywhere}td small{display:block;fon
 <h1>История цен Авито</h1>
 <p id="info">Проверяю открытую вкладку…</p>
 <div class="row"><label>Город поиска<select id="city"><option value="">Выберите город</option><option>Тюмень</option><option>Новый Уренгой</option></select></label>
-<label>Код выборки<input id="code" maxlength="48" placeholder="Например, SSD-512"></label></div>
-<small>Одинаковый код для одного поиска и набора фильтров. Без личных данных.</small>
-<details><summary>Эталон товара · фильтр</summary><div id="profile"></div>
+<label>Код выборки<input list="codes" id="code" maxlength="48" placeholder="Например, SSD-512"></label></div>
+<datalist id="codes"></datalist><small>Одинаковый код для одного поиска и набора фильтров. Без личных данных.</small>
+<details><summary>Эталон товара · фильтр</summary><button id="suggest">Подставить из поиска и кода</button><div id="profile"></div>
 <small>Только для этой выборки. Заполните до сохранения. Пустые обязательные поля требуют проверки. Для SSD укажите объём, интерфейс и форм-фактор.</small></details>
 <button id="save" disabled>Сохранить и сравнить</button>
 <div id="message" role="status"></div>
 <div class="row"><select id="history" aria-label="Снимок"></select><button id="export" disabled>JSON ↓</button></div>
+<details><summary>Объединить историю · тот же город</summary>
+<select id="join"></select><button id="merge">Применить</button>
+<small>Выберите второй код только для одинакового поиска. Исходные данные сохраняются.</small></details>
+<details><summary>Медианы по моделям · текущий снимок</summary>
+<small>Без учёта розницы. Предварительные цены не подтверждают совпадение комплекта и состояния.</small><div id="models"></div></details>
 <select id="filter" aria-label="Фильтр"><option value="all">Все объявления</option><option value="auto_ok">Сопоставимые</option><option value="review">Проверить</option><option value="rejected">Исключённые</option></select>
 <p id="quality"></p><p id="stats"></p>
 <div id="scroll"><table><thead><tr><th>Товар / ID</th><th>Было ₽</th><th>Стало ₽</th><th>Разница ₽</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p id="details"></p>
 <small>Для повторной проверки откройте выдачу заново. Отсутствие ID на странице не означает снятия объявления.</small>
-<script src="inspect.js"></script><script src="history.js"></script><script src="matching.js"></script><script src="popup.js"></script>
+<script src="inspect.js"></script><script src="history.js"></script><script src="rules.js"></script><script src="models.js"></script><script src="matching.js"></script><script src="popup.js"></script>
 </body></html>

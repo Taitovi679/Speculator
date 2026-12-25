@@ -11,6 +11,8 @@ import sqlite3
 import time
 
 import catalog
+import edge_models
+from edge_models import norm
 import desk
 
 FIELDS = (*catalog.ATTRS, 'bus', 'form')
@@ -53,13 +55,6 @@ def timestamp(value, clock):
     return stamp.astimezone(timezone.utc).isoformat()
 
 
-def norm(text):
-    text = catalog.norm(text)
-    text = re.sub(r'^(\d+)тб$',r'\1tb',text)
-    text = re.sub(r'^(\d+)гб$',r'\1gb',text)
-    return 'бу' if text=='б/у' else text
-
-
 def assess(profile,attrs,title,conflicts,threshold):
     if conflicts or re.search('на запчасти|неисправ|нерабоч|не работает|только корпус|куплю|ремонт +ssd',title,re.I):
         return 'rejected','конфликт или неподходящий товар'
@@ -67,15 +62,10 @@ def assess(profile,attrs,title,conflicts,threshold):
     state,reason = catalog.match(left,right,threshold)
     if state=='rejected':
         return state,reason
-    patterns = {
-        'variant':r'(?<![\d.,])(\d{1,5}\s*(?:тб|tb|гб|gb))(?![а-яa-z])',
-        'bus':r'(?<![a-z])(nvme|sata)(?![a-z])',
-        'form':r'(?<![a-z0-9])(m\.2|2\.5["″]?)(?![0-9])',
-        'brand':r'\b(samsung|kingston|crucial|adata|sandisk|transcend|patriot|western digital|seagate|lexar|huawei|xiaomi|apple|asus|lenovo)\b',
-        'condition':r'\b(б/у|бу|новый|новое|новая|восстановленный)\b'}
-    for key,pattern in patterns.items():
+    inferred=edge_models.recognize(title,attrs)
+    for key in FIELDS:
         want,actual = left.get(key),right.get(key)
-        guesses = {norm(x) for x in re.findall(pattern,title,re.I)}
+        guesses=inferred.get(key,set())
         if want and ((actual and actual!=want) or (guesses and want not in guesses)):
             return 'rejected','конфликт '+key
         if len(guesses)>1 or (actual and guesses and actual not in guesses) or (want and not actual):
@@ -169,6 +159,7 @@ def panel(db,token):
     out = '<section><h2>История Edge</h2>'
     for city,code,n,ids,docs in db.execute('SELECT city,code,count(*),count(DISTINCT ref),count(DISTINCT doc) FROM edge_history GROUP BY city,code'):
         out += f'<p>{escape(city)} · {escape(code)} · снимков {docs} · записей {n} · ID {ids}</p>'
+    out += edge_models.overview(db,token)
     out += '<details><summary>Последние 100 наблюдений и проверка аналогов</summary>'
     for r in db.execute('''SELECT h.*,v.sku AS verified FROM edge_history h LEFT JOIN edge_reviews v ON h.id=v.event
                            ORDER BY observed_at DESC,h.id DESC LIMIT 100'''):

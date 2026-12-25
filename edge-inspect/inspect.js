@@ -68,6 +68,6 @@ function inspectCards() {
   }
   const conflicts = [...seen.values()].filter(x => x === null).length;
   return {cards:cards.length, ids, prices, pairs:seen.size-conflicts, conflicts,
-          region, products, documentTime:performance.timeOrigin,
+          region, products, query:clean(new URL(location.href).searchParams.get('q')), documentTime:performance.timeOrigin,
           entries:[...seen].filter(([,amount]) => amount !== null)};
 }

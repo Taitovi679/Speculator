@@ -10,7 +10,7 @@ def test_window(browser):
     def fixture(route):
         # Every request is fulfilled in memory or aborted, including the mock origin.
         name = route.request.url.split('/')[-1]
-        if name in ('popup.html','popup.js','inspect.js','history.js','matching.js'):
+        if name in ('popup.html','popup.js','inspect.js','history.js','matching.js','rules.js','models.js'):
             route.fulfill(path=ROOT/name)
         else:
             route.abort()
@@ -100,10 +100,29 @@ def test_window(browser):
         assert edge_import.ingest(db,json.loads(raw),datetime.now(timezone.utc)) == (9,1)
         assert edge_import.ingest(db,json.loads(raw),datetime.now(timezone.utc)) == (0,0)
         assert db.execute('SELECT sku FROM observations').fetchone()[0]=='S1'
+    open_popup(600,[[str(670001+i),p,'<h3>Kingston NV3 1 TB</h3>'] for i,p in enumerate([99,101,110])])
+    page.fill('#code','SSD 1 TB')
+    page.wait_for_function("!document.querySelector('#save').disabled")
+    page.click('details:first-of-type summary')
+    page.click('#suggest')
+    assert page.input_value('#ref-variant')=='1tb'
+    page.click('#save')
+    page.wait_for_function("items.length===1 && !busy")
+    assert 'KINGSTON NV3 1TB' in page.text_content('#models')
+    assert 'P50 101' in page.text_content('#models')
+    page.click('summary:has-text("Объединить")')
+    page.select_option('#join','SSD')
+    page.click('#merge')
+    page.wait_for_function('items.length===6')
+    assert page.evaluate('new Set(items.map(x=>x.code)).size')==2
+    page.select_option('#join','')
+    page.click('#merge')
+    page.wait_for_function('items.length===1')
+    assert page.evaluate("snapshots('Тюмень','SSD').then(s=>s.length)") == 5
     page.locator('h1').evaluate("el => el.textContent='Доступ ограничен'")
     assert page.evaluate('inspectCards()') == {'stop':True}
     context.close()
-    print('Edge: five snapshots, SQLite, duplicate, conflict, return, city, history, export and stop OK')
+    print('Edge: six snapshots, models, merged view, SQLite, duplicate, conflict, return, city, history, export and stop OK')
 
 
 if __name__ == '__main__':
