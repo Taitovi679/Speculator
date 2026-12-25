@@ -1,0 +1,36 @@
+{
+  "Тюмень": {
+    "date": null,
+    "source": null,
+    "commission": null,
+    "tax": null,
+    "capital_daily": null,
+    "hourly": null,
+    "minutes": null,
+    "promotion": null,
+    "delivery_days": null,
+    "payout_days": null,
+    "urgent_days": null,
+    "freight": null,
+    "retail": {
+      "SKU": null
+    }
+  },
+  "Новый Уренгой": {
+    "date": null,
+    "source": null,
+    "commission": null,
+    "tax": null,
+    "capital_daily": null,
+    "hourly": null,
+    "minutes": null,
+    "promotion": null,
+    "delivery_days": null,
+    "payout_days": null,
+    "urgent_days": null,
+    "freight": null,
+    "retail": {
+      "SKU": null
+    }
+  }
+}

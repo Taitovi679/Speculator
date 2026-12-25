@@ -15,7 +15,7 @@ TZ=timezone(timedelta(hours=5))
 FIELDS=['kind','sku','city','ref','observed','rub']
 CITIES=['Тюмень','Новый Уренгой']
 TYPES={'signal':'Сигнал Pepper','store':'Магазин · цена подтверждена','absent':'Магазин · нет в наличии',
-       'ad':'Авито · сопоставимый аналог','history':'История магазина','cost':'Расход на источник'}
+       'ad':'Авито · сопоставимый аналог','history':'История магазина','cost':'Расход на источник','minutes':'Время работы · целые минуты'}
 SOURCES={'Pepper':'Автоматический доступ не подтверждён','Магазины':'Цена и наличие проверяются вручную',
          'Авито':'Доступ к поиску через API не подтверждён','Priceva':'Подписка и API не подключены'}
 FMT='%Y-%m-%dT%H:%M'
@@ -80,6 +80,8 @@ def ingest(db,rows,clock):
                 cents=int(Decimal(price.replace(',','.'))*100)
                 if (kind=='absent')!=(cents==0):
                     raise ValueError('Нулевая сумма допустима только при отсутствии товара')
+                if kind=='minutes' and (cents%100 or cents>144000):
+                    raise ValueError('Укажите целые минуты от 1 до 1440')
                 key=(kind,sku,city,ref,t)
                 old=db.execute('SELECT amount FROM observations WHERE kind=? AND sku=? AND city=? AND ref=? AND observed=?',key).fetchone()
                 if old:
@@ -120,7 +122,8 @@ def diagnostic(db,clock):
     return records,cards
 
 
-def page(db,clock,note='',token=None):
+def page(db,clock,note='',token=None,root=ROOT):
+    from dashboard import dashboard
     records,cards=diagnostic(db,clock)
     def table(headers,rows):
         def row(values,tag):
@@ -144,7 +147,7 @@ def page(db,clock,note='',token=None):
         <label>Точный артикул и вариант<input required name="sku" placeholder="Модель и комплектация"></label>
         <label>Код акции или ID объявления<input required name="ref"></label>
         <label>Время наблюдения · UTC+5<input required type="datetime-local" name="observed" value="{clock.strftime(FMT)}"></label>
-        <label>Сумма в рублях<input name="rub" placeholder="Для отсутствия оставьте пустым"></label></div>
+        <label>Сумма в рублях или минуты<input name="rub" placeholder="Для отсутствия оставьте пустым"></label></div>
         <p>Для сигнала, магазина и истории используйте один код акции. На каждый новый сигнал задайте новый код. Для Авито укажите ID объявления. Перед добавлением сверьте состояние, модель и комплект. Не вводите личные данные.</p>
         <button>Сохранить локально</button></form>
         <details><summary>Импорт CSV или JSON</summary><form method="post"><input type="hidden" name="token" value="{token}">
@@ -155,15 +158,15 @@ def page(db,clock,note='',token=None):
     section,header{{background:white;border-radius:16px;padding:22px;margin-bottom:16px}}header{{background:#11354a;color:white}}h1,h2{{margin:0 0 12px}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}}input,select,textarea,button{{display:block;width:100%;padding:11px;border:1px solid #aebfc6;border-radius:7px;box-sizing:border-box;font:inherit}}
     button{{width:auto;background:#007263;color:white;cursor:pointer}}summary{{cursor:pointer;margin-top:16px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:9px;border-bottom:1px solid #d5e0e5}}th{{background:#e8f3f1}}strong{{color:#ffdc91}}</style>
-    <header>СПЕКУЛЯНТ · 0.3.1 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
+    <header>СПЕКУЛЯНТ · 0.3.2 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
     <h1>Диспетчер источников</h1>Записей {len(records)} · Сигналов {len(cards)} · Пропущено {missed} · Введённые расходы {total/100:.2f} ₽
     <br><strong>{escape(note)}</strong></header>
     <section><h2>Повторная проверка и цены</h2>
     {table(['SKU','Город','Код','Сигнал','₽','Окно UTC+5','Проверка','Магазин ₽','Аналоги','Медиана ₽','История'],cards) if cards else 'Нет сигналов. Сначала добавьте наблюдение типа «Сигнал Pepper».'}
-    <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{form}
+    <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root)}{form}
     <section><h2>Покрытие ручных наблюдений</h2>{table(['Источник','Записей','Последнее наблюдение','Свежесть'],sources)}
     <h2>Внешние подключения выключены</h2>{table(['Источник','Основание'],SOURCES.items())}
-    <p>Состояние локальной базы. Доступность сайтов в реальном времени не проверяется. Финансовые решения отключены.</p></section></html>"""
+    <p>Состояние локальной базы. Доступность сайтов в реальном времени не проверяется. Расчёты только сценарные.</p></section></html>"""
 
 
 def serve(folder=ROOT,port=8731):
@@ -200,7 +203,7 @@ def serve(folder=ROOT,port=8731):
                     self.send_header('Location','/?'+quote(msg,safe=''))
                     self.end_headers()
                 else:
-                    body=page(db,now(),unquote(self.path.partition('?')[2]),token).encode()
+                    body=page(db,now(),unquote(self.path.partition('?')[2]),token,folder).encode()
                     self.send_response(200)
                     self.send_header('Content-Type','text/html; charset=utf-8')
                     self.send_header('Cache-Control','no-store')
