@@ -13,3 +13,4 @@ private/
 
 *.eml
 *.mbox
+.edge-env/

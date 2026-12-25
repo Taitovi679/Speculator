@@ -25,3 +25,6 @@ jobs:
       - run: python monitor.py rechecks
       - run: python -m pip install playwright==1.56.0
       - run: python browser_check.py
+      - name: Windows BAT smoke test (local only)
+        shell: cmd
+        run: call CHECK_AVITO.bat --offline
