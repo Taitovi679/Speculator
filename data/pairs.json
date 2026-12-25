@@ -1,0 +1,5702 @@
+[
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-0",
+      "model": "Line 0",
+      "variant": "1",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 0",
+      "model": "Line 0",
+      "variant": "1",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-0",
+      "model": "Line 0",
+      "variant": "1",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-0",
+      "model": "Line 0",
+      "variant": "1",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-0",
+      "model": "Line 0",
+      "variant": "1",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-0",
+      "model": "Line 0",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-1",
+      "model": "Line 1",
+      "variant": "2",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 1",
+      "model": "Line 1",
+      "variant": "2",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-1",
+      "model": "Line 1",
+      "variant": "2",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-1",
+      "model": "Line 1",
+      "variant": "2",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-1",
+      "model": "Line 1",
+      "variant": "2",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-1",
+      "model": "Line 1",
+      "variant": "2",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-2",
+      "model": "Line 2",
+      "variant": "3",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 2",
+      "model": "Line 2",
+      "variant": "3",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-2",
+      "model": "Line 2",
+      "variant": "3",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-2",
+      "model": "Line 2",
+      "variant": "3",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-2",
+      "model": "Line 2",
+      "variant": "3",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 2",
+      "variant": "3",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-3",
+      "model": "Line 3",
+      "variant": "4",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 3",
+      "model": "Line 3",
+      "variant": "4",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-3",
+      "model": "Line 3",
+      "variant": "4",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-3",
+      "model": "Line 3",
+      "variant": "4",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-3",
+      "model": "Line 3",
+      "variant": "4",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-3",
+      "model": "other",
+      "variant": "4",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-4",
+      "model": "Line 4",
+      "variant": "5",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 4",
+      "model": "Line 4",
+      "variant": "5",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-4",
+      "model": "Line 4",
+      "variant": "5",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-4",
+      "model": "Line 4",
+      "variant": "5",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-4",
+      "model": "Line 4",
+      "variant": "5",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-4",
+      "model": "Line 4",
+      "variant": "5",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-5",
+      "model": "Line 5",
+      "variant": "6",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 5",
+      "model": "Line 5",
+      "variant": "6",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-5",
+      "model": "Line 5",
+      "variant": "6",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-5",
+      "model": "Line 5",
+      "variant": "6",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-5",
+      "model": "Line 5",
+      "variant": "6",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-5",
+      "model": "Line 5",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-6",
+      "model": "Line 6",
+      "variant": "7",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 6",
+      "model": "Line 6",
+      "variant": "7",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-6",
+      "model": "Line 6",
+      "variant": "7",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-6",
+      "model": "Line 6",
+      "variant": "7",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-6",
+      "model": "Line 6",
+      "variant": "7",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-6",
+      "model": "Line 6",
+      "variant": "7",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-7",
+      "model": "Line 7",
+      "variant": "8",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 7",
+      "model": "Line 7",
+      "variant": "8",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-7",
+      "model": "Line 7",
+      "variant": "8",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-7",
+      "model": "Line 7",
+      "variant": "8",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-7",
+      "model": "Line 7",
+      "variant": "8",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 7",
+      "variant": "8",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-8",
+      "model": "Line 8",
+      "variant": "9",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 8",
+      "model": "Line 8",
+      "variant": "9",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-8",
+      "model": "Line 8",
+      "variant": "9",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-8",
+      "model": "Line 8",
+      "variant": "9",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-8",
+      "model": "Line 8",
+      "variant": "9",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-8",
+      "model": "other",
+      "variant": "9",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-9",
+      "model": "Line 9",
+      "variant": "10",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 9",
+      "model": "Line 9",
+      "variant": "10",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-9",
+      "model": "Line 9",
+      "variant": "10",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-9",
+      "model": "Line 9",
+      "variant": "10",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-9",
+      "model": "Line 9",
+      "variant": "10",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-9",
+      "model": "Line 9",
+      "variant": "10",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-10",
+      "model": "Line 10",
+      "variant": "11",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 10",
+      "model": "Line 10",
+      "variant": "11",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-10",
+      "model": "Line 10",
+      "variant": "11",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-10",
+      "model": "Line 10",
+      "variant": "11",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-10",
+      "model": "Line 10",
+      "variant": "11",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-10",
+      "model": "Line 10",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-11",
+      "model": "Line 11",
+      "variant": "12",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 11",
+      "model": "Line 11",
+      "variant": "12",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-11",
+      "model": "Line 11",
+      "variant": "12",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-11",
+      "model": "Line 11",
+      "variant": "12",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-11",
+      "model": "Line 11",
+      "variant": "12",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-11",
+      "model": "Line 11",
+      "variant": "12",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-12",
+      "model": "Line 12",
+      "variant": "13",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 12",
+      "model": "Line 12",
+      "variant": "13",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-12",
+      "model": "Line 12",
+      "variant": "13",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-12",
+      "model": "Line 12",
+      "variant": "13",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-12",
+      "model": "Line 12",
+      "variant": "13",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 12",
+      "variant": "13",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-13",
+      "model": "Line 13",
+      "variant": "14",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 13",
+      "model": "Line 13",
+      "variant": "14",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-13",
+      "model": "Line 13",
+      "variant": "14",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-13",
+      "model": "Line 13",
+      "variant": "14",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-13",
+      "model": "Line 13",
+      "variant": "14",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-13",
+      "model": "other",
+      "variant": "14",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-14",
+      "model": "Line 14",
+      "variant": "15",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 14",
+      "model": "Line 14",
+      "variant": "15",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-14",
+      "model": "Line 14",
+      "variant": "15",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-14",
+      "model": "Line 14",
+      "variant": "15",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-14",
+      "model": "Line 14",
+      "variant": "15",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-14",
+      "model": "Line 14",
+      "variant": "15",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-15",
+      "model": "Line 15",
+      "variant": "16",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 15",
+      "model": "Line 15",
+      "variant": "16",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-15",
+      "model": "Line 15",
+      "variant": "16",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-15",
+      "model": "Line 15",
+      "variant": "16",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-15",
+      "model": "Line 15",
+      "variant": "16",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-15",
+      "model": "Line 15",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-16",
+      "model": "Line 16",
+      "variant": "17",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 16",
+      "model": "Line 16",
+      "variant": "17",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-16",
+      "model": "Line 16",
+      "variant": "17",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-16",
+      "model": "Line 16",
+      "variant": "17",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-16",
+      "model": "Line 16",
+      "variant": "17",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-16",
+      "model": "Line 16",
+      "variant": "17",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-17",
+      "model": "Line 17",
+      "variant": "18",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 17",
+      "model": "Line 17",
+      "variant": "18",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-17",
+      "model": "Line 17",
+      "variant": "18",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-17",
+      "model": "Line 17",
+      "variant": "18",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-17",
+      "model": "Line 17",
+      "variant": "18",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 17",
+      "variant": "18",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-18",
+      "model": "Line 18",
+      "variant": "19",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 18",
+      "model": "Line 18",
+      "variant": "19",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-18",
+      "model": "Line 18",
+      "variant": "19",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-18",
+      "model": "Line 18",
+      "variant": "19",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-18",
+      "model": "Line 18",
+      "variant": "19",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-18",
+      "model": "other",
+      "variant": "19",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-19",
+      "model": "Line 19",
+      "variant": "20",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 19",
+      "model": "Line 19",
+      "variant": "20",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-19",
+      "model": "Line 19",
+      "variant": "20",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-19",
+      "model": "Line 19",
+      "variant": "20",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-19",
+      "model": "Line 19",
+      "variant": "20",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-19",
+      "model": "Line 19",
+      "variant": "20",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-20",
+      "model": "Line 20",
+      "variant": "21",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 20",
+      "model": "Line 20",
+      "variant": "21",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-20",
+      "model": "Line 20",
+      "variant": "21",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-20",
+      "model": "Line 20",
+      "variant": "21",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-20",
+      "model": "Line 20",
+      "variant": "21",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-20",
+      "model": "Line 20",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-21",
+      "model": "Line 21",
+      "variant": "22",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 21",
+      "model": "Line 21",
+      "variant": "22",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-21",
+      "model": "Line 21",
+      "variant": "22",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-21",
+      "model": "Line 21",
+      "variant": "22",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-21",
+      "model": "Line 21",
+      "variant": "22",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-21",
+      "model": "Line 21",
+      "variant": "22",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-22",
+      "model": "Line 22",
+      "variant": "23",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 22",
+      "model": "Line 22",
+      "variant": "23",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-22",
+      "model": "Line 22",
+      "variant": "23",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-22",
+      "model": "Line 22",
+      "variant": "23",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-22",
+      "model": "Line 22",
+      "variant": "23",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 22",
+      "variant": "23",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-23",
+      "model": "Line 23",
+      "variant": "24",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 23",
+      "model": "Line 23",
+      "variant": "24",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-23",
+      "model": "Line 23",
+      "variant": "24",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-23",
+      "model": "Line 23",
+      "variant": "24",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-23",
+      "model": "Line 23",
+      "variant": "24",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-23",
+      "model": "other",
+      "variant": "24",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-24",
+      "model": "Line 24",
+      "variant": "25",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 24",
+      "model": "Line 24",
+      "variant": "25",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-24",
+      "model": "Line 24",
+      "variant": "25",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-24",
+      "model": "Line 24",
+      "variant": "25",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-24",
+      "model": "Line 24",
+      "variant": "25",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-24",
+      "model": "Line 24",
+      "variant": "25",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-25",
+      "model": "Line 25",
+      "variant": "26",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 25",
+      "model": "Line 25",
+      "variant": "26",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-25",
+      "model": "Line 25",
+      "variant": "26",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-25",
+      "model": "Line 25",
+      "variant": "26",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-25",
+      "model": "Line 25",
+      "variant": "26",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-25",
+      "model": "Line 25",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-26",
+      "model": "Line 26",
+      "variant": "27",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 26",
+      "model": "Line 26",
+      "variant": "27",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-26",
+      "model": "Line 26",
+      "variant": "27",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-26",
+      "model": "Line 26",
+      "variant": "27",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-26",
+      "model": "Line 26",
+      "variant": "27",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-26",
+      "model": "Line 26",
+      "variant": "27",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-27",
+      "model": "Line 27",
+      "variant": "28",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 27",
+      "model": "Line 27",
+      "variant": "28",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-27",
+      "model": "Line 27",
+      "variant": "28",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-27",
+      "model": "Line 27",
+      "variant": "28",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-27",
+      "model": "Line 27",
+      "variant": "28",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 27",
+      "variant": "28",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-28",
+      "model": "Line 28",
+      "variant": "29",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 28",
+      "model": "Line 28",
+      "variant": "29",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-28",
+      "model": "Line 28",
+      "variant": "29",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-28",
+      "model": "Line 28",
+      "variant": "29",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-28",
+      "model": "Line 28",
+      "variant": "29",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-28",
+      "model": "other",
+      "variant": "29",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-29",
+      "model": "Line 29",
+      "variant": "30",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 29",
+      "model": "Line 29",
+      "variant": "30",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-29",
+      "model": "Line 29",
+      "variant": "30",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-29",
+      "model": "Line 29",
+      "variant": "30",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-29",
+      "model": "Line 29",
+      "variant": "30",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-29",
+      "model": "Line 29",
+      "variant": "30",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-30",
+      "model": "Line 30",
+      "variant": "31",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 30",
+      "model": "Line 30",
+      "variant": "31",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-30",
+      "model": "Line 30",
+      "variant": "31",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-30",
+      "model": "Line 30",
+      "variant": "31",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-30",
+      "model": "Line 30",
+      "variant": "31",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-30",
+      "model": "Line 30",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-31",
+      "model": "Line 31",
+      "variant": "32",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 31",
+      "model": "Line 31",
+      "variant": "32",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-31",
+      "model": "Line 31",
+      "variant": "32",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-31",
+      "model": "Line 31",
+      "variant": "32",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-31",
+      "model": "Line 31",
+      "variant": "32",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-31",
+      "model": "Line 31",
+      "variant": "32",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-32",
+      "model": "Line 32",
+      "variant": "33",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 32",
+      "model": "Line 32",
+      "variant": "33",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-32",
+      "model": "Line 32",
+      "variant": "33",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-32",
+      "model": "Line 32",
+      "variant": "33",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-32",
+      "model": "Line 32",
+      "variant": "33",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 32",
+      "variant": "33",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-33",
+      "model": "Line 33",
+      "variant": "34",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 33",
+      "model": "Line 33",
+      "variant": "34",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-33",
+      "model": "Line 33",
+      "variant": "34",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-33",
+      "model": "Line 33",
+      "variant": "34",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-33",
+      "model": "Line 33",
+      "variant": "34",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-33",
+      "model": "other",
+      "variant": "34",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-34",
+      "model": "Line 34",
+      "variant": "35",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 34",
+      "model": "Line 34",
+      "variant": "35",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-34",
+      "model": "Line 34",
+      "variant": "35",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-34",
+      "model": "Line 34",
+      "variant": "35",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-34",
+      "model": "Line 34",
+      "variant": "35",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-34",
+      "model": "Line 34",
+      "variant": "35",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-35",
+      "model": "Line 35",
+      "variant": "36",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 35",
+      "model": "Line 35",
+      "variant": "36",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-35",
+      "model": "Line 35",
+      "variant": "36",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-35",
+      "model": "Line 35",
+      "variant": "36",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-35",
+      "model": "Line 35",
+      "variant": "36",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-35",
+      "model": "Line 35",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-36",
+      "model": "Line 36",
+      "variant": "37",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 36",
+      "model": "Line 36",
+      "variant": "37",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-36",
+      "model": "Line 36",
+      "variant": "37",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-36",
+      "model": "Line 36",
+      "variant": "37",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-36",
+      "model": "Line 36",
+      "variant": "37",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-36",
+      "model": "Line 36",
+      "variant": "37",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-37",
+      "model": "Line 37",
+      "variant": "38",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 37",
+      "model": "Line 37",
+      "variant": "38",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-37",
+      "model": "Line 37",
+      "variant": "38",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-37",
+      "model": "Line 37",
+      "variant": "38",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-37",
+      "model": "Line 37",
+      "variant": "38",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 37",
+      "variant": "38",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-38",
+      "model": "Line 38",
+      "variant": "39",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 38",
+      "model": "Line 38",
+      "variant": "39",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-38",
+      "model": "Line 38",
+      "variant": "39",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-38",
+      "model": "Line 38",
+      "variant": "39",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-38",
+      "model": "Line 38",
+      "variant": "39",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-38",
+      "model": "other",
+      "variant": "39",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-39",
+      "model": "Line 39",
+      "variant": "40",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 39",
+      "model": "Line 39",
+      "variant": "40",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-39",
+      "model": "Line 39",
+      "variant": "40",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-39",
+      "model": "Line 39",
+      "variant": "40",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-39",
+      "model": "Line 39",
+      "variant": "40",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-39",
+      "model": "Line 39",
+      "variant": "40",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-40",
+      "model": "Line 40",
+      "variant": "41",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 40",
+      "model": "Line 40",
+      "variant": "41",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-40",
+      "model": "Line 40",
+      "variant": "41",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-40",
+      "model": "Line 40",
+      "variant": "41",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-40",
+      "model": "Line 40",
+      "variant": "41",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-40",
+      "model": "Line 40",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-41",
+      "model": "Line 41",
+      "variant": "42",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 41",
+      "model": "Line 41",
+      "variant": "42",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-41",
+      "model": "Line 41",
+      "variant": "42",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-41",
+      "model": "Line 41",
+      "variant": "42",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-41",
+      "model": "Line 41",
+      "variant": "42",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-41",
+      "model": "Line 41",
+      "variant": "42",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-42",
+      "model": "Line 42",
+      "variant": "43",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 42",
+      "model": "Line 42",
+      "variant": "43",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-42",
+      "model": "Line 42",
+      "variant": "43",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-42",
+      "model": "Line 42",
+      "variant": "43",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-42",
+      "model": "Line 42",
+      "variant": "43",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 42",
+      "variant": "43",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-43",
+      "model": "Line 43",
+      "variant": "44",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 43",
+      "model": "Line 43",
+      "variant": "44",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-43",
+      "model": "Line 43",
+      "variant": "44",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-43",
+      "model": "Line 43",
+      "variant": "44",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-43",
+      "model": "Line 43",
+      "variant": "44",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-43",
+      "model": "other",
+      "variant": "44",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-44",
+      "model": "Line 44",
+      "variant": "45",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 44",
+      "model": "Line 44",
+      "variant": "45",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-44",
+      "model": "Line 44",
+      "variant": "45",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-44",
+      "model": "Line 44",
+      "variant": "45",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-44",
+      "model": "Line 44",
+      "variant": "45",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-44",
+      "model": "Line 44",
+      "variant": "45",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-45",
+      "model": "Line 45",
+      "variant": "46",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 45",
+      "model": "Line 45",
+      "variant": "46",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-45",
+      "model": "Line 45",
+      "variant": "46",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-45",
+      "model": "Line 45",
+      "variant": "46",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-45",
+      "model": "Line 45",
+      "variant": "46",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-45",
+      "model": "Line 45",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-46",
+      "model": "Line 46",
+      "variant": "47",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 46",
+      "model": "Line 46",
+      "variant": "47",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-46",
+      "model": "Line 46",
+      "variant": "47",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-46",
+      "model": "Line 46",
+      "variant": "47",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-46",
+      "model": "Line 46",
+      "variant": "47",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-46",
+      "model": "Line 46",
+      "variant": "47",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-47",
+      "model": "Line 47",
+      "variant": "48",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 47",
+      "model": "Line 47",
+      "variant": "48",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-47",
+      "model": "Line 47",
+      "variant": "48",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-47",
+      "model": "Line 47",
+      "variant": "48",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-47",
+      "model": "Line 47",
+      "variant": "48",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 47",
+      "variant": "48",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-48",
+      "model": "Line 48",
+      "variant": "49",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 48",
+      "model": "Line 48",
+      "variant": "49",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-48",
+      "model": "Line 48",
+      "variant": "49",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-48",
+      "model": "Line 48",
+      "variant": "49",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-48",
+      "model": "Line 48",
+      "variant": "49",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-48",
+      "model": "other",
+      "variant": "49",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-49",
+      "model": "Line 49",
+      "variant": "50",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 49",
+      "model": "Line 49",
+      "variant": "50",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-49",
+      "model": "Line 49",
+      "variant": "50",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-49",
+      "model": "Line 49",
+      "variant": "50",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-49",
+      "model": "Line 49",
+      "variant": "50",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-49",
+      "model": "Line 49",
+      "variant": "50",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-50",
+      "model": "Line 50",
+      "variant": "51",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 50",
+      "model": "Line 50",
+      "variant": "51",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-50",
+      "model": "Line 50",
+      "variant": "51",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-50",
+      "model": "Line 50",
+      "variant": "51",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-50",
+      "model": "Line 50",
+      "variant": "51",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-50",
+      "model": "Line 50",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-51",
+      "model": "Line 51",
+      "variant": "52",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 51",
+      "model": "Line 51",
+      "variant": "52",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-51",
+      "model": "Line 51",
+      "variant": "52",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-51",
+      "model": "Line 51",
+      "variant": "52",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-51",
+      "model": "Line 51",
+      "variant": "52",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-51",
+      "model": "Line 51",
+      "variant": "52",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-52",
+      "model": "Line 52",
+      "variant": "53",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 52",
+      "model": "Line 52",
+      "variant": "53",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-52",
+      "model": "Line 52",
+      "variant": "53",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-52",
+      "model": "Line 52",
+      "variant": "53",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-52",
+      "model": "Line 52",
+      "variant": "53",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 52",
+      "variant": "53",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-53",
+      "model": "Line 53",
+      "variant": "54",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 53",
+      "model": "Line 53",
+      "variant": "54",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-53",
+      "model": "Line 53",
+      "variant": "54",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-53",
+      "model": "Line 53",
+      "variant": "54",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-53",
+      "model": "Line 53",
+      "variant": "54",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-53",
+      "model": "other",
+      "variant": "54",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-54",
+      "model": "Line 54",
+      "variant": "55",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 54",
+      "model": "Line 54",
+      "variant": "55",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-54",
+      "model": "Line 54",
+      "variant": "55",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-54",
+      "model": "Line 54",
+      "variant": "55",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-54",
+      "model": "Line 54",
+      "variant": "55",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-54",
+      "model": "Line 54",
+      "variant": "55",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-55",
+      "model": "Line 55",
+      "variant": "56",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 55",
+      "model": "Line 55",
+      "variant": "56",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-55",
+      "model": "Line 55",
+      "variant": "56",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-55",
+      "model": "Line 55",
+      "variant": "56",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-55",
+      "model": "Line 55",
+      "variant": "56",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-55",
+      "model": "Line 55",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-56",
+      "model": "Line 56",
+      "variant": "57",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 56",
+      "model": "Line 56",
+      "variant": "57",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-56",
+      "model": "Line 56",
+      "variant": "57",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-56",
+      "model": "Line 56",
+      "variant": "57",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-56",
+      "model": "Line 56",
+      "variant": "57",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-56",
+      "model": "Line 56",
+      "variant": "57",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-57",
+      "model": "Line 57",
+      "variant": "58",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 57",
+      "model": "Line 57",
+      "variant": "58",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-57",
+      "model": "Line 57",
+      "variant": "58",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-57",
+      "model": "Line 57",
+      "variant": "58",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-57",
+      "model": "Line 57",
+      "variant": "58",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 57",
+      "variant": "58",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-58",
+      "model": "Line 58",
+      "variant": "59",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 58",
+      "model": "Line 58",
+      "variant": "59",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-58",
+      "model": "Line 58",
+      "variant": "59",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-58",
+      "model": "Line 58",
+      "variant": "59",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-58",
+      "model": "Line 58",
+      "variant": "59",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-58",
+      "model": "other",
+      "variant": "59",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-59",
+      "model": "Line 59",
+      "variant": "60",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 59",
+      "model": "Line 59",
+      "variant": "60",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-59",
+      "model": "Line 59",
+      "variant": "60",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-59",
+      "model": "Line 59",
+      "variant": "60",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-59",
+      "model": "Line 59",
+      "variant": "60",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-59",
+      "model": "Line 59",
+      "variant": "60",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-60",
+      "model": "Line 60",
+      "variant": "61",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 60",
+      "model": "Line 60",
+      "variant": "61",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-60",
+      "model": "Line 60",
+      "variant": "61",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-60",
+      "model": "Line 60",
+      "variant": "61",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-60",
+      "model": "Line 60",
+      "variant": "61",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-60",
+      "model": "Line 60",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-61",
+      "model": "Line 61",
+      "variant": "62",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 61",
+      "model": "Line 61",
+      "variant": "62",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-61",
+      "model": "Line 61",
+      "variant": "62",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-61",
+      "model": "Line 61",
+      "variant": "62",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-61",
+      "model": "Line 61",
+      "variant": "62",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-61",
+      "model": "Line 61",
+      "variant": "62",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-62",
+      "model": "Line 62",
+      "variant": "63",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 62",
+      "model": "Line 62",
+      "variant": "63",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-62",
+      "model": "Line 62",
+      "variant": "63",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-62",
+      "model": "Line 62",
+      "variant": "63",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-62",
+      "model": "Line 62",
+      "variant": "63",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 62",
+      "variant": "63",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-63",
+      "model": "Line 63",
+      "variant": "64",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 63",
+      "model": "Line 63",
+      "variant": "64",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-63",
+      "model": "Line 63",
+      "variant": "64",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-63",
+      "model": "Line 63",
+      "variant": "64",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-63",
+      "model": "Line 63",
+      "variant": "64",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-63",
+      "model": "other",
+      "variant": "64",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-64",
+      "model": "Line 64",
+      "variant": "65",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 64",
+      "model": "Line 64",
+      "variant": "65",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-64",
+      "model": "Line 64",
+      "variant": "65",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-64",
+      "model": "Line 64",
+      "variant": "65",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-64",
+      "model": "Line 64",
+      "variant": "65",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-64",
+      "model": "Line 64",
+      "variant": "65",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-65",
+      "model": "Line 65",
+      "variant": "66",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 65",
+      "model": "Line 65",
+      "variant": "66",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-65",
+      "model": "Line 65",
+      "variant": "66",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-65",
+      "model": "Line 65",
+      "variant": "66",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-65",
+      "model": "Line 65",
+      "variant": "66",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-65",
+      "model": "Line 65",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-66",
+      "model": "Line 66",
+      "variant": "67",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 66",
+      "model": "Line 66",
+      "variant": "67",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-66",
+      "model": "Line 66",
+      "variant": "67",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-66",
+      "model": "Line 66",
+      "variant": "67",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-66",
+      "model": "Line 66",
+      "variant": "67",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-66",
+      "model": "Line 66",
+      "variant": "67",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-67",
+      "model": "Line 67",
+      "variant": "68",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 67",
+      "model": "Line 67",
+      "variant": "68",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-67",
+      "model": "Line 67",
+      "variant": "68",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-67",
+      "model": "Line 67",
+      "variant": "68",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-67",
+      "model": "Line 67",
+      "variant": "68",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 67",
+      "variant": "68",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-68",
+      "model": "Line 68",
+      "variant": "69",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 68",
+      "model": "Line 68",
+      "variant": "69",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-68",
+      "model": "Line 68",
+      "variant": "69",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-68",
+      "model": "Line 68",
+      "variant": "69",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-68",
+      "model": "Line 68",
+      "variant": "69",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-68",
+      "model": "other",
+      "variant": "69",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-69",
+      "model": "Line 69",
+      "variant": "70",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 69",
+      "model": "Line 69",
+      "variant": "70",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-69",
+      "model": "Line 69",
+      "variant": "70",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-69",
+      "model": "Line 69",
+      "variant": "70",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-69",
+      "model": "Line 69",
+      "variant": "70",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-69",
+      "model": "Line 69",
+      "variant": "70",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-70",
+      "model": "Line 70",
+      "variant": "71",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 70",
+      "model": "Line 70",
+      "variant": "71",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-70",
+      "model": "Line 70",
+      "variant": "71",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-70",
+      "model": "Line 70",
+      "variant": "71",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-70",
+      "model": "Line 70",
+      "variant": "71",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-70",
+      "model": "Line 70",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-71",
+      "model": "Line 71",
+      "variant": "72",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 71",
+      "model": "Line 71",
+      "variant": "72",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-71",
+      "model": "Line 71",
+      "variant": "72",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-71",
+      "model": "Line 71",
+      "variant": "72",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-71",
+      "model": "Line 71",
+      "variant": "72",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-71",
+      "model": "Line 71",
+      "variant": "72",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-72",
+      "model": "Line 72",
+      "variant": "73",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 72",
+      "model": "Line 72",
+      "variant": "73",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-72",
+      "model": "Line 72",
+      "variant": "73",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-72",
+      "model": "Line 72",
+      "variant": "73",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-72",
+      "model": "Line 72",
+      "variant": "73",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 72",
+      "variant": "73",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-73",
+      "model": "Line 73",
+      "variant": "74",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 73",
+      "model": "Line 73",
+      "variant": "74",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-73",
+      "model": "Line 73",
+      "variant": "74",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-73",
+      "model": "Line 73",
+      "variant": "74",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-73",
+      "model": "Line 73",
+      "variant": "74",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-73",
+      "model": "other",
+      "variant": "74",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-74",
+      "model": "Line 74",
+      "variant": "75",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 74",
+      "model": "Line 74",
+      "variant": "75",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-74",
+      "model": "Line 74",
+      "variant": "75",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-74",
+      "model": "Line 74",
+      "variant": "75",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-74",
+      "model": "Line 74",
+      "variant": "75",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-74",
+      "model": "Line 74",
+      "variant": "75",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-75",
+      "model": "Line 75",
+      "variant": "76",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 75",
+      "model": "Line 75",
+      "variant": "76",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-75",
+      "model": "Line 75",
+      "variant": "76",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-75",
+      "model": "Line 75",
+      "variant": "76",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-75",
+      "model": "Line 75",
+      "variant": "76",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-75",
+      "model": "Line 75",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-76",
+      "model": "Line 76",
+      "variant": "77",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 76",
+      "model": "Line 76",
+      "variant": "77",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-76",
+      "model": "Line 76",
+      "variant": "77",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-76",
+      "model": "Line 76",
+      "variant": "77",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-76",
+      "model": "Line 76",
+      "variant": "77",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-76",
+      "model": "Line 76",
+      "variant": "77",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-77",
+      "model": "Line 77",
+      "variant": "78",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 77",
+      "model": "Line 77",
+      "variant": "78",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-77",
+      "model": "Line 77",
+      "variant": "78",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-77",
+      "model": "Line 77",
+      "variant": "78",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-77",
+      "model": "Line 77",
+      "variant": "78",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 77",
+      "variant": "78",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-78",
+      "model": "Line 78",
+      "variant": "79",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 78",
+      "model": "Line 78",
+      "variant": "79",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-78",
+      "model": "Line 78",
+      "variant": "79",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-78",
+      "model": "Line 78",
+      "variant": "79",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-78",
+      "model": "Line 78",
+      "variant": "79",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-78",
+      "model": "other",
+      "variant": "79",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-79",
+      "model": "Line 79",
+      "variant": "80",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 79",
+      "model": "Line 79",
+      "variant": "80",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-79",
+      "model": "Line 79",
+      "variant": "80",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-79",
+      "model": "Line 79",
+      "variant": "80",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-79",
+      "model": "Line 79",
+      "variant": "80",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-79",
+      "model": "Line 79",
+      "variant": "80",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-80",
+      "model": "Line 80",
+      "variant": "81",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 80",
+      "model": "Line 80",
+      "variant": "81",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-80",
+      "model": "Line 80",
+      "variant": "81",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-80",
+      "model": "Line 80",
+      "variant": "81",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-80",
+      "model": "Line 80",
+      "variant": "81",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-80",
+      "model": "Line 80",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-81",
+      "model": "Line 81",
+      "variant": "82",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 81",
+      "model": "Line 81",
+      "variant": "82",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-81",
+      "model": "Line 81",
+      "variant": "82",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-81",
+      "model": "Line 81",
+      "variant": "82",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-81",
+      "model": "Line 81",
+      "variant": "82",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-81",
+      "model": "Line 81",
+      "variant": "82",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-82",
+      "model": "Line 82",
+      "variant": "83",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 82",
+      "model": "Line 82",
+      "variant": "83",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-82",
+      "model": "Line 82",
+      "variant": "83",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-82",
+      "model": "Line 82",
+      "variant": "83",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-82",
+      "model": "Line 82",
+      "variant": "83",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 82",
+      "variant": "83",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-83",
+      "model": "Line 83",
+      "variant": "84",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 83",
+      "model": "Line 83",
+      "variant": "84",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-83",
+      "model": "Line 83",
+      "variant": "84",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-83",
+      "model": "Line 83",
+      "variant": "84",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-83",
+      "model": "Line 83",
+      "variant": "84",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-83",
+      "model": "other",
+      "variant": "84",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-84",
+      "model": "Line 84",
+      "variant": "85",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 84",
+      "model": "Line 84",
+      "variant": "85",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-84",
+      "model": "Line 84",
+      "variant": "85",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-84",
+      "model": "Line 84",
+      "variant": "85",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-84",
+      "model": "Line 84",
+      "variant": "85",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-84",
+      "model": "Line 84",
+      "variant": "85",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-85",
+      "model": "Line 85",
+      "variant": "86",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 85",
+      "model": "Line 85",
+      "variant": "86",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-85",
+      "model": "Line 85",
+      "variant": "86",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-85",
+      "model": "Line 85",
+      "variant": "86",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-85",
+      "model": "Line 85",
+      "variant": "86",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-85",
+      "model": "Line 85",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-86",
+      "model": "Line 86",
+      "variant": "87",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 86",
+      "model": "Line 86",
+      "variant": "87",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-86",
+      "model": "Line 86",
+      "variant": "87",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-86",
+      "model": "Line 86",
+      "variant": "87",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-86",
+      "model": "Line 86",
+      "variant": "87",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-86",
+      "model": "Line 86",
+      "variant": "87",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-87",
+      "model": "Line 87",
+      "variant": "88",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 87",
+      "model": "Line 87",
+      "variant": "88",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-87",
+      "model": "Line 87",
+      "variant": "88",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-87",
+      "model": "Line 87",
+      "variant": "88",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-87",
+      "model": "Line 87",
+      "variant": "88",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 87",
+      "variant": "88",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-88",
+      "model": "Line 88",
+      "variant": "89",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 88",
+      "model": "Line 88",
+      "variant": "89",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-88",
+      "model": "Line 88",
+      "variant": "89",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-88",
+      "model": "Line 88",
+      "variant": "89",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-88",
+      "model": "Line 88",
+      "variant": "89",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-88",
+      "model": "other",
+      "variant": "89",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-89",
+      "model": "Line 89",
+      "variant": "90",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 89",
+      "model": "Line 89",
+      "variant": "90",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-89",
+      "model": "Line 89",
+      "variant": "90",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-89",
+      "model": "Line 89",
+      "variant": "90",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-89",
+      "model": "Line 89",
+      "variant": "90",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-89",
+      "model": "Line 89",
+      "variant": "90",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-90",
+      "model": "Line 90",
+      "variant": "91",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 90",
+      "model": "Line 90",
+      "variant": "91",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-90",
+      "model": "Line 90",
+      "variant": "91",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-90",
+      "model": "Line 90",
+      "variant": "91",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-90",
+      "model": "Line 90",
+      "variant": "91",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-90",
+      "model": "Line 90",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-91",
+      "model": "Line 91",
+      "variant": "92",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 91",
+      "model": "Line 91",
+      "variant": "92",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-91",
+      "model": "Line 91",
+      "variant": "92",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-91",
+      "model": "Line 91",
+      "variant": "92",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-91",
+      "model": "Line 91",
+      "variant": "92",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-91",
+      "model": "Line 91",
+      "variant": "92",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-92",
+      "model": "Line 92",
+      "variant": "93",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 92",
+      "model": "Line 92",
+      "variant": "93",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-92",
+      "model": "Line 92",
+      "variant": "93",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-92",
+      "model": "Line 92",
+      "variant": "93",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-92",
+      "model": "Line 92",
+      "variant": "93",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 92",
+      "variant": "93",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-93",
+      "model": "Line 93",
+      "variant": "94",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 93",
+      "model": "Line 93",
+      "variant": "94",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-93",
+      "model": "Line 93",
+      "variant": "94",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-93",
+      "model": "Line 93",
+      "variant": "94",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-93",
+      "model": "Line 93",
+      "variant": "94",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-93",
+      "model": "other",
+      "variant": "94",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-94",
+      "model": "Line 94",
+      "variant": "95",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 94",
+      "model": "Line 94",
+      "variant": "95",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-94",
+      "model": "Line 94",
+      "variant": "95",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-94",
+      "model": "Line 94",
+      "variant": "95",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-94",
+      "model": "Line 94",
+      "variant": "95",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-94",
+      "model": "Line 94",
+      "variant": "95",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-95",
+      "model": "Line 95",
+      "variant": "96",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 95",
+      "model": "Line 95",
+      "variant": "96",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-95",
+      "model": "Line 95",
+      "variant": "96",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-95",
+      "model": "Line 95",
+      "variant": "96",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-95",
+      "model": "Line 95",
+      "variant": "96",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-95",
+      "model": "Line 95",
+      "variant": "other",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-96",
+      "model": "Line 96",
+      "variant": "97",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 96",
+      "model": "Line 96",
+      "variant": "97",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-96",
+      "model": "Line 96",
+      "variant": "97",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-96",
+      "model": "Line 96",
+      "variant": "97",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-96",
+      "model": "Line 96",
+      "variant": "97",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "other",
+      "sku": "Q-96",
+      "model": "Line 96",
+      "variant": "97",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-97",
+      "model": "Line 97",
+      "variant": "98",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 97",
+      "model": "Line 97",
+      "variant": "98",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-97",
+      "model": "Line 97",
+      "variant": "98",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-97",
+      "model": "Line 97",
+      "variant": "98",
+      "kit": null,
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-97",
+      "model": "Line 97",
+      "variant": "98",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "other",
+      "model": "Line 97",
+      "variant": "98",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-98",
+      "model": "Line 98",
+      "variant": "99",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 98",
+      "model": "Line 98",
+      "variant": "99",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-98",
+      "model": "Line 98",
+      "variant": "99",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-98",
+      "model": "Line 98",
+      "variant": "99",
+      "kit": "lite",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-98",
+      "model": "Line 98",
+      "variant": "99",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-98",
+      "model": "other",
+      "variant": "99",
+      "kit": "full",
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-99",
+      "model": "Line 99",
+      "variant": "100",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "LAB",
+      "sku": "q 99",
+      "model": "Line 99",
+      "variant": "100",
+      "kit": "full",
+      "condition": "new"
+    },
+    true
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-99",
+      "model": "Line 99",
+      "variant": "100",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-99",
+      "model": "Line 99",
+      "variant": "100",
+      "kit": null,
+      "condition": "new"
+    },
+    false
+  ],
+  [
+    {
+      "brand": "Lab",
+      "sku": "Q-99",
+      "model": "Line 99",
+      "variant": "100",
+      "kit": "full",
+      "condition": "new"
+    },
+    {
+      "brand": "Lab",
+      "sku": "Q-99",
+      "model": "Line 99",
+      "variant": "100",
+      "kit": "full",
+      "condition": "other"
+    },
+    false
+  ]
+]

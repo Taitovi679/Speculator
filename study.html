@@ -1,0 +1,196 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спекулянт · испытания 0.3.0</title><style>
+body{background:#edf3f4;color:#163044;font:16px/1.55 system-ui;max-width:1080px;margin:auto;padding:3%}
+section,header{background:white;border-radius:16px;padding:3%;margin:18px 0}
+header{background:#123047;color:white}h2{margin:0}table{border-collapse:collapse;width:100%;margin-top:16px}
+td,th{padding:9px;text-align:right;border-bottom:1px solid #dfe6e9;font-variant-numeric:tabular-nums}
+th{background:#e5efee}td:first-child,th:first-child{text-align:left}
+.row{display:grid;grid-template-columns:26% auto 24%;align-items:center;font-size:14px}.row b{text-align:right}
+.axis{position:relative;height:14px;background:linear-gradient(90deg,#f3f6f7 49.8%,#899 50%,#f3f6f7 50.2%)}i{position:absolute;height:100%}
+@media print{section{break-inside:avoid}body{font-size:11px}}
+</style><header>СПЕКУЛЯНТ &nbsp; / &nbsp; 0.3.0 &nbsp; / &nbsp; OFFLINE
+<h1>Где исчезает прибыль</h1>Синтетическое исследование. Все суммы в рублях. Значения не прогнозируют реальный спрос или доход.</header>
+<section><h2>01 · Воронка из 540 проб на профиль</h2><p>60 цен от 500 до 30 000 с шагом 500 × 9 разрывов. Каждую позицию проверяем отдельно. Капитал 50 000. Проверка аномалий здесь ещё не применялась. Полная сетка в grid.csv.</p>
+<b>База E > 0</b>
+<div class="row"><span>быстрый</span><div class="axis"><i style="left:50%;width:48.0%;background:#087768"></i></div><b>166.00</b></div>
+<div class="row"><span>стандарт</span><div class="axis"><i style="left:50%;width:47.71084337349398%;background:#087768"></i></div><b>165.00</b></div>
+<div class="row"><span>маржа</span><div class="axis"><i style="left:50%;width:47.42168674698795%;background:#087768"></i></div><b>164.00</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Профиль</th><th>База E &gt; 0</th><th>Стресс E &gt; 0</th><th>Прошли порог</th><th>С лимитом</th></tr>
+<tr><td>быстрый</td><td>166</td><td>58</td><td>0</td><td>0</td></tr>
+<tr><td>стандарт</td><td>165</td><td>58</td><td>44</td><td>0</td></tr>
+<tr><td>маржа</td><td>164</td><td>57</td><td>0</td><td>0</td></tr>
+</table></div></section>
+<section><h2>02 · Разрыв относительно медианы</h2><p>Закупка 3 000, доставка 100. Разрыв равен 1 − закупка / медиана. Розничный потолок и P25 в этой серии равны медиане. Все прочие параметры стандартные.</p>
+<b>Умеренный E</b>
+<div class="row"><span>5</span><div class="axis"><i style="left:2.0%;width:48.0%;background:#c84c38"></i></div><b>-1,469.05</b></div>
+<div class="row"><span>10</span><div class="axis"><i style="left:3.54352813042442%;width:46.45647186957558%;background:#c84c38"></i></div><b>-1,421.81</b></div>
+<div class="row"><span>15</span><div class="axis"><i style="left:5.268724686021578%;width:44.73127531397842%;background:#c84c38"></i></div><b>-1,369.01</b></div>
+<div class="row"><span>20</span><div class="axis"><i style="left:7.209897552840275%;width:42.790102447159725%;background:#c84c38"></i></div><b>-1,309.60</b></div>
+<div class="row"><span>25</span><div class="axis"><i style="left:9.409523161226637%;width:40.59047683877336%;background:#c84c38"></i></div><b>-1,242.28</b></div>
+<div class="row"><span>30</span><div class="axis"><i style="left:11.923147612402573%;width:38.07685238759743%;background:#c84c38"></i></div><b>-1,165.35</b></div>
+<div class="row"><span>40</span><div class="axis"><i style="left:18.20802559477213%;width:31.79197440522787%;background:#c84c38"></i></div><b>-973.00</b></div>
+<div class="row"><span>50</span><div class="axis"><i style="left:27.00652802831762%;width:22.99347197168238%;background:#c84c38"></i></div><b>-703.72</b></div>
+<div class="row"><span>70</span><div class="axis"><i style="left:50%;width:12.200537762499573%;background:#087768"></i></div><b>373.40</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Разрыв %</th><th>Медиана</th><th>База E</th><th>Умеренный E</th><th>Порог</th></tr>
+<tr><td>5</td><td>3157.89</td><td>-1053.32</td><td>-1469.05</td><td>1000.0</td></tr>
+<tr><td>10</td><td>3333.33</td><td>-970.11</td><td>-1421.81</td><td>1000.0</td></tr>
+<tr><td>15</td><td>3529.41</td><td>-877.11</td><td>-1369.01</td><td>1000.0</td></tr>
+<tr><td>20</td><td>3750.0</td><td>-772.49</td><td>-1309.6</td><td>1000.0</td></tr>
+<tr><td>25</td><td>4000.0</td><td>-653.91</td><td>-1242.28</td><td>1000.0</td></tr>
+<tr><td>30</td><td>4285.71</td><td>-518.4</td><td>-1165.35</td><td>1000.0</td></tr>
+<tr><td>40</td><td>5000.0</td><td>-179.61</td><td>-973.0</td><td>1000.0</td></tr>
+<tr><td>50</td><td>6000.0</td><td>294.69</td><td>-703.72</td><td>1000.0</td></tr>
+<tr><td>70</td><td>10000.0</td><td>2191.89</td><td>373.4</td><td>1000.0</td></tr>
+</table></div></section>
+<section><h2>03 · Минимальный разрыв по профилям</h2><p>Поиск минимальной медианы с шагом 0,01 за пределами сетки при заданной закупке. Лимиты и ручная проверка отдельно. Снижение порога при росте цены связано с меньшей долей фиксированных затрат. S3 только наблюдается.</p>
+<b>Стандарт %</b>
+<div class="row"><span>500</span><div class="axis"><i style="left:50%;width:47.99999999999999%;background:#087768"></i></div><b>92.06</b></div>
+<div class="row"><span>1000</span><div class="axis"><i style="left:50%;width:45.190833724386046%;background:#087768"></i></div><b>86.67</b></div>
+<div class="row"><span>3000</span><div class="axis"><i style="left:50%;width:39.45101413003806%;background:#087768"></i></div><b>75.66</b></div>
+<div class="row"><span>5000</span><div class="axis"><i style="left:50%;width:37.01877053026748%;background:#087768"></i></div><b>71.00</b></div>
+<div class="row"><span>7000</span><div class="axis"><i style="left:50%;width:36.642212836957086%;background:#087768"></i></div><b>70.28</b></div>
+<div class="row"><span>10000</span><div class="axis"><i style="left:50%;width:36.34725480994839%;background:#087768"></i></div><b>69.71</b></div>
+<div class="row"><span>20000</span><div class="axis"><i style="left:50%;width:35.9886334011158%;background:#087768"></i></div><b>69.02</b></div>
+<div class="row"><span>30000</span><div class="axis"><i style="left:50%;width:35.86547786641639%;background:#087768"></i></div><b>68.79</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Цена</th><th>Быстрый %</th><th>Стандарт %</th><th>Маржа %</th></tr>
+<tr><td>500</td><td>86.4582</td><td>92.0592</td><td>95.0106</td></tr>
+<tr><td>1000</td><td>79.5687</td><td>86.6715</td><td>91.1002</td></tr>
+<tr><td>3000</td><td>73.8804</td><td>75.6631</td><td>81.362</td></tr>
+<tr><td>5000</td><td>72.4535</td><td>70.9983</td><td>76.1406</td></tr>
+<tr><td>7000</td><td>71.7931</td><td>70.2761</td><td>74.6773</td></tr>
+<tr><td>10000</td><td>71.2766</td><td>69.7104</td><td>74.2482</td></tr>
+<tr><td>20000</td><td>70.6496</td><td>69.0226</td><td>73.729</td></tr>
+<tr><td>30000</td><td>70.4345</td><td>68.7864</td><td>73.5512</td></tr>
+</table></div></section>
+<section><h2>04 · Чувствительность</h2><p>Закупка 3 000, медиана 6 000. Изменяем один фактор, q2 дополняет сумму до единицы. Влияние зависит от ширины интервала. Остаток близок к срочному исходу из-за оценки V, но деньги остаются связанными.</p>
+<b>Размах</b>
+<div class="row"><span>Обычная реализация</span><div class="axis"><i style="left:50%;width:48.0%;background:#087768"></i></div><b>451.77</b></div>
+<div class="row"><span>Комиссия</span><div class="axis"><i style="left:50%;width:33.58310644797132%;background:#087768"></i></div><b>316.08</b></div>
+<div class="row"><span>Налог</span><div class="axis"><i style="left:50%;width:33.58310644797132%;background:#087768"></i></div><b>316.08</b></div>
+<div class="row"><span>Перевозка</span><div class="axis"><i style="left:50%;width:25.666511720565776%;background:#087768"></i></div><b>241.57</b></div>
+<div class="row"><span>Ставка труда</span><div class="axis"><i style="left:50%;width:21.24975097948071%;background:#087768"></i></div><b>200.00</b></div>
+<div class="row"><span>Торг</span><div class="axis"><i style="left:50%;width:19.50727139916329%;background:#087768"></i></div><b>183.60</b></div>
+<div class="row"><span>Падение рынка</span><div class="axis"><i style="left:50%;width:19.073776479181888%;background:#087768"></i></div><b>179.52</b></div>
+<div class="row"><span>Остаток</span><div class="axis"><i style="left:50%;width:0.120061093034066%;background:#087768"></i></div><b>1.13</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Фактор</th><th>Интервал</th><th>E слева</th><th>E справа</th><th>Размах</th></tr>
+<tr><td>Обычная реализация</td><td>30–50%</td><td>-929.61</td><td>-477.84</td><td>451.77</td></tr>
+<tr><td>Комиссия</td><td>4–14%</td><td>-545.68</td><td>-861.76</td><td>316.08</td></tr>
+<tr><td>Налог</td><td>1–11%</td><td>-545.68</td><td>-861.76</td><td>316.08</td></tr>
+<tr><td>Перевозка</td><td>0–200 ₽</td><td>-582.94</td><td>-824.51</td><td>241.57</td></tr>
+<tr><td>Ставка труда</td><td>0–1000 ₽/ч</td><td>-603.72</td><td>-803.72</td><td>200.0</td></tr>
+<tr><td>Торг</td><td>7–17%</td><td>-611.92</td><td>-795.52</td><td>183.6</td></tr>
+<tr><td>Падение рынка</td><td>5–15%</td><td>-613.96</td><td>-793.48</td><td>179.52</td></tr>
+<tr><td>Остаток</td><td>10–30%</td><td>-704.29</td><td>-703.16</td><td>1.13</td></tr>
+</table></div></section>
+<section><h2>05 · Срок обычной реализации</h2><p>Медиана 12 000, цена 3 000. Меняется только срок начисления стоимости капитала. Вероятности фиксированы.</p>
+<b>E</b>
+<div class="row"><span>7</span><div class="axis"><i style="left:50%;width:47.99999999999999%;background:#087768"></i></div><b>918.51</b></div>
+<div class="row"><span>14</span><div class="axis"><i style="left:50%;width:47.65770650292321%;background:#087768"></i></div><b>911.96</b></div>
+<div class="row"><span>21</span><div class="axis"><i style="left:50%;width:47.3148904203547%;background:#087768"></i></div><b>905.40</b></div>
+<div class="row"><span>30</span><div class="axis"><i style="left:50%;width:46.874873436326226%;background:#087768"></i></div><b>896.98</b></div>
+<div class="row"><span>45</span><div class="axis"><i style="left:50%;width:46.14116340595095%;background:#087768"></i></div><b>882.94</b></div>
+<div class="row"><span>60</span><div class="axis"><i style="left:50%;width:45.407453375575656%;background:#087768"></i></div><b>868.90</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Дни</th><th>E</th></tr>
+<tr><td>7</td><td>918.51</td></tr>
+<tr><td>14</td><td>911.96</td></tr>
+<tr><td>21</td><td>905.4</td></tr>
+<tr><td>30</td><td>896.98</td></tr>
+<tr><td>45</td><td>882.94</td></tr>
+<tr><td>60</td><td>868.9</td></tr>
+</table></div></section>
+<section><h2>06 · Маршруты S1 и S2</h2><p>Закупка 3 000. Первая строка — местная реализация. Другие — Новый Уренгой. Вахта из Тюмени каждые 14 дней с дня 6, путь 2 дня, груз 3 кг и 8 л при лимите 8 кг и 25 л. Расходы только дополнительные. Превышение исключает маршрут. Пороги по профилям даны без бюджета.</p>
+<b>E</b>
+<div class="row"><span>Тюмень</span><div class="axis"><i style="left:50%;width:23.45722960946497%;background:#087768"></i></div><b>373.40</b></div>
+<div class="row"><span>Вахта</span><div class="axis"><i style="left:50%;width:48.0%;background:#087768"></i></div><b>764.08</b></div>
+<div class="row"><span>Прямая доставка</span><div class="axis"><i style="left:50%;width:22.868600146581507%;background:#087768"></i></div><b>364.03</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Канал</th><th>Медиана</th><th>Транспорт до стресса</th><th>Получение, дн.</th><th>Выплата S, дн.</th><th>E</th><th>Быстрый %</th><th>Стандарт %</th><th>Маржа %</th></tr>
+<tr><td>Тюмень</td><td>10000</td><td>100</td><td>5</td><td>20</td><td>373.4</td><td>73.88</td><td>75.663</td><td>81.362</td></tr>
+<tr><td>Вахта</td><td>12000</td><td>220</td><td>8</td><td>23</td><td>764.08</td><td>75.344</td><td>76.701</td><td>81.98</td></tr>
+<tr><td>Прямая доставка</td><td>12000</td><td>550</td><td>9</td><td>24</td><td>364.03</td><td>78.598</td><td>79.111</td><td>83.463</td></tr>
+</table></div></section>
+<section><h2>07 · Распродажа</h2><p>Независимые ступени одного шока относительно 10 объявлений. Дополнительное снижение медианы 0/4/9/18/30% сверх стрессовой поправки. Вероятности и задержки заданы вручную в lab.json. Критический сигнал требует приостановки входа. E показывает последствия гипотетического входа.</p>
+<b>E</b>
+<div class="row"><span>0</span><div class="axis"><i style="left:50%;width:42.150444863844704%;background:#087768"></i></div><b>911.96</b></div>
+<div class="row"><span>5</span><div class="axis"><i style="left:50%;width:25.048260986788893%;background:#087768"></i></div><b>541.94</b></div>
+<div class="row"><span>10</span><div class="axis"><i style="left:50%;width:7.946539305935369%;background:#087768"></i></div><b>171.93</b></div>
+<div class="row"><span>25</span><div class="axis"><i style="left:29.11982436544313%;width:20.88017563455687%;background:#c84c38"></i></div><b>-451.76</b></div>
+<div class="row"><span>50</span><div class="axis"><i style="left:2.0%;width:48.0%;background:#c84c38"></i></div><b>-1,038.52</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Добавилось</th><th>Всего</th><th>Медиана</th><th>Срок</th><th>S %</th><th>L %</th><th>U %</th><th>E</th><th>Сигнал</th></tr>
+<tr><td>0</td><td>10</td><td>12000.0</td><td>14</td><td>40</td><td>40</td><td>20</td><td>911.96</td><td>стабильно</td></tr>
+<tr><td>5</td><td>15</td><td>11520.0</td><td>16</td><td>36</td><td>42</td><td>22</td><td>541.94</td><td>насыщение</td></tr>
+<tr><td>10</td><td>20</td><td>10920.0</td><td>18</td><td>32</td><td>44</td><td>24</td><td>171.93</td><td>критический</td></tr>
+<tr><td>25</td><td>35</td><td>9840.0</td><td>22</td><td>24</td><td>48</td><td>28</td><td>-451.76</td><td>критический</td></tr>
+<tr><td>50</td><td>60</td><td>8400.0</td><td>28</td><td>15</td><td>53</td><td>32</td><td>-1038.52</td><td>критический</td></tr>
+</table></div></section>
+<section><h2>08 · Видимость объявлений</h2><p>Синтетическая группа, Тюмень. Повторы объединены по исходному ID. Исключаем неполные окна. Исчезновение не подтверждает сделку. Дневные снимки в daily.csv.</p>
+<div style="overflow:auto"><table>
+<tr><th>Дней</th><th>Активны</th><th>Исчезли</th><th>Пробелы</th><th>Окно не завершено</th></tr>
+<tr><td>14</td><td>8</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><td>30</td><td>7</td><td>3</td><td>0</td><td>1</td></tr>
+</table></div></section>
+<section><h2>09 · Испытание портфелей</h2><p>Отдельный нагрузочный тест. 30 дней по 6 новых моделей, медиана в 3–8 раз выше закупки. Проверка аномалий условно пройдена. 100 траекторий с общими числами, медианы столбцов отдельно. Умеренный стресс, 50 000 и 30 мин/день. При просадке ≥15% входы останавливаются. Даже высокая прибыль не отменяет этот запрет.</p>
+<b>Экон. ₽</b>
+<div class="row"><span>P1</span><div class="axis"><i style="left:50%;width:48.0%;background:#087768"></i></div><b>26,748.87</b></div>
+<div class="row"><span>P2</span><div class="axis"><i style="left:50%;width:34.4729926909062%;background:#087768"></i></div><b>19,210.70</b></div>
+<div class="row"><span>P3</span><div class="axis"><i style="left:50%;width:18.770156645869527%;background:#087768"></i></div><b>10,460.01</b></div>
+<div class="row"><span>P4</span><div class="axis"><i style="left:31.747619245224193%;width:18.252380754775807%;background:#c84c38"></i></div><b>-10,171.47</b></div>
+<div class="row"><span>P5</span><div class="axis"><i style="left:50%;width:28.94414605177714%;background:#087768"></i></div><b>16,129.65</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Портфель</th><th>Входы</th><th>Закрытые ₽</th><th>Экон. ₽</th><th>P10 ₽</th><th>Макс. просадка %</th><th>Открыто</th></tr>
+<tr><td>P1</td><td>6.0</td><td>27480.6</td><td>26748.87</td><td>3733.27</td><td>16.57</td><td>0.0</td></tr>
+<tr><td>P2</td><td>5.0</td><td>22784.35</td><td>19210.7</td><td>-2358.69</td><td>20.6</td><td>1.0</td></tr>
+<tr><td>P3</td><td>9.0</td><td>12609.13</td><td>10460.01</td><td>-1257.75</td><td>15.71</td><td>2.0</td></tr>
+<tr><td>P4</td><td>5.0</td><td>0.0</td><td>-10171.47</td><td>-10171.47</td><td>18.98</td><td>5.0</td></tr>
+<tr><td>P5</td><td>3.0</td><td>18500.2</td><td>16129.65</td><td>-8456.29</td><td>16.04</td><td>1.0</td></tr>
+</table></div></section>
+<section><h2>10 · Размер капитала</h2><p>P2, 30 мин/день. Сначала ограничивают лимиты, далее просадка и время. В пределах этой сетки нельзя установить порог исчерпания выгодных сигналов реального рынка.</p>
+<b>ROI %</b>
+<div class="row"><span>10000</span><div class="axis"><i style="left:50%;width:0.0%;background:#087768"></i></div><b>0.00</b></div>
+<div class="row"><span>30000</span><div class="axis"><i style="left:50%;width:30.487525508524786%;background:#087768"></i></div><b>28.95</b></div>
+<div class="row"><span>50000</span><div class="axis"><i style="left:50%;width:40.467118688697255%;background:#087768"></i></div><b>38.42</b></div>
+<div class="row"><span>100000</span><div class="axis"><i style="left:50%;width:41.210716871832005%;background:#087768"></i></div><b>39.13</b></div>
+<div class="row"><span>300000</span><div class="axis"><i style="left:50%;width:48.0%;background:#087768"></i></div><b>45.57</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Капитал</th><th>Входы</th><th>Экон. ₽</th><th>ROI %</th><th>Отказы по времени</th></tr>
+<tr><td>10000</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>30000</td><td>4.0</td><td>8683.68</td><td>28.946</td><td>0.0</td></tr>
+<tr><td>50000</td><td>5.0</td><td>19210.7</td><td>38.421</td><td>2.0</td></tr>
+<tr><td>100000</td><td>6.0</td><td>39126.87</td><td>39.127</td><td>3.0</td></tr>
+<tr><td>300000</td><td>18.0</td><td>136718.82</td><td>45.573</td><td>13.0</td></tr>
+</table></div></section>
+<section><h2>11 · Личное время</h2><p>P2, 300 000. Условно 12 минут на весь цикл в день входа. Автоматизация — 180 программных проверок / (180 + ручные операции). ИИ отключён. Закрытые — денежный результат завершённых операций. Экономический результат включает V открытых позиций, труд и капитал. На 30-й день длинные позиции ещё открыты.</p>
+<b>Экон. ₽</b>
+<div class="row"><span>15</span><div class="axis"><i style="left:50%;width:17.76735053740224%;background:#087768"></i></div><b>50,606.90</b></div>
+<div class="row"><span>30</span><div class="axis"><i style="left:50%;width:48.0%;background:#087768"></i></div><b>136,718.82</b></div>
+<div class="row"><span>60</span><div class="axis"><i style="left:50%;width:32.72336961363475%;background:#087768"></i></div><b>93,206.26</b></div>
+<div class="row"><span>120</span><div class="axis"><i style="left:50%;width:32.72336961363475%;background:#087768"></i></div><b>93,206.26</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Мин/день</th><th>Входы</th><th>Часы</th><th>Закрытые ₽</th><th>Экон. ₽</th><th>До труда с V ₽/ч</th><th>ИИ ₽</th><th>Авто %</th></tr>
+<tr><td>15</td><td>19.0</td><td>3.8</td><td>85563.22</td><td>50606.9</td><td>13973.77</td><td>0</td><td>90.5</td></tr>
+<tr><td>30</td><td>18.0</td><td>3.6</td><td>157745.56</td><td>136718.82</td><td>38679.84</td><td>0</td><td>90.9</td></tr>
+<tr><td>60</td><td>19.0</td><td>3.8</td><td>108771.48</td><td>93206.26</td><td>25218.52</td><td>0</td><td>90.5</td></tr>
+<tr><td>120</td><td>19.0</td><td>3.8</td><td>108771.48</td><td>93206.26</td><td>25218.52</td><td>0</td><td>90.5</td></tr>
+</table></div></section>
+<section><h2>12 · Причины отказов</h2><p>Медианы числа отказов после финансового фильтра в порядке первой причины. Все 300 комбинаций в portfolios.csv.</p>
+<b>Стоп</b>
+<div class="row"><span>10000</span><div class="axis"><i style="left:50%;width:0.0%;background:#087768"></i></div><b>0.00</b></div>
+<div class="row"><span>30000</span><div class="axis"><i style="left:50%;width:47.04950495049505%;background:#087768"></i></div><b>99.00</b></div>
+<div class="row"><span>50000</span><div class="axis"><i style="left:50%;width:48.0%;background:#087768"></i></div><b>101.00</b></div>
+<div class="row"><span>100000</span><div class="axis"><i style="left:50%;width:48.0%;background:#087768"></i></div><b>101.00</b></div>
+<div class="row"><span>300000</span><div class="axis"><i style="left:50%;width:37.54455445544554%;background:#087768"></i></div><b>79.00</b></div>
+<div style="overflow:auto"><table>
+<tr><th>Капитал</th><th>Стоп</th><th>Бюджет</th><th>Концентрация</th><th>Время</th></tr>
+<tr><td>10000</td><td>0.0</td><td>110.0</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>30000</td><td>99.0</td><td>7.0</td><td>0.0</td><td>0.0</td></tr>
+<tr><td>50000</td><td>101.0</td><td>2.0</td><td>0.0</td><td>2.0</td></tr>
+<tr><td>100000</td><td>101.0</td><td>0.0</td><td>0.0</td><td>3.0</td></tr>
+<tr><td>300000</td><td>79.0</td><td>0.0</td><td>0.0</td><td>13.0</td></tr>
+</table></div></section>
+<section><h2>Границы версии</h2><p>26 тестов прошли на Linux. Работают карточки с проверкой аномалий, ценовая сетка, чувствительность, вахтовая логистика, анализ видимости и экспериментальные портфели. При 70% первый финансовый допуск требует 8 770 ₽ с расходами против лимита 7 500 ₽. Замещение срочного исхода остатком иногда увеличивает E из-за меньшего срока оценки, хотя деньги не возвращаются. Нет реального мониторинга, проверки подлинности, тарифных ступеней и полного журнала портфелей. Полные ограничения, расхождения и тесты — docs/release.md и tests.txt. Источники — docs/sources.md.</p></section></html>

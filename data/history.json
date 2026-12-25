@@ -1,0 +1,2765 @@
+[
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-09-27T08:00:00Z",
+    "available_at": "2026-09-27T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-09-28T08:00:00Z",
+    "available_at": "2026-09-28T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-09-29T08:00:00Z",
+    "available_at": "2026-09-29T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-09-30T08:00:00Z",
+    "available_at": "2026-09-30T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-10-01T08:00:00Z",
+    "available_at": "2026-10-01T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-10-02T08:00:00Z",
+    "available_at": "2026-10-02T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-10-03T08:00:00Z",
+    "available_at": "2026-10-03T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-10-04T08:00:00Z",
+    "available_at": "2026-10-04T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-10-05T08:00:00Z",
+    "available_at": "2026-10-05T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-10-06T08:00:00Z",
+    "available_at": "2026-10-06T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-10-07T08:00:00Z",
+    "available_at": "2026-10-07T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-10-08T08:00:00Z",
+    "available_at": "2026-10-08T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1083000,
+    "promo": "past",
+    "observed_at": "2026-10-09T08:00:00Z",
+    "available_at": "2026-10-09T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1082000,
+    "promo": "past",
+    "observed_at": "2026-10-10T08:00:00Z",
+    "available_at": "2026-10-10T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1081000,
+    "promo": "past",
+    "observed_at": "2026-10-11T08:00:00Z",
+    "available_at": "2026-10-11T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-10-12T08:00:00Z",
+    "available_at": "2026-10-12T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-10-13T08:00:00Z",
+    "available_at": "2026-10-13T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-10-14T08:00:00Z",
+    "available_at": "2026-10-14T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-10-15T08:00:00Z",
+    "available_at": "2026-10-15T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-10-16T08:00:00Z",
+    "available_at": "2026-10-16T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-10-17T08:00:00Z",
+    "available_at": "2026-10-17T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-10-18T08:00:00Z",
+    "available_at": "2026-10-18T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-10-19T08:00:00Z",
+    "available_at": "2026-10-19T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-10-20T08:00:00Z",
+    "available_at": "2026-10-20T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-10-21T08:00:00Z",
+    "available_at": "2026-10-21T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-10-22T08:00:00Z",
+    "available_at": "2026-10-22T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-10-23T08:00:00Z",
+    "available_at": "2026-10-23T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-10-24T08:00:00Z",
+    "available_at": "2026-10-24T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-10-25T08:00:00Z",
+    "available_at": "2026-10-25T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-10-26T08:00:00Z",
+    "available_at": "2026-10-26T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-10-27T08:00:00Z",
+    "available_at": "2026-10-27T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1084000,
+    "promo": "past",
+    "observed_at": "2026-10-28T08:00:00Z",
+    "available_at": "2026-10-28T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1083000,
+    "promo": "past",
+    "observed_at": "2026-10-29T08:00:00Z",
+    "available_at": "2026-10-29T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1082000,
+    "promo": "past",
+    "observed_at": "2026-10-30T08:00:00Z",
+    "available_at": "2026-10-30T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-10-31T08:00:00Z",
+    "available_at": "2026-10-31T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-11-01T08:00:00Z",
+    "available_at": "2026-11-01T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-11-02T08:00:00Z",
+    "available_at": "2026-11-02T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-11-03T08:00:00Z",
+    "available_at": "2026-11-03T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-11-04T08:00:00Z",
+    "available_at": "2026-11-04T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-11-05T08:00:00Z",
+    "available_at": "2026-11-05T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-11-06T08:00:00Z",
+    "available_at": "2026-11-06T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-11-07T08:00:00Z",
+    "available_at": "2026-11-07T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-11-08T08:00:00Z",
+    "available_at": "2026-11-08T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-11-09T08:00:00Z",
+    "available_at": "2026-11-09T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-11-10T08:00:00Z",
+    "available_at": "2026-11-10T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-11-11T08:00:00Z",
+    "available_at": "2026-11-11T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-11-12T08:00:00Z",
+    "available_at": "2026-11-12T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-11-13T08:00:00Z",
+    "available_at": "2026-11-13T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-11-14T08:00:00Z",
+    "available_at": "2026-11-14T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-11-15T08:00:00Z",
+    "available_at": "2026-11-15T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1080000,
+    "promo": "past",
+    "observed_at": "2026-11-16T08:00:00Z",
+    "available_at": "2026-11-16T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1084000,
+    "promo": "past",
+    "observed_at": "2026-11-17T08:00:00Z",
+    "available_at": "2026-11-17T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1083000,
+    "promo": "past",
+    "observed_at": "2026-11-18T08:00:00Z",
+    "available_at": "2026-11-18T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-11-19T08:00:00Z",
+    "available_at": "2026-11-19T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-11-20T08:00:00Z",
+    "available_at": "2026-11-20T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-11-21T08:00:00Z",
+    "available_at": "2026-11-21T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-11-22T08:00:00Z",
+    "available_at": "2026-11-22T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-11-23T08:00:00Z",
+    "available_at": "2026-11-23T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-11-24T08:00:00Z",
+    "available_at": "2026-11-24T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-11-25T08:00:00Z",
+    "available_at": "2026-11-25T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-11-26T08:00:00Z",
+    "available_at": "2026-11-26T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-11-27T08:00:00Z",
+    "available_at": "2026-11-27T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-11-28T08:00:00Z",
+    "available_at": "2026-11-28T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-11-29T08:00:00Z",
+    "available_at": "2026-11-29T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-11-30T08:00:00Z",
+    "available_at": "2026-11-30T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-12-01T08:00:00Z",
+    "available_at": "2026-12-01T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-12-02T08:00:00Z",
+    "available_at": "2026-12-02T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-12-03T08:00:00Z",
+    "available_at": "2026-12-03T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-12-04T08:00:00Z",
+    "available_at": "2026-12-04T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1081000,
+    "promo": "past",
+    "observed_at": "2026-12-05T08:00:00Z",
+    "available_at": "2026-12-05T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1080000,
+    "promo": "past",
+    "observed_at": "2026-12-06T08:00:00Z",
+    "available_at": "2026-12-06T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1084000,
+    "promo": "past",
+    "observed_at": "2026-12-07T08:00:00Z",
+    "available_at": "2026-12-07T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-12-08T08:00:00Z",
+    "available_at": "2026-12-08T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-12-09T08:00:00Z",
+    "available_at": "2026-12-09T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-12-10T08:00:00Z",
+    "available_at": "2026-12-10T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-12-11T08:00:00Z",
+    "available_at": "2026-12-11T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-12-12T08:00:00Z",
+    "available_at": "2026-12-12T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-12-13T08:00:00Z",
+    "available_at": "2026-12-13T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-12-14T08:00:00Z",
+    "available_at": "2026-12-14T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-12-15T08:00:00Z",
+    "available_at": "2026-12-15T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-12-16T08:00:00Z",
+    "available_at": "2026-12-16T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-12-17T08:00:00Z",
+    "available_at": "2026-12-17T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-12-18T08:00:00Z",
+    "available_at": "2026-12-18T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1102000,
+    "promo": null,
+    "observed_at": "2026-12-19T08:00:00Z",
+    "available_at": "2026-12-19T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1101000,
+    "promo": null,
+    "observed_at": "2026-12-20T08:00:00Z",
+    "available_at": "2026-12-20T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1100000,
+    "promo": null,
+    "observed_at": "2026-12-21T08:00:00Z",
+    "available_at": "2026-12-21T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1104000,
+    "promo": null,
+    "observed_at": "2026-12-22T08:00:00Z",
+    "available_at": "2026-12-22T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1103000,
+    "promo": null,
+    "observed_at": "2026-12-23T08:00:00Z",
+    "available_at": "2026-12-23T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1082000,
+    "promo": "past",
+    "observed_at": "2026-12-24T08:00:00Z",
+    "available_at": "2026-12-24T08:00:00Z"
+  },
+  {
+    "sku": "SSD-512",
+    "city": "Тюмень",
+    "shop": "Shop0",
+    "price": 1081000,
+    "promo": "past",
+    "observed_at": "2026-12-25T08:00:00Z",
+    "available_at": "2026-12-25T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-09-27T08:00:00Z",
+    "available_at": "2026-09-27T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-09-28T08:00:00Z",
+    "available_at": "2026-09-28T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-09-29T08:00:00Z",
+    "available_at": "2026-09-29T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-09-30T08:00:00Z",
+    "available_at": "2026-09-30T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-10-01T08:00:00Z",
+    "available_at": "2026-10-01T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-10-02T08:00:00Z",
+    "available_at": "2026-10-02T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-10-03T08:00:00Z",
+    "available_at": "2026-10-03T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-10-04T08:00:00Z",
+    "available_at": "2026-10-04T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-10-05T08:00:00Z",
+    "available_at": "2026-10-05T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-10-06T08:00:00Z",
+    "available_at": "2026-10-06T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-10-07T08:00:00Z",
+    "available_at": "2026-10-07T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-10-08T08:00:00Z",
+    "available_at": "2026-10-08T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1383000,
+    "promo": "past",
+    "observed_at": "2026-10-09T08:00:00Z",
+    "available_at": "2026-10-09T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1382000,
+    "promo": "past",
+    "observed_at": "2026-10-10T08:00:00Z",
+    "available_at": "2026-10-10T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1381000,
+    "promo": "past",
+    "observed_at": "2026-10-11T08:00:00Z",
+    "available_at": "2026-10-11T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-10-12T08:00:00Z",
+    "available_at": "2026-10-12T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-10-13T08:00:00Z",
+    "available_at": "2026-10-13T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-10-14T08:00:00Z",
+    "available_at": "2026-10-14T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-10-15T08:00:00Z",
+    "available_at": "2026-10-15T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-10-16T08:00:00Z",
+    "available_at": "2026-10-16T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-10-17T08:00:00Z",
+    "available_at": "2026-10-17T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-10-18T08:00:00Z",
+    "available_at": "2026-10-18T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-10-19T08:00:00Z",
+    "available_at": "2026-10-19T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-10-20T08:00:00Z",
+    "available_at": "2026-10-20T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-10-21T08:00:00Z",
+    "available_at": "2026-10-21T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-10-22T08:00:00Z",
+    "available_at": "2026-10-22T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-10-23T08:00:00Z",
+    "available_at": "2026-10-23T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-10-24T08:00:00Z",
+    "available_at": "2026-10-24T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-10-25T08:00:00Z",
+    "available_at": "2026-10-25T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-10-26T08:00:00Z",
+    "available_at": "2026-10-26T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-10-27T08:00:00Z",
+    "available_at": "2026-10-27T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1384000,
+    "promo": "past",
+    "observed_at": "2026-10-28T08:00:00Z",
+    "available_at": "2026-10-28T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1383000,
+    "promo": "past",
+    "observed_at": "2026-10-29T08:00:00Z",
+    "available_at": "2026-10-29T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1382000,
+    "promo": "past",
+    "observed_at": "2026-10-30T08:00:00Z",
+    "available_at": "2026-10-30T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-10-31T08:00:00Z",
+    "available_at": "2026-10-31T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-11-01T08:00:00Z",
+    "available_at": "2026-11-01T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-11-02T08:00:00Z",
+    "available_at": "2026-11-02T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-11-03T08:00:00Z",
+    "available_at": "2026-11-03T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-11-04T08:00:00Z",
+    "available_at": "2026-11-04T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-11-05T08:00:00Z",
+    "available_at": "2026-11-05T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-11-06T08:00:00Z",
+    "available_at": "2026-11-06T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-11-07T08:00:00Z",
+    "available_at": "2026-11-07T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-11-08T08:00:00Z",
+    "available_at": "2026-11-08T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-11-09T08:00:00Z",
+    "available_at": "2026-11-09T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-11-10T08:00:00Z",
+    "available_at": "2026-11-10T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-11-11T08:00:00Z",
+    "available_at": "2026-11-11T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-11-13T08:00:00Z",
+    "available_at": "2026-11-13T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-11-14T08:00:00Z",
+    "available_at": "2026-11-14T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-11-15T08:00:00Z",
+    "available_at": "2026-11-15T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1380000,
+    "promo": "past",
+    "observed_at": "2026-11-16T08:00:00Z",
+    "available_at": "2026-11-16T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1384000,
+    "promo": "past",
+    "observed_at": "2026-11-17T08:00:00Z",
+    "available_at": "2026-11-17T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1383000,
+    "promo": "past",
+    "observed_at": "2026-11-18T08:00:00Z",
+    "available_at": "2026-11-18T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-11-19T08:00:00Z",
+    "available_at": "2026-11-19T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-11-20T08:00:00Z",
+    "available_at": "2026-11-20T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-11-21T08:00:00Z",
+    "available_at": "2026-11-21T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-11-22T08:00:00Z",
+    "available_at": "2026-11-22T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-11-23T08:00:00Z",
+    "available_at": "2026-11-23T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-11-24T08:00:00Z",
+    "available_at": "2026-11-24T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-11-25T08:00:00Z",
+    "available_at": "2026-11-25T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-11-26T08:00:00Z",
+    "available_at": "2026-11-26T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-11-27T08:00:00Z",
+    "available_at": "2026-11-27T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-11-28T08:00:00Z",
+    "available_at": "2026-11-28T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-11-29T08:00:00Z",
+    "available_at": "2026-11-29T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-11-30T08:00:00Z",
+    "available_at": "2026-11-30T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-12-01T08:00:00Z",
+    "available_at": "2026-12-01T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-12-03T08:00:00Z",
+    "available_at": "2026-12-03T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-12-04T08:00:00Z",
+    "available_at": "2026-12-04T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1381000,
+    "promo": "past",
+    "observed_at": "2026-12-05T08:00:00Z",
+    "available_at": "2026-12-05T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1380000,
+    "promo": "past",
+    "observed_at": "2026-12-06T08:00:00Z",
+    "available_at": "2026-12-06T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1384000,
+    "promo": "past",
+    "observed_at": "2026-12-07T08:00:00Z",
+    "available_at": "2026-12-07T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-12-08T08:00:00Z",
+    "available_at": "2026-12-08T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-12-09T08:00:00Z",
+    "available_at": "2026-12-09T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-12-10T08:00:00Z",
+    "available_at": "2026-12-10T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-12-11T08:00:00Z",
+    "available_at": "2026-12-11T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-12-12T08:00:00Z",
+    "available_at": "2026-12-12T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-12-14T08:00:00Z",
+    "available_at": "2026-12-14T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-12-15T08:00:00Z",
+    "available_at": "2026-12-15T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-12-16T08:00:00Z",
+    "available_at": "2026-12-16T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-12-17T08:00:00Z",
+    "available_at": "2026-12-17T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-12-18T08:00:00Z",
+    "available_at": "2026-12-18T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1402000,
+    "promo": null,
+    "observed_at": "2026-12-19T08:00:00Z",
+    "available_at": "2026-12-19T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1401000,
+    "promo": null,
+    "observed_at": "2026-12-20T08:00:00Z",
+    "available_at": "2026-12-20T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1400000,
+    "promo": null,
+    "observed_at": "2026-12-21T08:00:00Z",
+    "available_at": "2026-12-21T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1404000,
+    "promo": null,
+    "observed_at": "2026-12-22T08:00:00Z",
+    "available_at": "2026-12-22T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1403000,
+    "promo": null,
+    "observed_at": "2026-12-23T08:00:00Z",
+    "available_at": "2026-12-23T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1382000,
+    "promo": "past",
+    "observed_at": "2026-12-24T08:00:00Z",
+    "available_at": "2026-12-24T08:00:00Z"
+  },
+  {
+    "sku": "AP-6",
+    "city": "Новый Уренгой",
+    "shop": "Shop1",
+    "price": 1381000,
+    "promo": "past",
+    "observed_at": "2026-12-25T08:00:00Z",
+    "available_at": "2026-12-25T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 880000,
+    "promo": "past",
+    "observed_at": "2026-11-16T08:00:00Z",
+    "available_at": "2026-11-16T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 884000,
+    "promo": "past",
+    "observed_at": "2026-11-17T08:00:00Z",
+    "available_at": "2026-11-17T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 883000,
+    "promo": "past",
+    "observed_at": "2026-11-18T08:00:00Z",
+    "available_at": "2026-11-18T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 902000,
+    "promo": null,
+    "observed_at": "2026-11-19T08:00:00Z",
+    "available_at": "2026-11-19T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 901000,
+    "promo": null,
+    "observed_at": "2026-11-20T08:00:00Z",
+    "available_at": "2026-11-20T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 900000,
+    "promo": null,
+    "observed_at": "2026-11-21T08:00:00Z",
+    "available_at": "2026-11-21T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 904000,
+    "promo": null,
+    "observed_at": "2026-11-22T08:00:00Z",
+    "available_at": "2026-11-22T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 903000,
+    "promo": null,
+    "observed_at": "2026-11-23T08:00:00Z",
+    "available_at": "2026-11-23T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 902000,
+    "promo": null,
+    "observed_at": "2026-11-24T08:00:00Z",
+    "available_at": "2026-11-24T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 901000,
+    "promo": null,
+    "observed_at": "2026-11-25T08:00:00Z",
+    "available_at": "2026-11-25T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 900000,
+    "promo": null,
+    "observed_at": "2026-11-26T08:00:00Z",
+    "available_at": "2026-11-26T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 904000,
+    "promo": null,
+    "observed_at": "2026-11-27T08:00:00Z",
+    "available_at": "2026-11-27T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 903000,
+    "promo": null,
+    "observed_at": "2026-11-28T08:00:00Z",
+    "available_at": "2026-11-28T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 902000,
+    "promo": null,
+    "observed_at": "2026-11-29T08:00:00Z",
+    "available_at": "2026-11-29T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 901000,
+    "promo": null,
+    "observed_at": "2026-11-30T08:00:00Z",
+    "available_at": "2026-11-30T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 900000,
+    "promo": null,
+    "observed_at": "2026-12-01T08:00:00Z",
+    "available_at": "2026-12-01T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 904000,
+    "promo": null,
+    "observed_at": "2026-12-02T08:00:00Z",
+    "available_at": "2026-12-02T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 903000,
+    "promo": null,
+    "observed_at": "2026-12-03T08:00:00Z",
+    "available_at": "2026-12-03T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 902000,
+    "promo": null,
+    "observed_at": "2026-12-04T08:00:00Z",
+    "available_at": "2026-12-04T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 881000,
+    "promo": "past",
+    "observed_at": "2026-12-05T08:00:00Z",
+    "available_at": "2026-12-05T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 880000,
+    "promo": "past",
+    "observed_at": "2026-12-06T08:00:00Z",
+    "available_at": "2026-12-06T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 884000,
+    "promo": "past",
+    "observed_at": "2026-12-07T08:00:00Z",
+    "available_at": "2026-12-07T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 903000,
+    "promo": null,
+    "observed_at": "2026-12-08T08:00:00Z",
+    "available_at": "2026-12-08T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 902000,
+    "promo": null,
+    "observed_at": "2026-12-09T08:00:00Z",
+    "available_at": "2026-12-09T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 901000,
+    "promo": null,
+    "observed_at": "2026-12-10T08:00:00Z",
+    "available_at": "2026-12-10T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 900000,
+    "promo": null,
+    "observed_at": "2026-12-11T08:00:00Z",
+    "available_at": "2026-12-11T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 904000,
+    "promo": null,
+    "observed_at": "2026-12-12T08:00:00Z",
+    "available_at": "2026-12-12T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 903000,
+    "promo": null,
+    "observed_at": "2026-12-13T08:00:00Z",
+    "available_at": "2026-12-13T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 902000,
+    "promo": null,
+    "observed_at": "2026-12-14T08:00:00Z",
+    "available_at": "2026-12-14T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 901000,
+    "promo": null,
+    "observed_at": "2026-12-15T08:00:00Z",
+    "available_at": "2026-12-15T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 900000,
+    "promo": null,
+    "observed_at": "2026-12-16T08:00:00Z",
+    "available_at": "2026-12-16T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 904000,
+    "promo": null,
+    "observed_at": "2026-12-17T08:00:00Z",
+    "available_at": "2026-12-17T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 903000,
+    "promo": null,
+    "observed_at": "2026-12-18T08:00:00Z",
+    "available_at": "2026-12-18T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 902000,
+    "promo": null,
+    "observed_at": "2026-12-19T08:00:00Z",
+    "available_at": "2026-12-19T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 901000,
+    "promo": null,
+    "observed_at": "2026-12-20T08:00:00Z",
+    "available_at": "2026-12-20T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 900000,
+    "promo": null,
+    "observed_at": "2026-12-21T08:00:00Z",
+    "available_at": "2026-12-21T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 904000,
+    "promo": null,
+    "observed_at": "2026-12-22T08:00:00Z",
+    "available_at": "2026-12-22T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 903000,
+    "promo": null,
+    "observed_at": "2026-12-23T08:00:00Z",
+    "available_at": "2026-12-23T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 882000,
+    "promo": "past",
+    "observed_at": "2026-12-24T08:00:00Z",
+    "available_at": "2026-12-24T08:00:00Z"
+  },
+  {
+    "sku": "DR-18",
+    "city": "Тюмень",
+    "shop": "Shop2",
+    "price": 881000,
+    "promo": "past",
+    "observed_at": "2026-12-25T08:00:00Z",
+    "available_at": "2026-12-25T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-09-27T08:00:00Z",
+    "available_at": "2026-09-27T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-09-28T08:00:00Z",
+    "available_at": "2026-09-28T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-09-29T08:00:00Z",
+    "available_at": "2026-09-29T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-09-30T08:00:00Z",
+    "available_at": "2026-09-30T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-10-01T08:00:00Z",
+    "available_at": "2026-10-01T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-10-02T08:00:00Z",
+    "available_at": "2026-10-02T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-10-03T08:00:00Z",
+    "available_at": "2026-10-03T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-10-04T08:00:00Z",
+    "available_at": "2026-10-04T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-10-05T08:00:00Z",
+    "available_at": "2026-10-05T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-10-06T08:00:00Z",
+    "available_at": "2026-10-06T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-10-07T08:00:00Z",
+    "available_at": "2026-10-07T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-10-08T08:00:00Z",
+    "available_at": "2026-10-08T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 113000,
+    "promo": "past",
+    "observed_at": "2026-10-09T08:00:00Z",
+    "available_at": "2026-10-09T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 112000,
+    "promo": "past",
+    "observed_at": "2026-10-10T08:00:00Z",
+    "available_at": "2026-10-10T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 111000,
+    "promo": "past",
+    "observed_at": "2026-10-11T08:00:00Z",
+    "available_at": "2026-10-11T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-10-12T08:00:00Z",
+    "available_at": "2026-10-12T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-10-13T08:00:00Z",
+    "available_at": "2026-10-13T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-10-14T08:00:00Z",
+    "available_at": "2026-10-14T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-10-15T08:00:00Z",
+    "available_at": "2026-10-15T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-10-16T08:00:00Z",
+    "available_at": "2026-10-16T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-10-17T08:00:00Z",
+    "available_at": "2026-10-17T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-10-18T08:00:00Z",
+    "available_at": "2026-10-18T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-10-19T08:00:00Z",
+    "available_at": "2026-10-19T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-10-20T08:00:00Z",
+    "available_at": "2026-10-20T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-10-21T08:00:00Z",
+    "available_at": "2026-10-21T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-10-22T08:00:00Z",
+    "available_at": "2026-10-22T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-10-23T08:00:00Z",
+    "available_at": "2026-10-23T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-10-24T08:00:00Z",
+    "available_at": "2026-10-24T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-10-25T08:00:00Z",
+    "available_at": "2026-10-25T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-10-26T08:00:00Z",
+    "available_at": "2026-10-26T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-10-27T08:00:00Z",
+    "available_at": "2026-10-27T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 114000,
+    "promo": "past",
+    "observed_at": "2026-10-28T08:00:00Z",
+    "available_at": "2026-10-28T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 113000,
+    "promo": "past",
+    "observed_at": "2026-10-29T08:00:00Z",
+    "available_at": "2026-10-29T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 112000,
+    "promo": "past",
+    "observed_at": "2026-10-30T08:00:00Z",
+    "available_at": "2026-10-30T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-10-31T08:00:00Z",
+    "available_at": "2026-10-31T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-11-01T08:00:00Z",
+    "available_at": "2026-11-01T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-11-02T08:00:00Z",
+    "available_at": "2026-11-02T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-11-03T08:00:00Z",
+    "available_at": "2026-11-03T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-11-04T08:00:00Z",
+    "available_at": "2026-11-04T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-11-05T08:00:00Z",
+    "available_at": "2026-11-05T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-11-06T08:00:00Z",
+    "available_at": "2026-11-06T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-11-07T08:00:00Z",
+    "available_at": "2026-11-07T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-11-08T08:00:00Z",
+    "available_at": "2026-11-08T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-11-09T08:00:00Z",
+    "available_at": "2026-11-09T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-11-10T08:00:00Z",
+    "available_at": "2026-11-10T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-11-11T08:00:00Z",
+    "available_at": "2026-11-11T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-11-12T08:00:00Z",
+    "available_at": "2026-11-12T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-11-13T08:00:00Z",
+    "available_at": "2026-11-13T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-11-14T08:00:00Z",
+    "available_at": "2026-11-14T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-11-15T08:00:00Z",
+    "available_at": "2026-11-15T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 110000,
+    "promo": "past",
+    "observed_at": "2026-11-16T08:00:00Z",
+    "available_at": "2026-11-16T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 114000,
+    "promo": "past",
+    "observed_at": "2026-11-17T08:00:00Z",
+    "available_at": "2026-11-17T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 113000,
+    "promo": "past",
+    "observed_at": "2026-11-18T08:00:00Z",
+    "available_at": "2026-11-18T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-11-19T08:00:00Z",
+    "available_at": "2026-11-19T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-11-20T08:00:00Z",
+    "available_at": "2026-11-20T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-11-21T08:00:00Z",
+    "available_at": "2026-11-21T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-11-22T08:00:00Z",
+    "available_at": "2026-11-22T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-11-23T08:00:00Z",
+    "available_at": "2026-11-23T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-11-24T08:00:00Z",
+    "available_at": "2026-11-24T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-11-25T08:00:00Z",
+    "available_at": "2026-11-25T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-11-26T08:00:00Z",
+    "available_at": "2026-11-26T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-11-27T08:00:00Z",
+    "available_at": "2026-11-27T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-11-28T08:00:00Z",
+    "available_at": "2026-11-28T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-11-29T08:00:00Z",
+    "available_at": "2026-11-29T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-11-30T08:00:00Z",
+    "available_at": "2026-11-30T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-12-01T08:00:00Z",
+    "available_at": "2026-12-01T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-12-02T08:00:00Z",
+    "available_at": "2026-12-02T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-12-03T08:00:00Z",
+    "available_at": "2026-12-03T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-12-04T08:00:00Z",
+    "available_at": "2026-12-04T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 111000,
+    "promo": "past",
+    "observed_at": "2026-12-05T08:00:00Z",
+    "available_at": "2026-12-05T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 110000,
+    "promo": "past",
+    "observed_at": "2026-12-06T08:00:00Z",
+    "available_at": "2026-12-06T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 114000,
+    "promo": "past",
+    "observed_at": "2026-12-07T08:00:00Z",
+    "available_at": "2026-12-07T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-12-08T08:00:00Z",
+    "available_at": "2026-12-08T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-12-09T08:00:00Z",
+    "available_at": "2026-12-09T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-12-10T08:00:00Z",
+    "available_at": "2026-12-10T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-12-11T08:00:00Z",
+    "available_at": "2026-12-11T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-12-12T08:00:00Z",
+    "available_at": "2026-12-12T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-12-13T08:00:00Z",
+    "available_at": "2026-12-13T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-12-14T08:00:00Z",
+    "available_at": "2026-12-14T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-12-15T08:00:00Z",
+    "available_at": "2026-12-15T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-12-16T08:00:00Z",
+    "available_at": "2026-12-16T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-12-17T08:00:00Z",
+    "available_at": "2026-12-17T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-12-18T08:00:00Z",
+    "available_at": "2026-12-18T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 132000,
+    "promo": null,
+    "observed_at": "2026-12-19T08:00:00Z",
+    "available_at": "2026-12-19T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 131000,
+    "promo": null,
+    "observed_at": "2026-12-20T08:00:00Z",
+    "available_at": "2026-12-20T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 130000,
+    "promo": null,
+    "observed_at": "2026-12-21T08:00:00Z",
+    "available_at": "2026-12-21T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 134000,
+    "promo": null,
+    "observed_at": "2026-12-22T08:00:00Z",
+    "available_at": "2026-12-22T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 133000,
+    "promo": null,
+    "observed_at": "2026-12-23T08:00:00Z",
+    "available_at": "2026-12-23T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 112000,
+    "promo": "past",
+    "observed_at": "2026-12-24T08:00:00Z",
+    "available_at": "2026-12-24T08:00:00Z"
+  },
+  {
+    "sku": "USB-32",
+    "city": "Новый Уренгой",
+    "shop": "Shop3",
+    "price": 111000,
+    "promo": "past",
+    "observed_at": "2026-12-25T08:00:00Z",
+    "available_at": "2026-12-25T08:00:00Z"
+  }
+]

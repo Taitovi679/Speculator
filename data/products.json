@@ -1,0 +1,42 @@
+[
+  {
+    "sku": "SSD-512",
+    "observed_at": "2026-09-01T00:00:00Z",
+    "available_at": "2026-09-01T00:00:00Z",
+    "brand": "Demo",
+    "model": "Flash",
+    "variant": "512GB",
+    "kit": "standard",
+    "condition": "new"
+  },
+  {
+    "sku": "AP-6",
+    "observed_at": "2026-09-01T00:00:00Z",
+    "available_at": "2026-09-01T00:00:00Z",
+    "brand": "Demo",
+    "model": "Point",
+    "variant": "6",
+    "kit": "standard",
+    "condition": "new"
+  },
+  {
+    "sku": "DR-18",
+    "observed_at": "2026-09-01T00:00:00Z",
+    "available_at": "2026-09-01T00:00:00Z",
+    "brand": "Demo",
+    "model": "Drill",
+    "variant": "18V",
+    "kit": "standard",
+    "condition": "new"
+  },
+  {
+    "sku": "USB-32",
+    "observed_at": "2026-09-01T00:00:00Z",
+    "available_at": "2026-09-01T00:00:00Z",
+    "brand": "Demo",
+    "model": "Stick",
+    "variant": "32GB",
+    "kit": "standard",
+    "condition": "new"
+  }
+]

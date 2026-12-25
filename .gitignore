@@ -1,0 +1,12 @@
+*.sqlite*
+*.db*
+.env*
+*.local.json
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+sources.html
+quarantine.txt
+*.zip
+private/
