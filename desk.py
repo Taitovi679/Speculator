@@ -197,7 +197,7 @@ def page(db,clock,note='',token=None,root=ROOT):
     section,header{{background:white;border-radius:16px;padding:22px;margin-bottom:16px}}header{{background:#11354a;color:white}}h1,h2{{margin:0 0 12px}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}}input,select,textarea,button{{display:block;width:100%;padding:11px;border:1px solid #aebfc6;border-radius:7px;box-sizing:border-box;font:inherit}}
     button{{width:auto;background:#007263;color:white;cursor:pointer}}summary{{cursor:pointer;margin-top:16px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:9px;border-bottom:1px solid #d5e0e5}}th{{background:#e8f3f1}}strong{{color:#ffdc91}}</style>
-    <header>СПЕКУЛЯНТ · 0.3.4 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
+    <header>СПЕКУЛЯНТ · 0.3.4.7 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
     <h1>Диспетчер источников</h1>Записей в расчётной базе {len(records)} · Сигналов {len(cards)} · Пропущено {missed} · Введённые расходы {total/100:.2f} ₽
     <br>Архив Edge учитывается отдельно. В расчёт попадают только допущенные аналоги.<br><strong>{escape(note)}</strong></header>
     {bridge.panel(db,root,token,source)}<section><h2>Повторная проверка и цены</h2>
@@ -214,10 +214,20 @@ def page(db,clock,note='',token=None,root=ROOT):
 
 def serve(folder=ROOT,port=8731):
     import secrets
-    from http.server import BaseHTTPRequestHandler,HTTPServer
+    from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
     from urllib.parse import parse_qs,quote,unquote
     token=secrets.token_hex(24)
+    import bridge
+    bridge.key(folder)
     class Handler(BaseHTTPRequestHandler):
+        timeout=15
+
+        def handle(self):
+            try:
+                super().handle()
+            except (ConnectionAbortedError,ConnectionResetError,BrokenPipeError):
+                print('Соединение прервано. Сервер продолжает работу.',flush=True)
+
         def log_message(self,*args):
             pass
 
@@ -287,7 +297,11 @@ def serve(folder=ROOT,port=8731):
             self.send_header('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'")
             self.send_header('Content-Length',str(len(body)))
             self.end_headers()
-            self.wfile.write(body)
+            if self.command!='HEAD':
+                self.wfile.write(body)
+
+        def do_HEAD(self):
+            self.handle_request(False)
 
         def do_GET(self):
             self.handle_request(False)
@@ -295,7 +309,7 @@ def serve(folder=ROOT,port=8731):
         def do_POST(self):
             self.handle_request(True)
 
-    return HTTPServer(('127.0.0.1',port),Handler)
+    return ThreadingHTTPServer(('127.0.0.1',port),Handler)
 
 
 if __name__=='__main__':
@@ -305,10 +319,24 @@ if __name__=='__main__':
             (ROOT/'sources.html').write_text(page(db,now(),'Статический отчёт. Для ввода запустите SOURCES.bat.'),'utf8')
     else:
         import webbrowser
+        import threading
+        from http.client import HTTPConnection,HTTPException
+        def check():
+            try:
+                with closing(HTTPConnection('127.0.0.1',8731,timeout=12)) as c:
+                    c.request('GET','/')
+                    response=c.getresponse()
+                    if response.status!=200 or 'Ключ подключения Edge'.encode() not in response.read():
+                        print('Ошибка проверки страницы подключения Edge.',flush=True)
+                        return
+                print('0.3.4.7 · SQLite и Pepper · страница проверена',flush=True)
+                webbrowser.open(url)
+            except (OSError,HTTPException) as exc:
+                print('Ошибка проверки страницы:',exc,flush=True)
         with serve() as server:
             url='http://127.0.0.1:8731/'
             print(url,'· Ctrl+C для остановки',flush=True)
-            webbrowser.open(url)
+            threading.Thread(target=check,daemon=True).start()
             try:
                 server.serve_forever()
             except KeyboardInterrupt:

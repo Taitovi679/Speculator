@@ -80,3 +80,20 @@ class Desk(unittest.TestCase):
             finally:
                 server.shutdown()
                 th.join()
+
+    def test_idle_socket(self):
+        import socket
+        with serve(self.root,0) as server:
+            threading.Thread(target=server.serve_forever,daemon=True).start()
+            try:
+                with socket.create_connection(server.server_address,timeout=3) as idle:
+                    idle.sendall(b'GET / HTTP/1.1\r\n')
+                    c=HTTPConnection(*server.server_address,timeout=3)
+                    c.request('HEAD','/')
+                    r=c.getresponse()
+                    self.assertEqual((r.status,r.read()),(200,b''))
+                    c.request('GET','/')
+                    self.assertIn('Ключ подключения Edge',c.getresponse().read().decode())
+                    c.close()
+            finally:
+                server.shutdown()
