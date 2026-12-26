@@ -27,6 +27,7 @@ class Dashboard(unittest.TestCase):
 
     def test_finance(self):
         cfg=json.loads((ROOT/'config.json').read_text('utf8'))
+        cfg.update(packaging=0,monitoring=0,shipping=0,sale_loss=0,urgent_loss=0,buyer_delivery=0)
         cfg.update(date='2026-01-01',source='test',retail={'SKU':1550000},freight=30000)
         (self.root/'rates.local.json').write_text(json.dumps({'Тюмень':cfg}),'utf8')
         self.assertIn('3 736,25',self.render())
@@ -61,6 +62,7 @@ class Pepper(unittest.TestCase):
         pepper_match.save(self.db,self.profile,self.t)
         cfg=json.loads((ROOT/'config.json').read_text('utf8'))
         shutil.copy(ROOT/'config.json',self.root)
+        cfg.update(packaging=0,monitoring=0,shipping=0,sale_loss=0,urgent_loss=0,buyer_delivery=0)
         cfg.update(date='2026-01-01',source='test',retail={signal['sku']:1550000},freight=30000)
         (self.root/'rates.local.json').write_text(json.dumps({'Тюмень':cfg}),'utf8')
         stamp=self.t.replace(tzinfo=TZ).isoformat()

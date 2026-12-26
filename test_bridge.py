@@ -92,6 +92,7 @@ class Bridge(unittest.TestCase):
                                         snapshots=[snapshot]),clock)
         local=clock.replace(tzinfo=None)
         cfg=json.loads((self.root/'config.json').read_text('utf8'))
+        cfg.update(packaging=0,monitoring=0,shipping=0,sale_loss=0,urgent_loss=0,buyer_delivery=0)
         cfg.update(date='2026-01-01',source='test',retail={'GA5030RX9':1550000},freight=30000)
         (self.root/'rates.local.json').write_text(json.dumps({city:cfg}),'utf8')
         self.assertNotIn('3 736,25',desk.page(self.db,local,root=self.root))

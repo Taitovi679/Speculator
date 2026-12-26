@@ -210,7 +210,7 @@ def page(db,clock,note='',token=None,root=ROOT):
     <header>СПЕКУЛЯНТ · 0.3.4.8 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
     <h1>Диспетчер источников</h1>Записей в расчётной базе {len(records)} · Сигналов {len(cards)} · Пропущено {missed} · Введённые расходы {total/100:.2f} ₽
     <br>Архив Edge учитывается отдельно. В расчёт попадают только допущенные аналоги.<br><strong>{escape(note)}</strong></header>
-    {signal_log.panel(db,records,token)}{bridge.panel(db,root,token,source)}<section><h2>Повторная проверка и цены</h2>
+    {signal_log.panel(db,records,token)}{pepper_match.ryzen_report(db,clock,records,source,token)}{bridge.panel(db,root,token,source)}<section><h2>Повторная проверка и цены</h2>
     {table(['SKU','Город','Код','Сигнал','₽','Окно UTC+5','Проверка','Магазин ₽','Аналоги','Медиана ₽','История'],cards) if cards else 'Нет сигналов. Сначала добавьте наблюдение типа «Сигнал Pepper».'}
     <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root,source)}{edge_import.panel(db,token)}{alerts.panel(db,token)}{form}{feeds.preview(root,db,clock,token,select)}
     <section><h2>Покрытие ручных наблюдений</h2>{table(['Источник','Записей','Последнее наблюдение','Свежесть'],sources)}
@@ -300,7 +300,7 @@ def serve(folder=ROOT,port=8731):
                     self.send_header('Location','/?'+quote(msg,safe=''))
                     self.end_headers()
                 else:
-                    body=page(db,now(),unquote(self.path.partition('?')[2]),token,folder).encode()
+                    body=page(db,datetime.now(TZ).replace(tzinfo=None),unquote(self.path.partition('?')[2]),token,folder).encode()
                     self.html(body)
 
         def html(self,body):

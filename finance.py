@@ -30,18 +30,20 @@ def model(cfg, row, median, lower, profile, scenario, c):
     haggle, q, residual, fall, discount, transport, delay = map(D,cfg['scenarios'][scenario])
     net = 1-D(cfg['commission'])-D(cfg['tax'])
     b = c + D(row['freight'])*transport
-    common = b + cfg['promotion'] + D(cfg['hourly'])*cfg['minutes']/60
+    fixed = cfg['promotion'] + cfg.get('packaging',0) + cfg.get('monitoring',0)
+    common = b + fixed + D(cfg['hourly'])*cfg['minutes']/60
+    shipping = cfg.get('shipping',0)*transport
     days = cfg['delivery_days'] + delay + horizon
     capital = b*D(cfg['capital_daily'])
-    market = min(median,row['retail'])*(1-fall)*(1-haggle)*net
-    urgent = c*(1-discount)*net
-    v = max(0,min(urgent,min(lower,row['retail'])*(1-fall)*(1-haggle)*net))
+    market = min(median,row['retail'])*(1-fall)*(1-haggle)*net-shipping-cfg.get('sale_loss',0)
+    urgent = c*(1-discount)*net-shipping-cfg.get('urgent_loss',0)
+    v = max(0,min(urgent,min(lower,row['retail'])*(1-fall)*(1-haggle)*net-shipping-cfg.get('sale_loss',0)))
     s = market-common-capital*(days+cfg['payout_days'])
     l = urgent-common-capital*(days+cfg['urgent_days']+cfg['payout_days'])
     u = v-common-capital*days
     e = expected(s,l,u,q,residual)
     return dict(B=b,S=s,L=l,U=u,V=v,E=e,target=max(floor,D(share)*b),
-                budget=b+cfg['promotion']<=cfg['capital']*D(cap))
+                budget=b+fixed<=cfg['capital']*D(cap))
 
 
 def evaluate(cfg,row,prices,profile):

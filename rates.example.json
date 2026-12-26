@@ -12,6 +12,12 @@
     "payout_days": null,
     "urgent_days": null,
     "freight": null,
+    "packaging": null,
+    "monitoring": null,
+    "shipping": null,
+    "sale_loss": null,
+    "urgent_loss": null,
+    "buyer_delivery": null,
     "retail": {
       "SKU": null
     }
@@ -29,6 +35,12 @@
     "payout_days": null,
     "urgent_days": null,
     "freight": null,
+    "packaging": null,
+    "monitoring": null,
+    "shipping": null,
+    "sale_loss": null,
+    "urgent_loss": null,
+    "buyer_delivery": null,
     "retail": {
       "SKU": null
     }
