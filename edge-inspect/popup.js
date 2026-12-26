@@ -122,7 +122,7 @@ el('save').onclick = async () => {
       message='Страница изменилась или недоступна. Снимок не записан.';
     } else {
       const profile=reference();
-      if (Object.values(profile).some(v=>/@|https?:|(?:\d[ ()+.-]*){10}/i.test(v))) {
+      if (Object.values(profile).some(v=>/@|https?:|(?:\d[ ()+.-]*){10}/i.test(v.replace(/\b(?:bx8071512400f|100-?000000926|100-?100000926wof)\b/gi,' ')))) {
         message='Уберите контактные данные из эталона.';
         return;
       }

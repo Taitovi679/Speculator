@@ -12,7 +12,7 @@ function inspectCards() {
   const products = {};
   const clean = value => {
     const s = (value || '').replace(/\s+/g,' ').trim();
-    if (/@|https?:|www\.|t\.me|(?:\d[ ()+.-]*){10}|телефон|ватсап|whatsapp|телеграм|позвон|контакт|адрес|улица/iu.test(s)) return '';
+    if (/@|https?:|www\.|t\.me|(?:\d[ ()+.-]*){10}|телефон|ватсап|whatsapp|телеграм|позвон|контакт|адрес|улица/iu.test(s.replace(/\b(?:bx8071512400f|100-?000000926|100-?100000926wof)\b/gi,' '))) return '';
     return s.slice(0,160);
   };
   function product(card) {

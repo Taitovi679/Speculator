@@ -13,7 +13,7 @@ function pepperCards() {
     if (!id || (card.dataset.gtmDealId && card.dataset.gtmDealId!==id) || !/^https:\/\/(www\.)?pepper\.ru$/.test(url.origin)) continue;
     const title=(card.querySelector('.custom-card-title,h2,h3,.thread-title,[itemprop=name]')?.innerText ||
       link.innerText || link.title || '').replace(/\s+/g,' ').trim();
-    if (!title || title.length>160 || /@|https?:|www\.|t\.me|(?:\d[ ()+.-]*){10}|телефон|ватсап|whatsapp|телеграм|позвон|контакт|адрес|улица/iu.test(title)) continue;
+    if (!title || title.length>160 || /@|https?:|www\.|t\.me|(?:\d[ ()+.-]*){10}|телефон|ватсап|whatsapp|телеграм|позвон|контакт|адрес|улица/iu.test(title.replace(/\b(?:bx8071512400f|100-?000000926|100-?100000926wof)\b/gi,' '))) continue;
     const prices=new Set();
     for (const node of card.querySelectorAll('.custom-card-title + div > .font-bold.text-primary,.thread-price,[data-testid="deal-price"],[itemprop=price],.deal-price')) {
       if (node.closest('s,del,.line-through') || getComputedStyle(node).textDecorationLine.includes('line-through') || !node.getClientRects().length) continue;

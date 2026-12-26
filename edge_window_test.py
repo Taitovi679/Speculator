@@ -44,6 +44,9 @@ def test_window(browser):
         page.evaluate('refresh()')
     open_popup(100,[['123456',12],['123456',12],['234567',10],['234567',11],['',12]])
     assert page.evaluate('inspectCards().pairs') == 1
+    assert page.evaluate("modelKey({title:'R7 5700Х',attrs:{}}).model")=='ryzen75700x'
+    assert page.evaluate("modelKey({title:'ПК Ryzen 7 5700X',attrs:{}})") is None
+    assert page.evaluate("modelKey({title:'Core i5-12400F LGA1700',attrs:{}}).model")=='i512400f'
     assert page.evaluate('inspectCards().conflicts') == 1
     page.fill('#code','SSD')
     page.click('#save',timeout=4000)

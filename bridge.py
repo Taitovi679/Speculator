@@ -8,7 +8,7 @@ import sqlite3
 
 import desk
 import edge_import
-import edge_models
+import signal_log
 
 
 def key(root):
@@ -43,8 +43,7 @@ def pepper(db, payload, now):
                                (city,ref)).fetchone()
             if prior and prior[0]==price:
                 continue
-            fields = edge_models.identify(title,{}) or {}
-            sku = fields.get('sku','').upper()
+            sku = signal_log.auto_code(title)
             cur = db.execute('INSERT OR IGNORE INTO pepper_inbox VALUES(?,?,?,?,?,?,?)',
                              (city,ref,observed.isoformat(),minute,title,price,sku))
             added += cur.rowcount
@@ -66,13 +65,16 @@ def confirm(db,data,clock):
         if not row or known(db,row):
             raise ValueError('Сигнал недоступен или уже добавлен')
         sku=data['sku'].strip().upper()
-        if not edge_models.identify(row['title'],{'sku':sku},partial=True):
+        if db.execute('SELECT 1 FROM signal_cancellations WHERE city=? AND ref=? AND sku=? AND observed=?',
+                      (row['city'],'P-'+row['deal'],sku,row['minute'])).fetchone():
+            raise ValueError('Этот сигнал отменён. Для исправления укажите другой артикул.')
+        if not signal_log.compatible(row['title'],sku):
             raise ValueError('Конфликт артикула или несопоставимое предложение')
         publish(db,row['city'],row['deal'],row['minute'],row['amount'],data['sku'],clock)
 
 
 def known(db,r):
-    return db.execute("SELECT sku FROM observations WHERE kind='signal' AND city=? AND ref=?",
+    return db.execute("SELECT sku FROM active_observations WHERE kind='signal' AND city=? AND ref=?",
                       (r['city'],'P-'+r['deal'])).fetchone()
 
 
@@ -89,16 +91,17 @@ def panel(db,root,token,source):
           SELECT max(stamp) FROM pepper_inbox WHERE city=p.city AND deal=p.deal)
           ORDER BY stamp DESC LIMIT 100'''):
         signal = known(db,r)
-        out += f"<p>{r['minute']} · {r['city']} · P-{r['deal']} · {escape(r['title'])} · {r['amount']/100:.2f} ₽</p>"
+        out += f"<article><p>{r['minute']} · {r['city']} · P-{r['deal']} · {escape(r['title'])} · {r['amount']/100:.2f} ₽</p>"
         if not signal:
             out += escape(pepper_match.preview(r['title'],r['city'],source))
         if signal:
             out += 'Сигнал · '+escape(signal[0])
         else:
-            out += f"""<form method="post" class="row"><input type="hidden" name="token" value="{token}">
+            out += f"""<details><summary>Привязать вручную · P-{r['deal']}</summary><form method="post" class="row"><input type="hidden" name="token" value="{token}">
             <input type="hidden" name="deal" value="{r['rowid']}">
             <input name="sku" placeholder="Проверьте товар и укажите точный артикул" required>
-            <button>Добавить сигнал</button></form>"""
+            <button>Добавить сигнал · P-{r['deal']}</button></form></details>"""
+        out+='</article>'
     return out+'</section>'
 
 

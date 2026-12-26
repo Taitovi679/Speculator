@@ -19,7 +19,7 @@ def install(target):
         sock.settimeout(2)
         if sock.connect_ex(('127.0.0.1',8731))==0:
             raise ValueError('Закройте старый SOURCES.bat через Ctrl+C и повторите запуск.')
-    files=[Path(n) for n in ('desk.py','dashboard.py','pepper_match.py','edge_import.py','edge_models.py','bridge.py')]
+    files=[Path(n) for n in ('signal_log.py','desk.py','dashboard.py','pepper_match.py','edge_import.py','edge_models.py','bridge.py')]
     files.extend(Path('edge-inspect')/n for n in (
         'manifest.json','history.js','inspect.js','matching.js','models.js','pepper.js',
         'popup.html','popup.js','rules.js','worker.js'))

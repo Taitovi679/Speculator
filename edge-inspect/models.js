@@ -3,8 +3,22 @@ function tokens(text,pattern) {
   const re=new RegExp('(?<![а-яёa-z0-9])(?:'+pattern+')(?![а-яёa-z0-9])','giu');
   return [...new Set(text.match(re)||[])];
 }
+function cpuText(title) {
+  return title.toLowerCase().replace(/\s+/g,' ').replace(/(?<=\d)х(?=3d|$|[^а-яa-z0-9])/gu,'x')
+    .replace(/(?:ryzen|райзен)\s*5700x(?![а-яa-z0-9])/gu,'ryzen 7 5700x');
+}
+function cpuModels(title) {
+  const re=productRules.cpu;
+  const text=cpuText(title);
+  return [...new Set([...tokens(text,re.amd),...tokens(text,re.intel)].map(norm))];
+}
+function cpuRejected(title) {
+  const models=cpuModels(title);
+  return models.length>1 || (models.length===1 && new RegExp(productRules.cpu.reject,'iu')
+    .test(title.replace(/полный комплект|без комплекта/giu,'')));
+}
 function recognize(text,attrs={}) {
-  text=text.normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
+  text=cpuText(text.normalize('NFKC'));
   const result={};
   const brands=Object.entries(productRules.brands).filter(([,re])=>tokens(text,re).length).map(([v])=>v);
   if (!brands.length && !attrs.brand) for (const [b,re] of Object.entries(productRules.infer)) {
@@ -19,6 +33,15 @@ function recognize(text,attrs={}) {
   for (const [k,re] of Object.entries(productRules.attributes)) {
     const found=[...new Set(tokens(text,re).map(norm))];
     if (found.length) result[k]=found;
+  }
+  const cpus=cpuModels(text);
+  if (cpus.length) {
+    result.model=cpus;
+    const codes=tokens(text,productRules.cpu.opn);
+    if (codes.length) result.sku=codes;
+    const variants=tokens(text,productRules.cpu.socket).map(norm);
+    if (cpus.includes('ryzen75700x')) variants.push('am4');
+    if (variants.length) result.variant=[...new Set([...(result.variant||[]),...variants])];
   }
   if (brand && productRules.dimensions[brand]) {
     const dims=tokens(text,productRules.dimensions[brand]).map(norm);
@@ -36,7 +59,7 @@ function recognize(text,attrs={}) {
   return result;
 }
 function modelKey(product) {
-  if (!product?.title || new RegExp(productRules.exclude,"iu").test(product.title) || product.conflicts?.length ||
+  if (!product?.title || cpuRejected(product.title) || new RegExp(productRules.exclude,"iu").test(product.title) || product.conflicts?.length ||
       /опт|комплект из|лот из|\d+\s*шт|запчаст|неисправ|нерабоч|не работает|куплю|ремонт|корпус|\d[,/]\d/iu.test(product.title.replace(/2,5/g,'2.5'))) return null;
   const a=product.attrs;
   const inferred=recognize(product.title,a);
@@ -46,7 +69,7 @@ function modelKey(product) {
     if (options.length>1 || (a[k] && options.length && norm(a[k])!==norm(options[0]))) return null;
     values[k]=norm(a[k]||options[0]);
   }
-  if (!values.brand || !values.model || !values.variant) return null;
+  if (!values.brand || !values.model || (!values.variant && !cpuModels(product.title).length)) return null;
   return values;
 }
 function percentile(prices,p) {

@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 import json
 
 import catalog
-from edge_models import identify, norm, KEYS
+from edge_models import identify, norm, KEYS, cpu_code, cpu_model
 
 
 def save(db, data, clock):
@@ -62,6 +62,8 @@ def preview(title,city,source):
         if place!=city or not row:
             continue
         _,amount,fields,_ = row
+        if not fields['model'] or not fields['brand']:
+            continue
         if all(not values[k] or not fields[k] or fields[k]==values[k] for k in KEYS):
             prices.append(amount)
     label = ' '.join(values[k] for k in ('brand','model','variant')).strip()
@@ -74,6 +76,9 @@ def compare(signal, city, ads, source):
     sku = signal['sku']
     deal = profiles.get((signal['city'],signal['ref'],signal['observed']))
     title = profiles.get(sku) or deal or sku
+    if cpu_code(sku) and (cpu_code(title)!=cpu_code(sku) or (deal and cpu_code(deal)!=cpu_code(sku))):
+        ads.clear()
+        return 'Модель процессора не соответствует сигналу'
     target = identify(title,{'sku':sku})
     if deal and target:
         facts = identify(deal,{'sku':sku},partial=True)
@@ -93,11 +98,15 @@ def compare(signal, city, ads, source):
         if not entry:
             continue
         _,amount,fields,verified = entry
-        if any(target[k] and fields[k] and target[k]!=fields[k] for k in KEYS):
+        model_only=bool(cpu_code(sku))
+        if cpu_model(target['model']) and fields['model']!=target['model']:
+            continue
+        if any(target[k] and fields[k] and target[k]!=fields[k] for k in KEYS
+               if not (model_only and k=='sku')):
             continue
         if verified and norm(verified)!=target['sku']:
             continue
-        exact = catalog.match(target,fields,threshold)[0]=='auto_ok'
+        exact = not model_only and catalog.match(target,fields,threshold)[0]=='auto_ok'
         extra = all(not target[k] or fields[k]==target[k] for k in ('bus','form'))
         if verified or (exact and extra):
             ads[ref]=amount

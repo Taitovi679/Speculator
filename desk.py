@@ -4,6 +4,7 @@ import feeds
 import json
 import re
 import sqlite3
+import signal_log
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -42,6 +43,7 @@ def connect(folder=ROOT):
     CREATE TRIGGER IF NOT EXISTS no_delete BEFORE DELETE ON observations
       BEGIN SELECT RAISE(ABORT,'immutable'); END;
     """)
+    signal_log.upgrade(db,now())
     return db
 
 
@@ -103,6 +105,11 @@ def insert_rows(db,rows,clock):
                 raise ValueError('Нужна дата ГГГГ-ММ-ДДTчч:мм') from None
             if dt>clock or dt.strftime(FMT)!=t:
                 raise ValueError('Проверьте время, будущие даты запрещены')
+            if kind=='signal' and ref.startswith('P-'):
+                deal=db.execute('SELECT title FROM pepper_inbox WHERE city=? AND deal=? ORDER BY stamp DESC LIMIT 1',
+                                (city,ref[2:])).fetchone()
+                if deal and not signal_log.compatible(deal[0],sku):
+                    raise ValueError('Товар Pepper и код сигнала несовместимы')
             cents=parse_amount(kind,price)
             key=(kind,sku,city,ref,t)
             old=db.execute('SELECT amount FROM observations WHERE kind=? AND sku=? AND city=? AND ref=? AND observed=?',key).fetchone()
@@ -122,7 +129,10 @@ def insert_rows(db,rows,clock):
 def diagnostic(db,clock,source=None):
     import pepper_match
     source=source or pepper_match.index(db,clock,ROOT)
-    records=list(db.execute('SELECT * FROM observations WHERE observed<=? AND received<=? ORDER BY observed,ref',(clock.strftime(FMT),)*2))
+    records=list(db.execute("""SELECT * FROM observations o WHERE observed<=? AND received<=?
+        AND (kind!='signal' OR NOT EXISTS(SELECT 1 FROM signal_cancellations c WHERE
+        (c.sku,c.city,c.ref,c.observed)=(o.sku,o.city,o.ref,o.observed) AND cancelled<=?))
+        ORDER BY observed,ref""",(clock.strftime(FMT),)*3))
     cards=[]
     cutoff=(clock-timedelta(hours=24)).strftime(FMT)
     for r in records:
@@ -196,11 +206,11 @@ def page(db,clock,note='',token=None,root=ROOT):
     <title>Спекулянт · Источники</title><style>body{{margin:3% auto;padding:0 3%;max-width:1250px;background:#eff4f6;color:#173446;font:16px/1.5 system-ui}}
     section,header{{background:white;border-radius:16px;padding:22px;margin-bottom:16px}}header{{background:#11354a;color:white}}h1,h2{{margin:0 0 12px}}
     .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}}input,select,textarea,button{{display:block;width:100%;padding:11px;border:1px solid #aebfc6;border-radius:7px;box-sizing:border-box;font:inherit}}
-    button{{width:auto;background:#007263;color:white;cursor:pointer}}summary{{cursor:pointer;margin-top:16px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:9px;border-bottom:1px solid #d5e0e5}}th{{background:#e8f3f1}}strong{{color:#ffdc91}}</style>
-    <header>СПЕКУЛЯНТ · 0.3.4.7 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
+    article{{padding:14px;margin:10px 0;background:#f4f8fa;border-radius:10px}}button{{width:auto;background:#007263;color:white;cursor:pointer}}summary{{cursor:pointer;margin-top:16px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;padding:9px;border-bottom:1px solid #d5e0e5}}th{{background:#e8f3f1}}strong{{color:#ffdc91}}</style>
+    <header>СПЕКУЛЯНТ · 0.3.4.8 &nbsp; / &nbsp; Локальный режим · {clock:%d.%m.%Y %H:%M} UTC+5
     <h1>Диспетчер источников</h1>Записей в расчётной базе {len(records)} · Сигналов {len(cards)} · Пропущено {missed} · Введённые расходы {total/100:.2f} ₽
     <br>Архив Edge учитывается отдельно. В расчёт попадают только допущенные аналоги.<br><strong>{escape(note)}</strong></header>
-    {bridge.panel(db,root,token,source)}<section><h2>Повторная проверка и цены</h2>
+    {signal_log.panel(db,records,token)}{bridge.panel(db,root,token,source)}<section><h2>Повторная проверка и цены</h2>
     {table(['SKU','Город','Код','Сигнал','₽','Окно UTC+5','Проверка','Магазин ₽','Аналоги','Медиана ₽','История'],cards) if cards else 'Нет сигналов. Сначала добавьте наблюдение типа «Сигнал Pepper».'}
     <p>Медиана по последним ценам минимум пяти разных ID за 24 часа на момент открытия страницы. История — число дней с записями. Пропущенная проверка означает неизвестный результат. Для обновления перезагрузите страницу.</p></section>{dashboard(records,clock,root,source)}{edge_import.panel(db,token)}{alerts.panel(db,token)}{form}{feeds.preview(root,db,clock,token,select)}
     <section><h2>Покрытие ручных наблюдений</h2>{table(['Источник','Записей','Последнее наблюдение','Свежесть'],sources)}
@@ -251,7 +261,10 @@ def serve(folder=ROOT,port=8731):
                         data={k:v[0] for k,v in fields.items()}
                         if data.pop('token',None)!=token:
                             return self.send_error(403)
-                        if 'deal' in data:
+                        if 'cancel' in data:
+                            signal_log.cancel(db,data['cancel'],now())
+                            msg='Сигнал отменён. История сохранена.'
+                        elif 'deal' in data:
                             import bridge
                             bridge.confirm(db,data,now())
                             msg='Сигнал Pepper добавлен.'
@@ -329,7 +342,7 @@ if __name__=='__main__':
                     if response.status!=200 or 'Ключ подключения Edge'.encode() not in response.read():
                         print('Ошибка проверки страницы подключения Edge.',flush=True)
                         return
-                print('0.3.4.7 · SQLite и Pepper · страница проверена',flush=True)
+                print('0.3.4.8 · SQLite и Pepper · страница проверена',flush=True)
                 webbrowser.open(url)
             except (OSError,HTTPException) as exc:
                 print('Ошибка проверки страницы:',exc,flush=True)

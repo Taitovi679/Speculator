@@ -40,7 +40,9 @@ def require(ok):
 
 def safe(value, length=70):
     require(isinstance(value,str) and len(value)<=length)
-    return '' if CONTACT.search(value) else value.strip()
+    # Only remove exact catalogue codes from the contact check.
+    checked=re.sub(r'\b(?:bx8071512400f|100-?000000926|100-?100000926wof)\b',' ',value,flags=re.I)
+    return '' if CONTACT.search(checked) else value.strip()
 
 
 def normalized(fields):
@@ -56,6 +58,8 @@ def timestamp(value, clock):
 
 
 def assess(profile,attrs,title,conflicts,threshold):
+    if edge_models.cpu_title(title) and edge_models.bad_cpu(title):
+        return 'rejected','Не отдельный исправный процессор'
     if conflicts or re.search(edge_models.RULES["exclude"],title,re.I) or re.search('на запчасти|неисправ|нерабоч|не работает|только корпус|куплю|ремонт +ssd',title,re.I):
         return 'rejected','конфликт или неподходящий товар'
     left,right = ({k:norm(v) for k,v in obj.items()} for obj in (profile,attrs))
@@ -145,6 +149,9 @@ def approve(db,event,sku,clock):
             AND NOT EXISTS(SELECT 1 FROM edge_reviews WHERE event=edge_history.id)""",(event,)).fetchone()
         if not row or not row['title']:
             raise ValueError('Недоступно для подтверждения')
+        import signal_log
+        if (edge_models.cpu_title(row['title']) or edge_models.cpu_code(sku)) and not signal_log.compatible(row['title'],sku):
+            raise ValueError('Несовместимый процессор или комплект')
         expected = json.loads(row['profile']).get('sku')
         actual = json.loads(row['attrs'])['attrs'].get('sku')
         if any(value and norm(value)!=norm(sku) for value in (expected,actual)):

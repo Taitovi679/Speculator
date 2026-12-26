@@ -28,8 +28,43 @@ def tokens(text,pattern):
     return set(re.findall(r'(?<![а-яёa-z0-9])(?:'+pattern+r')(?![а-яёa-z0-9])',text,re.I))
 
 
+def cpu_model(value):
+    s=norm(value)
+    if re.fullmatch(r'(?:ryzen|райзен|r)[3579][0-9]{4}[a-z0-9]{0,3}',s):
+        return re.sub('^(ryzen|райзен|r)','ryzen',s)
+    if re.fullmatch(r'(?:core)?i[3579][0-9]{4,5}[a-z]{0,3}',s):
+        return s.removeprefix('core')
+    return ''
+
+
+def cpu_text(title):
+    text=re.sub(r'(?<=\d)х(?=3d|\b)','x',' '.join(title.lower().split()))
+    return re.sub(r'\b(?:ryzen|райзен)\s*5700x\b','ryzen 7 5700x',text)
+
+
+def cpu_title(title):
+    text=cpu_text(title)
+    models={cpu_model(x) for k in ('amd','intel') for x in tokens(text,RULES['cpu'][k])}
+    return models
+
+
+def bad_cpu(title):
+    text=re.sub(r'полный комплект|без комплекта','',title,flags=re.I)
+    return bool(re.search(RULES['cpu']['reject'],text,re.I) or len(cpu_title(title))>1)
+
+
+def cpu_code(title):
+    models=cpu_title(title)
+    if len(models)!=1 or bad_cpu(title):
+        return ''
+    model=next(iter(models))
+    if model.startswith('ryzen'):
+        return 'AMD RYZEN '+model[5]+' '+model[6:].upper()
+    return 'INTEL CORE '+model[:2].upper()+'-'+model[2:].upper()
+
+
 def recognize(title,attrs):
-    text = ' '.join(unicodedata.normalize('NFKC',title).lower().split())
+    text = cpu_text(unicodedata.normalize('NFKC',title))
     brands = [b for b,p in RULES['brands'].items() if tokens(text,p)]
     if not brands and not attrs.get("brand"):
         brands = [b for b,p in RULES["infer"].items() if tokens(text,p)]
@@ -40,6 +75,14 @@ def recognize(title,attrs):
         values['model'] = {norm(x) for x in tokens(text,RULES['models'][brand])}
     for key,pattern in RULES['attributes'].items():
         values[key] = {norm(x) for x in tokens(text,pattern)}
+    cpus=cpu_title(text)
+    if cpus:
+        values['model']=cpus
+        values['sku']={norm(v) for v in tokens(text,RULES['cpu']['opn'])}
+        values['brand'].update('amd' if m.startswith('ryzen') else 'intel' for m in cpus)
+        values['variant'].update(norm(v) for v in tokens(text,RULES['cpu']['socket']))
+        if 'ryzen75700x' in cpus:
+            values['variant'].add('am4')
     if brand in RULES['dimensions']:
         values['variant'].update(norm(x) for x in tokens(text,RULES['dimensions'][brand]))
     parts = {norm(x.replace('/','')) for x in re.findall(r'[a-z0-9]+(?:[/-][a-z0-9]+)*',text)}
@@ -53,15 +96,19 @@ def recognize(title,attrs):
 def identify(title,attrs,*,partial=False):
     if not title or re.search(RULES["exclude"],title,re.I) or re.search(r'опт|комплект из|лот из|\d+\s*шт|запчаст|неисправ|нерабоч|не работает|куплю|ремонт|корпус|\d[,/]\d',title.replace('2,5','2.5'),re.I):
         return None
+    if (cpu_title(title) or cpu_model(attrs.get('model'))) and bad_cpu(title):
+        return None
     guesses = recognize(title,attrs)
     values = {}
     for key in KEYS:
         options = guesses.get(key,set())
         field = norm(attrs.get(key))
+        if key=='model':
+            field=cpu_model(field) or field
         if len(options)>1 or (options and field and field not in options):
             return None
         values[key] = field or next(iter(options),'')
-    if not partial and not all(values[k] for k in ('brand','model','variant')):
+    if not partial and not cpu_model(values['model']) and not all(values[k] for k in ('brand','model','variant')):
         return None
     return values
 

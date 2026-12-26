@@ -5,6 +5,7 @@ function norm(value) {
   const base=(value||'').normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'')
     .replace(/^(\d+)(?:тб|tb)$/,'$1tb').replace(/^(\d+)(?:гб|gb)$/,'$1gb')
     .replace(/^(\d+)(mm|cm|pa)$/,(_,n,u)=>n+({mm:'мм',cm:'см',pa:'па'})[u])
+    .replace(/^(?:райзен|r)(?=[3579][0-9]{4})/,'ryzen').replace(/^core(?=i[3579][0-9]{4})/,'')
     .replace(/^б\/у$/,'бу');
   if (Object.hasOwn(productRules.parts,base.replaceAll("/",""))) return base.replaceAll("/","");
   return Object.hasOwn(productRules.aliases,base)?productRules.aliases[base]:base;
@@ -18,6 +19,7 @@ function assess(product, profile) {
   const inferred = hints(title,attrs);
   const missing = [];
   let ambiguous='';
+  if (cpuRejected(title)) return ['rejected','Не отдельный исправный процессор'];
   if (conflicts.length) return ['rejected','Противоречивые поля карточки'];
   if (new RegExp(productRules.exclude,"iu").test(title) || /на запчасти|неисправ|нерабоч|не работает|только корпус|куплю|ремонт\s+ssd/iu.test(title))
     return ['rejected','Несопоставимое предложение'];
